@@ -1,0 +1,2450 @@
+{
+  "source_commit": "ffce0d2061e3a314074027e322f9633a3ef2e33f",
+  "adaptation": "Original feature closure; standalone route shell and Core SSO; removed unrelated global website imports.",
+  "files": {
+    "web/src/app/PageErrorBoundary.tsx": {
+      "sha256": "8b66da5bca9a7f8414c695f671f512670fcc425c05ec1f1cc2d3071e2bcff35e",
+      "destination_sha256": "8b66da5bca9a7f8414c695f671f512670fcc425c05ec1f1cc2d3071e2bcff35e"
+    },
+    "web/src/app/StudioAuthGate.tsx": {
+      "sha256": "10329ddc9b9fa696465f055bc9de3ff8a70bfbd902f4b38ae33824f6abcbccc3",
+      "destination_sha256": "2bdb61430e019c47f9e30c67c830ed26e7da0b8e2820c1db15b99227847c356b"
+    },
+    "web/src/app/StudioSession.ts": {
+      "sha256": "cf360c02338ee86f8e30e2b8a441ae66d670473c8b8d08d75ee126c19e604df6",
+      "destination_sha256": "cf360c02338ee86f8e30e2b8a441ae66d670473c8b8d08d75ee126c19e604df6"
+    },
+    "web/src/app/entries/ApplicationUpdate.tsx": {
+      "sha256": "0fc803fd4a21d046767e09a02abab28989f0fadebdf7f9dc991881dc2c34d3b1",
+      "destination_sha256": "0fc803fd4a21d046767e09a02abab28989f0fadebdf7f9dc991881dc2c34d3b1"
+    },
+    "web/src/app/entries/GalgameApplication.tsx": {
+      "sha256": "02547dfd7b000fdeea242424ae1bfa71c204871eec333f1cbd2badefc8b046cb",
+      "destination_sha256": "02547dfd7b000fdeea242424ae1bfa71c204871eec333f1cbd2badefc8b046cb"
+    },
+    "web/src/app/entries/galgame.tsx": {
+      "sha256": "e155d7159c9c41f1f6b5f0a8aba77fa3b230404f3e1ad945813eeff57831f2e5",
+      "destination_sha256": "363ea425d7b176cbc6397849c06cd88807e5ca740b1aa276ba293cfa419761fa"
+    },
+    "web/src/app/entries/independent.css": {
+      "sha256": "a315c314059ca1f42bf2c5ba48fbdc96ebd2b1add9a814a8ce1f25727ccc1f9f",
+      "destination_sha256": "a315c314059ca1f42bf2c5ba48fbdc96ebd2b1add9a814a8ce1f25727ccc1f9f"
+    },
+    "web/src/app/layout/ApplicationPage.tsx": {
+      "sha256": "a15e72f0d40f9333462eb2c073cbdbeb48e543fb30a4daea3d42685eac05e45a",
+      "destination_sha256": "a15e72f0d40f9333462eb2c073cbdbeb48e543fb30a4daea3d42685eac05e45a"
+    },
+    "web/src/app/layout/StudioGlobalHeader.tsx": {
+      "sha256": "c3af927eb842169bb9885c2a043b226da4cbd99ee4708282c4148209bd255e70",
+      "destination_sha256": "a9421565be7cdc39be7a654f26d4156b3bd5401a872c5af4c3c5651a59fe5cb0"
+    },
+    "web/src/app/layout/WorkshopShell.tsx": {
+      "sha256": "9d9251fca3e0152aea70e338e58533365ddc895c1f7c6078c7ea10455b59e2fb",
+      "destination_sha256": "9d9251fca3e0152aea70e338e58533365ddc895c1f7c6078c7ea10455b59e2fb"
+    },
+    "web/src/app/layout/studio-global-header.css": {
+      "sha256": "86008f7b7d1a49518312d7e2413c40e40e7bd756c72a810d0d56845e2a51985e",
+      "destination_sha256": "86008f7b7d1a49518312d7e2413c40e40e7bd756c72a810d0d56845e2a51985e"
+    },
+    "web/src/app/layout/workshop-shell-components.css": {
+      "sha256": "53a342d18dbfb17f7f1c4a1622f622d93c1d8c10e995e53aff315d7cb591802e",
+      "destination_sha256": "53a342d18dbfb17f7f1c4a1622f622d93c1d8c10e995e53aff315d7cb591802e"
+    },
+    "web/src/app/layout/workshop-shell-foundation.css": {
+      "sha256": "7b3379c2f585961c188f4ee42b6ac6ece27a319a0b90a9ccb9aa4870aeba91fb",
+      "destination_sha256": "7b3379c2f585961c188f4ee42b6ac6ece27a319a0b90a9ccb9aa4870aeba91fb"
+    },
+    "web/src/app/layout/workshop-shell-interactions.css": {
+      "sha256": "81f13c09aa2683f7a741fce18b14677588bd93c04af5abf53ab7d4c584e5d823",
+      "destination_sha256": "81f13c09aa2683f7a741fce18b14677588bd93c04af5abf53ab7d4c584e5d823"
+    },
+    "web/src/app/layout/workshop-shell.css": {
+      "sha256": "b510b745a8674bb241c5f064d9c78a52df731e16d1a5c359ee9443f06f6f0769",
+      "destination_sha256": "b510b745a8674bb241c5f064d9c78a52df731e16d1a5c359ee9443f06f6f0769"
+    },
+    "web/src/app/recovery.css": {
+      "sha256": "aede81aedbf362fc80386fc3d883cde52badf5f41ff44624b9a2ff3231892f2c",
+      "destination_sha256": "aede81aedbf362fc80386fc3d883cde52badf5f41ff44624b9a2ff3231892f2c"
+    },
+    "web/src/app/recovery.ts": {
+      "sha256": "ef11724886a5473ba670e59d6972b83e8d0224ea6c953ae0af7821fa8584c8bb",
+      "destination_sha256": "ef11724886a5473ba670e59d6972b83e8d0224ea6c953ae0af7821fa8584c8bb"
+    },
+    "web/src/app/routing/useApplicationNavigation.ts": {
+      "sha256": "73aa887ae7fcade0109ead5f512a08342510ef2d5c844a08063f68fd004efab4",
+      "destination_sha256": "73aa887ae7fcade0109ead5f512a08342510ef2d5c844a08063f68fd004efab4"
+    },
+    "web/src/app/routing/useWorkshopNavigation.ts": {
+      "sha256": "4913b1bae76d048a55fc073ef24d04bdb0e31b82d70715ff4aee2da741f541cc",
+      "destination_sha256": "4913b1bae76d048a55fc073ef24d04bdb0e31b82d70715ff4aee2da741f541cc"
+    },
+    "web/src/app/styles-components.css": {
+      "sha256": "9f1aeff5db86ad7056fa9c52675f77a1894212a1a061082138895dc9c3fcc3bb",
+      "destination_sha256": "9f1aeff5db86ad7056fa9c52675f77a1894212a1a061082138895dc9c3fcc3bb"
+    },
+    "web/src/app/styles-foundation.css": {
+      "sha256": "10d471f20eaab82000b16ab52ebad7043dece803564bf3d98bca2be01b62e163",
+      "destination_sha256": "10d471f20eaab82000b16ab52ebad7043dece803564bf3d98bca2be01b62e163"
+    },
+    "web/src/app/styles.css": {
+      "sha256": "928e4b6756d9a1b92398d47c24f0fb4a3c2e6883b4529ec9aba317deaf042e6a",
+      "destination_sha256": "928e4b6756d9a1b92398d47c24f0fb4a3c2e6883b4529ec9aba317deaf042e6a"
+    },
+    "web/src/app/tailwind.css": {
+      "sha256": "25e140f035ac5ad83ebd7834ab981099c239435afb5a1be1ab534c40da83604e",
+      "destination_sha256": "25e140f035ac5ad83ebd7834ab981099c239435afb5a1be1ab534c40da83604e"
+    },
+    "web/src/features/accounts/AccountMenu.tsx": {
+      "sha256": "0e1a276911be7efe74b7d3749cc078db681515757863c052c0fe3f85297fa8db",
+      "destination_sha256": "0e1a276911be7efe74b7d3749cc078db681515757863c052c0fe3f85297fa8db"
+    },
+    "web/src/features/accounts/AccountPanel.tsx": {
+      "sha256": "87ff974442c9453065a243b084abf15eb28d6004a5f2a35959e6bcf15b8a837a",
+      "destination_sha256": "87ff974442c9453065a243b084abf15eb28d6004a5f2a35959e6bcf15b8a837a"
+    },
+    "web/src/features/accounts/AccountSettingsContent.tsx": {
+      "sha256": "09abfaf3c99dcc7e4c12ac9684dd82ebf92c6756bce15e8f35ec29f40cc799d6",
+      "destination_sha256": "09abfaf3c99dcc7e4c12ac9684dd82ebf92c6756bce15e8f35ec29f40cc799d6"
+    },
+    "web/src/features/accounts/ApiKeyMoreMenu.tsx": {
+      "sha256": "044c5cef7fbed9da684b950ef1b2dff1a34b36ac7d8b838caf7520a9eef97225",
+      "destination_sha256": "044c5cef7fbed9da684b950ef1b2dff1a34b36ac7d8b838caf7520a9eef97225"
+    },
+    "web/src/features/accounts/ApiKeySecretDialog.tsx": {
+      "sha256": "7ded691d0f4bcc8ff0929fbdcf86562dc7dddc41245b2453502a6e2537a72856",
+      "destination_sha256": "7ded691d0f4bcc8ff0929fbdcf86562dc7dddc41245b2453502a6e2537a72856"
+    },
+    "web/src/features/accounts/ApiKeysSettings.tsx": {
+      "sha256": "60e7648314a6b30c08435ecbd5abeea3598fc3d029af463d53078fb18500dbcc",
+      "destination_sha256": "60e7648314a6b30c08435ecbd5abeea3598fc3d029af463d53078fb18500dbcc"
+    },
+    "web/src/features/accounts/ManagementUi.tsx": {
+      "sha256": "70749996eca4993b4f2b12371cdf480147f0c4cc50f57b110bcf6b7651d6dbae",
+      "destination_sha256": "70749996eca4993b4f2b12371cdf480147f0c4cc50f57b110bcf6b7651d6dbae"
+    },
+    "web/src/features/accounts/ProjectCertification.tsx": {
+      "sha256": "a67a4952642d0f9218c68e5a6fafdc64557b486649dd5bd1080420cf12dd2d72",
+      "destination_sha256": "a67a4952642d0f9218c68e5a6fafdc64557b486649dd5bd1080420cf12dd2d72"
+    },
+    "web/src/features/accounts/RuntimeAccessProvider.tsx": {
+      "sha256": "4da72375b27f24324f6036c3c3f03fa034aa321c52be3aa7c655b7c6c831455a",
+      "destination_sha256": "4da72375b27f24324f6036c3c3f03fa034aa321c52be3aa7c655b7c6c831455a"
+    },
+    "web/src/features/accounts/account-dialog.css": {
+      "sha256": "4f6ae844b3d2b8e0eaa6943fbfcfae386ebae55adc2669577579100f48ea0d57",
+      "destination_sha256": "4f6ae844b3d2b8e0eaa6943fbfcfae386ebae55adc2669577579100f48ea0d57"
+    },
+    "web/src/features/accounts/account-navigation.css": {
+      "sha256": "1c3bb6f4eda1af74da802cf2ca18fa2fdb575b15fd34d808d9dc5c5df25aa2ba",
+      "destination_sha256": "1c3bb6f4eda1af74da802cf2ca18fa2fdb575b15fd34d808d9dc5c5df25aa2ba"
+    },
+    "web/src/features/accounts/account-profile.css": {
+      "sha256": "07c4899fd0fa72acdbaaf00922ee3eae78ba84fffc3e05f830e40e2491a39c01",
+      "destination_sha256": "07c4899fd0fa72acdbaaf00922ee3eae78ba84fffc3e05f830e40e2491a39c01"
+    },
+    "web/src/features/accounts/api-keys-responsive.css": {
+      "sha256": "b7eb15ad8ea3f158e26e4f7b1099842c3bc1a382d7c5a50f47f43e884cbcde5c",
+      "destination_sha256": "b7eb15ad8ea3f158e26e4f7b1099842c3bc1a382d7c5a50f47f43e884cbcde5c"
+    },
+    "web/src/features/accounts/api-keys-settings.css": {
+      "sha256": "65f0f79666a2e65c5182a5c3a140a9d4b8ad0346a94c62facc23a9c33286284b",
+      "destination_sha256": "65f0f79666a2e65c5182a5c3a140a9d4b8ad0346a94c62facc23a9c33286284b"
+    },
+    "web/src/features/accounts/api.ts": {
+      "sha256": "361e47edad069303ed35afdf33be8ab4636eab45d57b89014d9023734db7321f",
+      "destination_sha256": "361e47edad069303ed35afdf33be8ab4636eab45d57b89014d9023734db7321f"
+    },
+    "web/src/features/accounts/auditLabels.ts": {
+      "sha256": "a11ad151953363aa11e58f0d5b8343b88c4ef644925a8f7f43ac255679ccdde9",
+      "destination_sha256": "a11ad151953363aa11e58f0d5b8343b88c4ef644925a8f7f43ac255679ccdde9"
+    },
+    "web/src/features/accounts/avatarSrc.ts": {
+      "sha256": "1dbd41908f651d26a2d6b980fdbbf4fe9139084e0f921a8edf43a9ac0d8ce18f",
+      "destination_sha256": "1dbd41908f651d26a2d6b980fdbbf4fe9139084e0f921a8edf43a9ac0d8ce18f"
+    },
+    "web/src/features/accounts/formatAccountDate.ts": {
+      "sha256": "e579d2cb5ea4fe1b57a4984f160ff4497ea865ce844f05866ddd8cd960f16705",
+      "destination_sha256": "e579d2cb5ea4fe1b57a4984f160ff4497ea865ce844f05866ddd8cd960f16705"
+    },
+    "web/src/features/accounts/index.ts": {
+      "sha256": "66e5523df3335541a19454ad52f5c5f6d766886398b91c7c1632f291f29661a7",
+      "destination_sha256": "66e5523df3335541a19454ad52f5c5f6d766886398b91c7c1632f291f29661a7"
+    },
+    "web/src/features/accounts/management-dialogs.css": {
+      "sha256": "8085b1d76da61c6693706292b274984b2a7c92fdfe1c3a6c3b7d8e764ee206b3",
+      "destination_sha256": "8085b1d76da61c6693706292b274984b2a7c92fdfe1c3a6c3b7d8e764ee206b3"
+    },
+    "web/src/features/accounts/permissions.ts": {
+      "sha256": "eda1cf36f2c34e092ae7b80215f4702c4864f5b00c539baa15cb946ad0d325e5",
+      "destination_sha256": "eda1cf36f2c34e092ae7b80215f4702c4864f5b00c539baa15cb946ad0d325e5"
+    },
+    "web/src/features/accounts/project-certification.css": {
+      "sha256": "25ab25ba6b47089a608f5fe3f648b1eb0ff8883d4c3c5fdbd6e406c9eceda0bc",
+      "destination_sha256": "25ab25ba6b47089a608f5fe3f648b1eb0ff8883d4c3c5fdbd6e406c9eceda0bc"
+    },
+    "web/src/features/accounts/queryKeys.ts": {
+      "sha256": "c7ced9940885c4db0be69ae300e58696d4cd2addaa8be5cc3bd839e32a6f545e",
+      "destination_sha256": "c7ced9940885c4db0be69ae300e58696d4cd2addaa8be5cc3bd839e32a6f545e"
+    },
+    "web/src/features/accounts/useAccountPanel.ts": {
+      "sha256": "c385b665e6ff7a728a8e14cbe21cde147787ece0f46884d96fec6ab06d3b6983",
+      "destination_sha256": "c385b665e6ff7a728a8e14cbe21cde147787ece0f46884d96fec6ab06d3b6983"
+    },
+    "web/src/features/accounts/useRuntimeAccess.ts": {
+      "sha256": "6006e235f5b4bc6730fd42a38f50c2d1812fd1308ee102dc24417d8bb4d3d874",
+      "destination_sha256": "6006e235f5b4bc6730fd42a38f50c2d1812fd1308ee102dc24417d8bb4d3d874"
+    },
+    "web/src/features/amadeus/ActionIcon.tsx": {
+      "sha256": "af4f3b1df8b56b61faf3bb7764172f2e047db5f944340fe894aaf81edfc0ae08",
+      "destination_sha256": "af4f3b1df8b56b61faf3bb7764172f2e047db5f944340fe894aaf81edfc0ae08"
+    },
+    "web/src/features/amadeus/ActivityFeed.tsx": {
+      "sha256": "ba735826e5966e4574b2357b2a8d08fa7b0cff39414cc7b9cf8bfa603c2ee2fe",
+      "destination_sha256": "ba735826e5966e4574b2357b2a8d08fa7b0cff39414cc7b9cf8bfa603c2ee2fe"
+    },
+    "web/src/features/amadeus/AttachmentReference.tsx": {
+      "sha256": "89291f77453456ad0cd789d47feb5a826877b46fb787452051f12a6aba63b15a",
+      "destination_sha256": "89291f77453456ad0cd789d47feb5a826877b46fb787452051f12a6aba63b15a"
+    },
+    "web/src/features/amadeus/Avatar.tsx": {
+      "sha256": "43de9b20042dae3e03ff45c444f78029d2354809922f434964849bfe51c8d167",
+      "destination_sha256": "43de9b20042dae3e03ff45c444f78029d2354809922f434964849bfe51c8d167"
+    },
+    "web/src/features/amadeus/CapabilityDialog.tsx": {
+      "sha256": "90bec171569deb3667f75f225ee9f324e69f0b2c6bd04c1b30266accd3e9d7ff",
+      "destination_sha256": "90bec171569deb3667f75f225ee9f324e69f0b2c6bd04c1b30266accd3e9d7ff"
+    },
+    "web/src/features/amadeus/ComposerActions.tsx": {
+      "sha256": "2242dea494b99386a52bff193c562a52ff33e4edb83047cced4fc96d80c0ffe5",
+      "destination_sha256": "2242dea494b99386a52bff193c562a52ff33e4edb83047cced4fc96d80c0ffe5"
+    },
+    "web/src/features/amadeus/ComposerAttachments.tsx": {
+      "sha256": "fad95dba05908e7f44a852cca4d1ef9d4de629cd45c1b5dcd1eb7ae4d59c8d00",
+      "destination_sha256": "fad95dba05908e7f44a852cca4d1ef9d4de629cd45c1b5dcd1eb7ae4d59c8d00"
+    },
+    "web/src/features/amadeus/ComposerModels.tsx": {
+      "sha256": "1f28a0e35be8ed60750ade1c94a53578dccec77bab8a3dc676b92642e7846342",
+      "destination_sha256": "1f28a0e35be8ed60750ade1c94a53578dccec77bab8a3dc676b92642e7846342"
+    },
+    "web/src/features/amadeus/ComposerTools.tsx": {
+      "sha256": "946d4d5ce666ab8bfc2a0a1cb25e0c7e5c2968d055ce096c0a56782f2e9f31a7",
+      "destination_sha256": "946d4d5ce666ab8bfc2a0a1cb25e0c7e5c2968d055ce096c0a56782f2e9f31a7"
+    },
+    "web/src/features/amadeus/ContextPanel.tsx": {
+      "sha256": "3f683947510121b30e036dd41d51b5f3f90a4d00757eb7e1caf40d262bae24cb",
+      "destination_sha256": "3f683947510121b30e036dd41d51b5f3f90a4d00757eb7e1caf40d262bae24cb"
+    },
+    "web/src/features/amadeus/ConversationHistoryRow.tsx": {
+      "sha256": "6c13142f59f28fd62ac1433631ddc05f88e4e8d5ea16a207f5fdf455282c3d31",
+      "destination_sha256": "6c13142f59f28fd62ac1433631ddc05f88e4e8d5ea16a207f5fdf455282c3d31"
+    },
+    "web/src/features/amadeus/GeneratedImageCard.tsx": {
+      "sha256": "f52f7ab07af66ee94346991e538410f297c6a5a56a78d71c22c8acd0486d0cf0",
+      "destination_sha256": "f52f7ab07af66ee94346991e538410f297c6a5a56a78d71c22c8acd0486d0cf0"
+    },
+    "web/src/features/amadeus/InstructionStatus.tsx": {
+      "sha256": "2d0fda242f121deb92843b657da277690f975fef7dcb653a97442a40d2ce5755",
+      "destination_sha256": "2d0fda242f121deb92843b657da277690f975fef7dcb653a97442a40d2ce5755"
+    },
+    "web/src/features/amadeus/MessageActions.tsx": {
+      "sha256": "9613fcec584c31a7415784121cc97a42dffe0d8a72ad58e55cb2ff8226a617bd",
+      "destination_sha256": "9613fcec584c31a7415784121cc97a42dffe0d8a72ad58e55cb2ff8226a617bd"
+    },
+    "web/src/features/amadeus/PageContext.tsx": {
+      "sha256": "961d10cf268b9897b0c8cf4a325d90ccb87d8e970aa5675272f3a10513135d97",
+      "destination_sha256": "961d10cf268b9897b0c8cf4a325d90ccb87d8e970aa5675272f3a10513135d97"
+    },
+    "web/src/features/amadeus/PageProvider.tsx": {
+      "sha256": "c2766cb96f419b2021fe4408eb65ad857a07767d9d28943ce3e41d7a0e2dce0d",
+      "destination_sha256": "c2766cb96f419b2021fe4408eb65ad857a07767d9d28943ce3e41d7a0e2dce0d"
+    },
+    "web/src/features/amadeus/ProjectPicker.tsx": {
+      "sha256": "4077422d0ea70f998c7f4c58c0d96e84df7c8fad38e877c7e0db3716a0d57aab",
+      "destination_sha256": "4077422d0ea70f998c7f4c58c0d96e84df7c8fad38e877c7e0db3716a0d57aab"
+    },
+    "web/src/features/amadeus/ReferenceChip.tsx": {
+      "sha256": "9d7089a7f2661a3494a962e50dc2e39cc414ad8c9129a8196898bcb6014b5711",
+      "destination_sha256": "9d7089a7f2661a3494a962e50dc2e39cc414ad8c9129a8196898bcb6014b5711"
+    },
+    "web/src/features/amadeus/RevisionCards.tsx": {
+      "sha256": "cc142d5ab9a3d6009af7c769937905d2094280d534da660716d7674511368cfc",
+      "destination_sha256": "cc142d5ab9a3d6009af7c769937905d2094280d534da660716d7674511368cfc"
+    },
+    "web/src/features/amadeus/SourceHost.tsx": {
+      "sha256": "bf48b6dfe3c1b01eb5c863281035856c85bb4a68cfe208ecbf2abfbcbad9533b",
+      "destination_sha256": "bf48b6dfe3c1b01eb5c863281035856c85bb4a68cfe208ecbf2abfbcbad9533b"
+    },
+    "web/src/features/amadeus/SplitResizeHandle.tsx": {
+      "sha256": "d95567d834b2df40f05982f7073e32fa7664b282f4a918267aaca02e5e48efbd",
+      "destination_sha256": "d95567d834b2df40f05982f7073e32fa7664b282f4a918267aaca02e5e48efbd"
+    },
+    "web/src/features/amadeus/TranscriptMarkdown.tsx": {
+      "sha256": "90bbcf6296f965d7c141f1dae40ed1a373f77e25c8d49bc595fa6172489ff444",
+      "destination_sha256": "90bbcf6296f965d7c141f1dae40ed1a373f77e25c8d49bc595fa6172489ff444"
+    },
+    "web/src/features/amadeus/TranscriptViewport.tsx": {
+      "sha256": "8f4fec3356fcd9a3b7f594500efafba17bc86f52ef01b6007c38183cbf3b3d1c",
+      "destination_sha256": "8f4fec3356fcd9a3b7f594500efafba17bc86f52ef01b6007c38183cbf3b3d1c"
+    },
+    "web/src/features/amadeus/UsageIndicators.tsx": {
+      "sha256": "c667b6fcea5f1a819cb86bb5ab52ce61644020e902c81ae77c91981ca9ee099a",
+      "destination_sha256": "c667b6fcea5f1a819cb86bb5ab52ce61644020e902c81ae77c91981ca9ee099a"
+    },
+    "web/src/features/amadeus/Window.tsx": {
+      "sha256": "00c0d88d6ebbcca069f5172edf4b37b590fa9decb26eb552eec0a84b0538b00c",
+      "destination_sha256": "00c0d88d6ebbcca069f5172edf4b37b590fa9decb26eb552eec0a84b0538b00c"
+    },
+    "web/src/features/amadeus/activity-feed.css": {
+      "sha256": "24284df7e5b7812c27bc1d47e745780c5c9be50b75cda886c60de506ac8f97dc",
+      "destination_sha256": "24284df7e5b7812c27bc1d47e745780c5c9be50b75cda886c60de506ac8f97dc"
+    },
+    "web/src/features/amadeus/answerQuestion.ts": {
+      "sha256": "54f1b7f7898abd206ff9e162a19e99cad843d708eed9e2305058036523bb9fee",
+      "destination_sha256": "54f1b7f7898abd206ff9e162a19e99cad843d708eed9e2305058036523bb9fee"
+    },
+    "web/src/features/amadeus/approval.ts": {
+      "sha256": "48051e4b5e85d9ae7f7b9f4975a32f3d51e587f4c9ae1dbed39f0b47eff7cab8",
+      "destination_sha256": "48051e4b5e85d9ae7f7b9f4975a32f3d51e587f4c9ae1dbed39f0b47eff7cab8"
+    },
+    "web/src/features/amadeus/attachmentImport.ts": {
+      "sha256": "2c72246c62acd173b5c275234d749478a6d89280cbc453258335c216981eee8b",
+      "destination_sha256": "2c72246c62acd173b5c275234d749478a6d89280cbc453258335c216981eee8b"
+    },
+    "web/src/features/amadeus/avatarModel.ts": {
+      "sha256": "e0f89c6e25f20caa4021baadbe47ff12abcb09955f2067bb08e872749dc628fd",
+      "destination_sha256": "e0f89c6e25f20caa4021baadbe47ff12abcb09955f2067bb08e872749dc628fd"
+    },
+    "web/src/features/amadeus/bottomFollowIntent.ts": {
+      "sha256": "5167f4cd6fba6ae83b926c966a184422690ef8423fccacde8967a2a2631bc915",
+      "destination_sha256": "5167f4cd6fba6ae83b926c966a184422690ef8423fccacde8967a2a2631bc915"
+    },
+    "web/src/features/amadeus/capability-dialog.css": {
+      "sha256": "5c10b7bae27a964c3dd22f50df2eb8187f07895b733365678e22a0a67fd80c8c",
+      "destination_sha256": "5c10b7bae27a964c3dd22f50df2eb8187f07895b733365678e22a0a67fd80c8c"
+    },
+    "web/src/features/amadeus/composer.css": {
+      "sha256": "f06ae02f2b22153bab124b8698eeae40baa6ec4db3b7e4603bf1668c9d79ae77",
+      "destination_sha256": "f06ae02f2b22153bab124b8698eeae40baa6ec4db3b7e4603bf1668c9d79ae77"
+    },
+    "web/src/features/amadeus/context-panel.css": {
+      "sha256": "e9d4da8695d69d909dfd1ea0fc8e08d529d0878dc8586d423f60e43ebf1d3fd1",
+      "destination_sha256": "e9d4da8695d69d909dfd1ea0fc8e08d529d0878dc8586d423f60e43ebf1d3fd1"
+    },
+    "web/src/features/amadeus/conversation-layout.css": {
+      "sha256": "ca1e07849c7f60d6f34d16a9adb1ecaca96cd99cbaef07ad156a3ddb56a2b417",
+      "destination_sha256": "ca1e07849c7f60d6f34d16a9adb1ecaca96cd99cbaef07ad156a3ddb56a2b417"
+    },
+    "web/src/features/amadeus/conversationActions.ts": {
+      "sha256": "f67f99b440553102e329120210430a44f15c0721a8b490cb128293b5033cfa8c",
+      "destination_sha256": "f67f99b440553102e329120210430a44f15c0721a8b490cb128293b5033cfa8c"
+    },
+    "web/src/features/amadeus/conversationGroups.ts": {
+      "sha256": "e45b288b9124ea0adba7544021202302e6f1159901c38c012939fba802d1d5c0",
+      "destination_sha256": "e45b288b9124ea0adba7544021202302e6f1159901c38c012939fba802d1d5c0"
+    },
+    "web/src/features/amadeus/conversationUsage.ts": {
+      "sha256": "91d97da9c6ff754d1967f330c9de78700508cb025aa8eb233535f404b3987355",
+      "destination_sha256": "91d97da9c6ff754d1967f330c9de78700508cb025aa8eb233535f404b3987355"
+    },
+    "web/src/features/amadeus/displayTimeline.ts": {
+      "sha256": "2176776db317536418ddcf973e1ae8730bb46977063e4419284e7d4a207de7fd",
+      "destination_sha256": "2176776db317536418ddcf973e1ae8730bb46977063e4419284e7d4a207de7fd"
+    },
+    "web/src/features/amadeus/elementReferences.ts": {
+      "sha256": "9cc23029903b62e3bd32f4502f2efbed3e12c713aa235d2ccdf128418d90e591",
+      "destination_sha256": "9cc23029903b62e3bd32f4502f2efbed3e12c713aa235d2ccdf128418d90e591"
+    },
+    "web/src/features/amadeus/history.ts": {
+      "sha256": "df79a05b43a9f4e93101d0b211a9444769fd6278a80d199a142d3163f077ab8d",
+      "destination_sha256": "df79a05b43a9f4e93101d0b211a9444769fd6278a80d199a142d3163f077ab8d"
+    },
+    "web/src/features/amadeus/message-controls.css": {
+      "sha256": "d55c0b6e3321b6693e87d3a16a80b82826fea3293777d589669d66f80534e569",
+      "destination_sha256": "d55c0b6e3321b6693e87d3a16a80b82826fea3293777d589669d66f80534e569"
+    },
+    "web/src/features/amadeus/pageBridge.ts": {
+      "sha256": "06d3aaf5f4f20487d009a4a15e41cf3a1e68fe914c3833c827771b8c00d02330",
+      "destination_sha256": "06d3aaf5f4f20487d009a4a15e41cf3a1e68fe914c3833c827771b8c00d02330"
+    },
+    "web/src/features/amadeus/project-picker.css": {
+      "sha256": "ed5011a03b759c9d4ce64371c8db28861962ccddcbd0f3272d217fcb7bf29db0",
+      "destination_sha256": "ed5011a03b759c9d4ce64371c8db28861962ccddcbd0f3272d217fcb7bf29db0"
+    },
+    "web/src/features/amadeus/projectScope.ts": {
+      "sha256": "1e6e57cea72375d56899aecf68ee6b689346b0b41b82ccb77a705714b3cea6c9",
+      "destination_sha256": "1e6e57cea72375d56899aecf68ee6b689346b0b41b82ccb77a705714b3cea6c9"
+    },
+    "web/src/features/amadeus/protocol.ts": {
+      "sha256": "b25dae0ce6d35d0cc1bd28c332a77716e28a2637fca5b94221ec187a43464732",
+      "destination_sha256": "b25dae0ce6d35d0cc1bd28c332a77716e28a2637fca5b94221ec187a43464732"
+    },
+    "web/src/features/amadeus/revisionConflict.ts": {
+      "sha256": "54ca78347928c73bb48f5aa1ad47ccfbcb07b5853026b192162c88a2ec6d7a2e",
+      "destination_sha256": "54ca78347928c73bb48f5aa1ad47ccfbcb07b5853026b192162c88a2ec6d7a2e"
+    },
+    "web/src/features/amadeus/side-rail.css": {
+      "sha256": "ad40b41f379277b2cb81a6ef828e0a132ba228ce92e8de0d2670dd1706c744e6",
+      "destination_sha256": "ad40b41f379277b2cb81a6ef828e0a132ba228ce92e8de0d2670dd1706c744e6"
+    },
+    "web/src/features/amadeus/sidebar.css": {
+      "sha256": "a3b910960c06110727004a31fc76e0c1535966282fff8992e3407136a223b4ff",
+      "destination_sha256": "a3b910960c06110727004a31fc76e0c1535966282fff8992e3407136a223b4ff"
+    },
+    "web/src/features/amadeus/source.css": {
+      "sha256": "7a2ba6b8559f27b5febd660dcb34d3be3c0a9701e9560aeed8674c27e86b240b",
+      "destination_sha256": "7a2ba6b8559f27b5febd660dcb34d3be3c0a9701e9560aeed8674c27e86b240b"
+    },
+    "web/src/features/amadeus/streamingMarkdown.ts": {
+      "sha256": "bd174d984d42ec72022d7eb5d46487a0619f7ed07117b54e9ba80c5bfb05a988",
+      "destination_sha256": "bd174d984d42ec72022d7eb5d46487a0619f7ed07117b54e9ba80c5bfb05a988"
+    },
+    "web/src/features/amadeus/tabState.ts": {
+      "sha256": "bb5cd985437ebc277d883e00edde67dc72c7fb3c1f734ff3260b5cf57734a972",
+      "destination_sha256": "bb5cd985437ebc277d883e00edde67dc72c7fb3c1f734ff3260b5cf57734a972"
+    },
+    "web/src/features/amadeus/transcript.css": {
+      "sha256": "3f3ec6fc31a92dda0c6a7e3e684721f81bfc8cb0d3756bf0a596fa4ab747c949",
+      "destination_sha256": "3f3ec6fc31a92dda0c6a7e3e684721f81bfc8cb0d3756bf0a596fa4ab747c949"
+    },
+    "web/src/features/amadeus/useAmadeusAttachments.ts": {
+      "sha256": "b96fe7d475079a685042e81e0dca1f859fae837c24850f70acb25a42f97ca824",
+      "destination_sha256": "b96fe7d475079a685042e81e0dca1f859fae837c24850f70acb25a42f97ca824"
+    },
+    "web/src/features/amadeus/useAmadeusCapabilities.ts": {
+      "sha256": "6bfb57eb045f1986d8a36e1be27b658405a46c3f4c0d7347b46e58ebe13760a4",
+      "destination_sha256": "6bfb57eb045f1986d8a36e1be27b658405a46c3f4c0d7347b46e58ebe13760a4"
+    },
+    "web/src/features/amadeus/useAmadeusController.ts": {
+      "sha256": "73fd44be7a09e132e3b6552721b83fdf927e6fd0a6607f94ff4693aa47475e65",
+      "destination_sha256": "73fd44be7a09e132e3b6552721b83fdf927e6fd0a6607f94ff4693aa47475e65"
+    },
+    "web/src/features/amadeus/useAmadeusData.ts": {
+      "sha256": "766b83872bd682adefa2b3e35a36eff6d2fee9d5e8f79591039068a6b70c1e02",
+      "destination_sha256": "766b83872bd682adefa2b3e35a36eff6d2fee9d5e8f79591039068a6b70c1e02"
+    },
+    "web/src/features/amadeus/useAmadeusRun.ts": {
+      "sha256": "d753eb3687a9d03668d191c15a2902dafd9cc4b850af8e1418b36e0206c7a677",
+      "destination_sha256": "d753eb3687a9d03668d191c15a2902dafd9cc4b850af8e1418b36e0206c7a677"
+    },
+    "web/src/features/amadeus/useAppearance.ts": {
+      "sha256": "b0f845a0dec4ba816d741d3241fb7a8c74dc86ffc17148af9b718221dccca181",
+      "destination_sha256": "b0f845a0dec4ba816d741d3241fb7a8c74dc86ffc17148af9b718221dccca181"
+    },
+    "web/src/features/amadeus/useMessageActions.ts": {
+      "sha256": "87c7d7d8c5c7de1bd6c55b5bd3b268d749c5eef167435661b43a9bae4d659754",
+      "destination_sha256": "87c7d7d8c5c7de1bd6c55b5bd3b268d749c5eef167435661b43a9bae4d659754"
+    },
+    "web/src/features/amadeus/useProjectSelection.ts": {
+      "sha256": "e4860316dc4c67715d1cef39258a2ef2e53848cb0a9b18074d34eaf90e243d73",
+      "destination_sha256": "e4860316dc4c67715d1cef39258a2ef2e53848cb0a9b18074d34eaf90e243d73"
+    },
+    "web/src/features/amadeus/window-theme.css": {
+      "sha256": "2f8cdf4b4a7ce1d976c07ae126584ad13f266fec4c9ab7a4a47818ec19daf57d",
+      "destination_sha256": "2f8cdf4b4a7ce1d976c07ae126584ad13f266fec4c9ab7a4a47818ec19daf57d"
+    },
+    "web/src/features/amadeus/window.css": {
+      "sha256": "58927ca1906f2fdcb80ec2ef915e689fba63f66a56c66284596e777d1e4d4aa2",
+      "destination_sha256": "58927ca1906f2fdcb80ec2ef915e689fba63f66a56c66284596e777d1e4d4aa2"
+    },
+    "web/src/features/applications/ApplicationCard.tsx": {
+      "sha256": "bae993ee631b4e52e0445448a6c7e29df7ebb4100b70429290725191322d7021",
+      "destination_sha256": "bae993ee631b4e52e0445448a6c7e29df7ebb4100b70429290725191322d7021"
+    },
+    "web/src/features/applications/applications.css": {
+      "sha256": "20116d97b46cbddee751a99e884e4f6eeb776998daeb81c8ae4a187f36cdb730",
+      "destination_sha256": "20116d97b46cbddee751a99e884e4f6eeb776998daeb81c8ae4a187f36cdb730"
+    },
+    "web/src/features/applications/catalog.ts": {
+      "sha256": "754e729c0fb237fa05687d7707ee0fcadf69ce80e79ce07b33200f1be983cad3",
+      "destination_sha256": "754e729c0fb237fa05687d7707ee0fcadf69ce80e79ce07b33200f1be983cad3"
+    },
+    "web/src/features/applications/definitions.ts": {
+      "sha256": "1abcc58b41e6b596b1d319b7551da5f517dc6c5be2b84c7501b0fcad356b033e",
+      "destination_sha256": "1abcc58b41e6b596b1d319b7551da5f517dc6c5be2b84c7501b0fcad356b033e"
+    },
+    "web/src/features/applications/index.ts": {
+      "sha256": "a73da0d1c1dddf3e1fdcfbb6d4ae8cf564d991e3bacc02f60c04b21ad8121744",
+      "destination_sha256": "a73da0d1c1dddf3e1fdcfbb6d4ae8cf564d991e3bacc02f60c04b21ad8121744"
+    },
+    "web/src/features/applications/module.ts": {
+      "sha256": "aeb02465b36e0b73507b7a17606051aaaff707aeeb9d5dc3aa20ff6f89ee8196",
+      "destination_sha256": "aeb02465b36e0b73507b7a17606051aaaff707aeeb9d5dc3aa20ff6f89ee8196"
+    },
+    "web/src/features/code-agents/AgentLogo.tsx": {
+      "sha256": "c1e50c49ebc0b0e238cda33016fc00b91b8aaf155f9ddc83ef15426e02601976",
+      "destination_sha256": "c1e50c49ebc0b0e238cda33016fc00b91b8aaf155f9ddc83ef15426e02601976"
+    },
+    "web/src/features/code-agents/agent-logo.css": {
+      "sha256": "a9547e3c99152c9bf28bce4d64c1a8e1ba771c392340168cb8bb7c94c4c281f0",
+      "destination_sha256": "a9547e3c99152c9bf28bce4d64c1a8e1ba771c392340168cb8bb7c94c4c281f0"
+    },
+    "web/src/features/code-agents/api.ts": {
+      "sha256": "24295a33e90bcf8a01b65ec1bca2850aa76090f7c7caf997ad6be595fcd2cf0f",
+      "destination_sha256": "24295a33e90bcf8a01b65ec1bca2850aa76090f7c7caf997ad6be595fcd2cf0f"
+    },
+    "web/src/features/code-agents/index.ts": {
+      "sha256": "4dcdfae1983744914519036a3682b6b7521af31a751e468d69235b707e19b244",
+      "destination_sha256": "4dcdfae1983744914519036a3682b6b7521af31a751e468d69235b707e19b244"
+    },
+    "web/src/features/files/AssetBrowser.tsx": {
+      "sha256": "f3a3c51710dae10b8e747a46788db19a81bf7a0208319d076c272295c1fe0502",
+      "destination_sha256": "f3a3c51710dae10b8e747a46788db19a81bf7a0208319d076c272295c1fe0502"
+    },
+    "web/src/features/files/AssetBrowserEditorDialog.tsx": {
+      "sha256": "e8f017a124eda833e177f17a72019579083cfa0c2f09957ae9764f1e5174b058",
+      "destination_sha256": "e8f017a124eda833e177f17a72019579083cfa0c2f09957ae9764f1e5174b058"
+    },
+    "web/src/features/files/AssetBrowserParts.tsx": {
+      "sha256": "80676f31a1cfef3949b05491cf56c7567e7a4714d9b9d10fb65e9a6650158de8",
+      "destination_sha256": "80676f31a1cfef3949b05491cf56c7567e7a4714d9b9d10fb65e9a6650158de8"
+    },
+    "web/src/features/files/FileBrowserLocation.tsx": {
+      "sha256": "6c72a7eb89d9485e8adb007a9166433211932e521d2f07db5d4f0841fa3daedd",
+      "destination_sha256": "6c72a7eb89d9485e8adb007a9166433211932e521d2f07db5d4f0841fa3daedd"
+    },
+    "web/src/features/files/FileEmptyState.tsx": {
+      "sha256": "0ef32253af7425affbb42c835326cddb92b252021f0f17bfd33b1efcdee64c96",
+      "destination_sha256": "0ef32253af7425affbb42c835326cddb92b252021f0f17bfd33b1efcdee64c96"
+    },
+    "web/src/features/files/FileLibraryActions.tsx": {
+      "sha256": "c954ee804021535fa6e6fa8f0e8354187b2381b7f387aaa56103308932eaca38",
+      "destination_sha256": "c954ee804021535fa6e6fa8f0e8354187b2381b7f387aaa56103308932eaca38"
+    },
+    "web/src/features/files/FileManagementPage.tsx": {
+      "sha256": "9a76c79fd6c503c64b50b6ea78afe72c3b144db2de168adb385400909b4a87ec",
+      "destination_sha256": "9a76c79fd6c503c64b50b6ea78afe72c3b144db2de168adb385400909b4a87ec"
+    },
+    "web/src/features/files/FileMediaPlayer.tsx": {
+      "sha256": "5d002daf7294b678c65892865c21be6964255c25a01bd5c5cbe157ce867df1b9",
+      "destination_sha256": "5d002daf7294b678c65892865c21be6964255c25a01bd5c5cbe157ce867df1b9"
+    },
+    "web/src/features/files/FilePreviewDialog.tsx": {
+      "sha256": "d8848ee46089f1e0524578985f5e81a73fd2edd89651892c77a50e8e595d8247",
+      "destination_sha256": "d8848ee46089f1e0524578985f5e81a73fd2edd89651892c77a50e8e595d8247"
+    },
+    "web/src/features/files/FileThumbnail.tsx": {
+      "sha256": "87cbb73001b2dea2c1d3fbf3964ce4624c1bb40f49d850564e4dfcfdc9abaf9d",
+      "destination_sha256": "87cbb73001b2dea2c1d3fbf3964ce4624c1bb40f49d850564e4dfcfdc9abaf9d"
+    },
+    "web/src/features/files/LibraryUploadDialogs.tsx": {
+      "sha256": "0d686b52fed95f5f13da890c7c347a0ba35d2ac4caabd3ae3456066208787497",
+      "destination_sha256": "0d686b52fed95f5f13da890c7c347a0ba35d2ac4caabd3ae3456066208787497"
+    },
+    "web/src/features/files/ReadOnlyFiles.tsx": {
+      "sha256": "417d86af9c993c2df456ee2995789c078d04b7f8095a9525055c28da01eedba1",
+      "destination_sha256": "417d86af9c993c2df456ee2995789c078d04b7f8095a9525055c28da01eedba1"
+    },
+    "web/src/features/files/api.ts": {
+      "sha256": "fabd11e09cf261cffd5d3249de400367774f0580f04648de2f986580f586e72c",
+      "destination_sha256": "fabd11e09cf261cffd5d3249de400367774f0580f04648de2f986580f586e72c"
+    },
+    "web/src/features/files/fileNames.ts": {
+      "sha256": "4af417ce3535fbf99402b834d2ddf24ff57db55384929aca33a0459ac09cfc83",
+      "destination_sha256": "4af417ce3535fbf99402b834d2ddf24ff57db55384929aca33a0459ac09cfc83"
+    },
+    "web/src/features/files/filePreview.ts": {
+      "sha256": "5e03eba9a31601a0e359059ff545144a396ea5cb15bffb33f31496e545699b55",
+      "destination_sha256": "5e03eba9a31601a0e359059ff545144a396ea5cb15bffb33f31496e545699b55"
+    },
+    "web/src/features/files/files.css": {
+      "sha256": "d7ef5908192a49c3edebecc9476f21c3485b670af73d370d02c42edb15cf0f5a",
+      "destination_sha256": "d7ef5908192a49c3edebecc9476f21c3485b670af73d370d02c42edb15cf0f5a"
+    },
+    "web/src/features/files/folderPaths.ts": {
+      "sha256": "635eababd1c1f6b1cfd5dc0aa30713d0a1180d1786abcc74fad3456179e329e2",
+      "destination_sha256": "635eababd1c1f6b1cfd5dc0aa30713d0a1180d1786abcc74fad3456179e329e2"
+    },
+    "web/src/features/files/index.ts": {
+      "sha256": "34363d03b04c24c72e6d34118605a223aad27d0e6824578a25eb6e6dd6801209",
+      "destination_sha256": "34363d03b04c24c72e6d34118605a223aad27d0e6824578a25eb6e6dd6801209"
+    },
+    "web/src/features/files/libraryStaging.ts": {
+      "sha256": "ab71af6b1c0213b4019a6d96f6c34965e3bec38499866627c3070d3eaec9efc1",
+      "destination_sha256": "ab71af6b1c0213b4019a6d96f6c34965e3bec38499866627c3070d3eaec9efc1"
+    },
+    "web/src/features/files/queryKeys.ts": {
+      "sha256": "e82a0f1d7f7f63426ce2ab7f58a4def51b773451ec8c2a806a3d4d5912e98ddd",
+      "destination_sha256": "e82a0f1d7f7f63426ce2ab7f58a4def51b773451ec8c2a806a3d4d5912e98ddd"
+    },
+    "web/src/features/files/styles/asset-browser-components.css": {
+      "sha256": "2c74da040dc0e66a782e4654f86e2546c40e8dccce4171e037734db209e51dad",
+      "destination_sha256": "2c74da040dc0e66a782e4654f86e2546c40e8dccce4171e037734db209e51dad"
+    },
+    "web/src/features/files/styles/asset-browser-foundation.css": {
+      "sha256": "2655f02cbd437cc2c2a93d08b58c977eade5c5695ae69ee627718881852d6c76",
+      "destination_sha256": "2655f02cbd437cc2c2a93d08b58c977eade5c5695ae69ee627718881852d6c76"
+    },
+    "web/src/features/files/styles/asset-browser.css": {
+      "sha256": "21ca2b067b54c351f84f65d91496f68711890f7e78c7729ca5bcdf5eb9d6d448",
+      "destination_sha256": "21ca2b067b54c351f84f65d91496f68711890f7e78c7729ca5bcdf5eb9d6d448"
+    },
+    "web/src/features/files/styles/file-content-preview.css": {
+      "sha256": "97bd4149c857d1b46d266fc9a0b0ab8546e84c53114daaf4b44b7abb1af426b5",
+      "destination_sha256": "97bd4149c857d1b46d266fc9a0b0ab8546e84c53114daaf4b44b7abb1af426b5"
+    },
+    "web/src/features/files/styles/file-library.css": {
+      "sha256": "cc50f7e143d734a3b4a68f6890859f4b94d8da4aba2c5926c523d02f43eca031",
+      "destination_sha256": "cc50f7e143d734a3b4a68f6890859f4b94d8da4aba2c5926c523d02f43eca031"
+    },
+    "web/src/features/files/styles/storage-maintenance-components.css": {
+      "sha256": "5f46b9c4810a5de9a5d1d1f8f9af046f234cb289feca14ca634482760882c481",
+      "destination_sha256": "5f46b9c4810a5de9a5d1d1f8f9af046f234cb289feca14ca634482760882c481"
+    },
+    "web/src/features/files/styles/storage-maintenance-foundation.css": {
+      "sha256": "ed690ec795ad87125b7ad17e592f2491d8172e0e3444a02d537671b84c4ed766",
+      "destination_sha256": "ed690ec795ad87125b7ad17e592f2491d8172e0e3444a02d537671b84c4ed766"
+    },
+    "web/src/features/files/styles/storage-maintenance.css": {
+      "sha256": "0d11c0ef919d5148e2b77dde05ad500cb06c3a45907a754aab0195e85ba0b240",
+      "destination_sha256": "0d11c0ef919d5148e2b77dde05ad500cb06c3a45907a754aab0195e85ba0b240"
+    },
+    "web/src/features/files/useAssetBrowserController.ts": {
+      "sha256": "da49d5444a74729fe179455ad60a84bc110da994d1378acad96f8190fdddf4b4",
+      "destination_sha256": "da49d5444a74729fe179455ad60a84bc110da994d1378acad96f8190fdddf4b4"
+    },
+    "web/src/features/galgame-workshop/ReadOnlyGalgame.tsx": {
+      "sha256": "bd6d7645b4554e9028abff52cb1bb21e718a22ef8217228f9207e3c29cc8d1d0",
+      "destination_sha256": "bd6d7645b4554e9028abff52cb1bb21e718a22ef8217228f9207e3c29cc8d1d0"
+    },
+    "web/src/features/galgame-workshop/api/asr.ts": {
+      "sha256": "43993594922f89565e40b77e71ac756fa8437a000d17752716d964a7e4aa530f",
+      "destination_sha256": "43993594922f89565e40b77e71ac756fa8437a000d17752716d964a7e4aa530f"
+    },
+    "web/src/features/galgame-workshop/api/assets.ts": {
+      "sha256": "4866423886868899c11590fbf35b0b79ccb07bb6d7ad4b3b3b7881a2ff3447bd",
+      "destination_sha256": "4866423886868899c11590fbf35b0b79ccb07bb6d7ad4b3b3b7881a2ff3447bd"
+    },
+    "web/src/features/galgame-workshop/api/dialogueBoxStyle.ts": {
+      "sha256": "22fa4b4a935fae8fd3128c5cd874a7050b778682711216bb386d674dc71aae90",
+      "destination_sha256": "22fa4b4a935fae8fd3128c5cd874a7050b778682711216bb386d674dc71aae90"
+    },
+    "web/src/features/galgame-workshop/api/index.ts": {
+      "sha256": "582059aa0a54d2d2e868636ab7fe7c3e3a5e36901d6d0c9be5db842bed93d69b",
+      "destination_sha256": "582059aa0a54d2d2e868636ab7fe7c3e3a5e36901d6d0c9be5db842bed93d69b"
+    },
+    "web/src/features/galgame-workshop/api/projects.ts": {
+      "sha256": "da612d2f5c325081cabdf930aed80429d26e0a6fc9f84cc6c8bf7438259d79c5",
+      "destination_sha256": "da612d2f5c325081cabdf930aed80429d26e0a6fc9f84cc6c8bf7438259d79c5"
+    },
+    "web/src/features/galgame-workshop/api/story.ts": {
+      "sha256": "f916ddc67e9ea8374a1805a496b5390c82a4d28b2252f02bfdaf345bf54ed38f",
+      "destination_sha256": "f916ddc67e9ea8374a1805a496b5390c82a4d28b2252f02bfdaf345bf54ed38f"
+    },
+    "web/src/features/galgame-workshop/api/storyDefaults.ts": {
+      "sha256": "7192844674bc6bd69fc474ddee76d2472b1ff1f7b58aa63631e281c2abe2987e",
+      "destination_sha256": "7192844674bc6bd69fc474ddee76d2472b1ff1f7b58aa63631e281c2abe2987e"
+    },
+    "web/src/features/galgame-workshop/api/storyNormalization.ts": {
+      "sha256": "1cc2f0fd4771f828c67c1d1f0f47b2fc34feb06819fc47200692955f3348a98d",
+      "destination_sha256": "1cc2f0fd4771f828c67c1d1f0f47b2fc34feb06819fc47200692955f3348a98d"
+    },
+    "web/src/features/galgame-workshop/api/types.ts": {
+      "sha256": "e57c4259c4de5a33d17bf1f9a3ce026b1ee60fb6bd6bf3b408c4b728d9bf5b05",
+      "destination_sha256": "e57c4259c4de5a33d17bf1f9a3ce026b1ee60fb6bd6bf3b408c4b728d9bf5b05"
+    },
+    "web/src/features/galgame-workshop/api/videoExports.ts": {
+      "sha256": "923e992f7c9976f45d559158629c2bf5dd636148cd5c4264aae61455b0cf8b4b",
+      "destination_sha256": "923e992f7c9976f45d559158629c2bf5dd636148cd5c4264aae61455b0cf8b4b"
+    },
+    "web/src/features/galgame-workshop/editor/AssetCenter.tsx": {
+      "sha256": "9184aeeb7be5778b2ccde1d22303de0df58175bcf556217a68e313ca79deefb4",
+      "destination_sha256": "9184aeeb7be5778b2ccde1d22303de0df58175bcf556217a68e313ca79deefb4"
+    },
+    "web/src/features/galgame-workshop/editor/AssetOverviewPreview.tsx": {
+      "sha256": "7224b4863e603fa256b1d75e5002d4e7a1ed970e6462f48f1ad4a66a11cbc7ef",
+      "destination_sha256": "7224b4863e603fa256b1d75e5002d4e7a1ed970e6462f48f1ad4a66a11cbc7ef"
+    },
+    "web/src/features/galgame-workshop/editor/AssetOverviewWorkspace.tsx": {
+      "sha256": "aaccf7e9e547fc8c72fa0d2b711de06b720fdd7a5eed7645b1d0e3acd552dfd5",
+      "destination_sha256": "aaccf7e9e547fc8c72fa0d2b711de06b720fdd7a5eed7645b1d0e3acd552dfd5"
+    },
+    "web/src/features/galgame-workshop/editor/AudioInspectorFields.tsx": {
+      "sha256": "1849dcc18bc7d4e4a138a402d81ca172c67c6f672d73ef8d2d447c12bb321e92",
+      "destination_sha256": "1849dcc18bc7d4e4a138a402d81ca172c67c6f672d73ef8d2d447c12bb321e92"
+    },
+    "web/src/features/galgame-workshop/editor/BlockInspectorView.tsx": {
+      "sha256": "dbbaefb588f3295f21a92d551de37b87eb189527e7643a5a30f0d5462723f48e",
+      "destination_sha256": "dbbaefb588f3295f21a92d551de37b87eb189527e7643a5a30f0d5462723f48e"
+    },
+    "web/src/features/galgame-workshop/editor/CgStageControls.tsx": {
+      "sha256": "89e7abda47694997bc0d3520d3eba03204b8f83acca5b127a229e42e88060ef4",
+      "destination_sha256": "89e7abda47694997bc0d3520d3eba03204b8f83acca5b127a229e42e88060ef4"
+    },
+    "web/src/features/galgame-workshop/editor/CharacterAvatar.tsx": {
+      "sha256": "a5eead8a2330df0b5a1396802a614fc9a82efc190756e4716da95758382decaf",
+      "destination_sha256": "a5eead8a2330df0b5a1396802a614fc9a82efc190756e4716da95758382decaf"
+    },
+    "web/src/features/galgame-workshop/editor/CharacterExpressionForm.tsx": {
+      "sha256": "6a8ce6dd6515a880fd2ae9009542ca08cc0d44c15517c8dd22f4932e87b3ed1e",
+      "destination_sha256": "6a8ce6dd6515a880fd2ae9009542ca08cc0d44c15517c8dd22f4932e87b3ed1e"
+    },
+    "web/src/features/galgame-workshop/editor/CharacterExpressionPresentation.tsx": {
+      "sha256": "44d4d0b1e35886c853f7470d95f0567fcc438daaf56bfd5eff5566870c94bc39",
+      "destination_sha256": "44d4d0b1e35886c853f7470d95f0567fcc438daaf56bfd5eff5566870c94bc39"
+    },
+    "web/src/features/galgame-workshop/editor/CharacterListPanel.tsx": {
+      "sha256": "34f4517892d16f7c731da91f5d03c038e533e841f9cf2935dc42824ed0ddaae5",
+      "destination_sha256": "34f4517892d16f7c731da91f5d03c038e533e841f9cf2935dc42824ed0ddaae5"
+    },
+    "web/src/features/galgame-workshop/editor/CharacterProfilePanel.tsx": {
+      "sha256": "d992e07746c5d3ec5141804b7648c704a02b4a09e83a35a651302fb855ac31b2",
+      "destination_sha256": "d992e07746c5d3ec5141804b7648c704a02b4a09e83a35a651302fb855ac31b2"
+    },
+    "web/src/features/galgame-workshop/editor/CharacterReferencePanel.tsx": {
+      "sha256": "23cfe1bebea928ef0b25947b8d7af3192b08518b1799e9397680e134a2acf116",
+      "destination_sha256": "23cfe1bebea928ef0b25947b8d7af3192b08518b1799e9397680e134a2acf116"
+    },
+    "web/src/features/galgame-workshop/editor/CharacterSkinPanel.tsx": {
+      "sha256": "321e639740648da116c4a98bd54383594c4bfac520a3f2917e746028aac596e4",
+      "destination_sha256": "321e639740648da116c4a98bd54383594c4bfac520a3f2917e746028aac596e4"
+    },
+    "web/src/features/galgame-workshop/editor/CharacterStageControls.tsx": {
+      "sha256": "9e160c19eaccade6cfb74e70f9577c58b0637b6abc189e4562160cd765bb0e95",
+      "destination_sha256": "9e160c19eaccade6cfb74e70f9577c58b0637b6abc189e4562160cd765bb0e95"
+    },
+    "web/src/features/galgame-workshop/editor/CharacterStageSettingsWorkspace.tsx": {
+      "sha256": "4ea7bcf55507e2dae09879f988ce8762dd88f444dceae7fddb874230f12e772f",
+      "destination_sha256": "4ea7bcf55507e2dae09879f988ce8762dd88f444dceae7fddb874230f12e772f"
+    },
+    "web/src/features/galgame-workshop/editor/CharacterVoicePanel.tsx": {
+      "sha256": "90ecaa2568b6a42d312ac343d2f9a57d8dc19059275a4f26918ae9bc72277c43",
+      "destination_sha256": "90ecaa2568b6a42d312ac343d2f9a57d8dc19059275a4f26918ae9bc72277c43"
+    },
+    "web/src/features/galgame-workshop/editor/CharacterWorkspace.tsx": {
+      "sha256": "29c8ca92693a792c2154f44416fbb1368a921cc8512b954e80f8cdf5d85615bc",
+      "destination_sha256": "29c8ca92693a792c2154f44416fbb1368a921cc8512b954e80f8cdf5d85615bc"
+    },
+    "web/src/features/galgame-workshop/editor/CharacterWorkspaceView.tsx": {
+      "sha256": "cbbb9e14d1935e00283fe7788417eadf32634c93cf04f5830855b8c876fd51f0",
+      "destination_sha256": "cbbb9e14d1935e00283fe7788417eadf32634c93cf04f5830855b8c876fd51f0"
+    },
+    "web/src/features/galgame-workshop/editor/CurtainInspectorFields.tsx": {
+      "sha256": "b0f2c1a2d5caf8a73e457b3a4e511fef24fb8e920e946a02aa2c6ed995232a49",
+      "destination_sha256": "b0f2c1a2d5caf8a73e457b3a4e511fef24fb8e920e946a02aa2c6ed995232a49"
+    },
+    "web/src/features/galgame-workshop/editor/DeterministicExportFrame.tsx": {
+      "sha256": "3bad37b1cf88d46e3df969251a1c220d37ceb6123b5096b049a7099abc161d32",
+      "destination_sha256": "3bad37b1cf88d46e3df969251a1c220d37ceb6123b5096b049a7099abc161d32"
+    },
+    "web/src/features/galgame-workshop/editor/DialogueFontScaleField.tsx": {
+      "sha256": "fa27dc6c6cdd499285f9b9a7f377589ce1ffcdc97d9006d99839643c1d5cab0b",
+      "destination_sha256": "fa27dc6c6cdd499285f9b9a7f377589ce1ffcdc97d9006d99839643c1d5cab0b"
+    },
+    "web/src/features/galgame-workshop/editor/DialogueInspectorFields.tsx": {
+      "sha256": "c2703ad7937f76d04505d9c2aed09a5de54ce6132636eef9a87cffd5c52b5616",
+      "destination_sha256": "c2703ad7937f76d04505d9c2aed09a5de54ce6132636eef9a87cffd5c52b5616"
+    },
+    "web/src/features/galgame-workshop/editor/DialogueStyleInspector.tsx": {
+      "sha256": "b6dce51b83ee50962fd5ebdf73d2d731e524e2a7d2a37b125ab60b0e80694d53",
+      "destination_sha256": "b6dce51b83ee50962fd5ebdf73d2d731e524e2a7d2a37b125ab60b0e80694d53"
+    },
+    "web/src/features/galgame-workshop/editor/DialogueVoiceBinding.tsx": {
+      "sha256": "385b2dbd9483660bf9994a5cdb13830f50295d4d6927f5b0549902fe4a12b68d",
+      "destination_sha256": "385b2dbd9483660bf9994a5cdb13830f50295d4d6927f5b0549902fe4a12b68d"
+    },
+    "web/src/features/galgame-workshop/editor/EditorFastPreviewOverlay.tsx": {
+      "sha256": "80e7a37eee276be9b6d747c0c8c46e69490745d169ba370e2c69eacd00cdedca",
+      "destination_sha256": "80e7a37eee276be9b6d747c0c8c46e69490745d169ba370e2c69eacd00cdedca"
+    },
+    "web/src/features/galgame-workshop/editor/EditorInspectors.tsx": {
+      "sha256": "4a3331d32ed8a30a096b99540b9a1f2ab7a130dbdb8f56521e6fa2e8105d6391",
+      "destination_sha256": "4a3331d32ed8a30a096b99540b9a1f2ab7a130dbdb8f56521e6fa2e8105d6391"
+    },
+    "web/src/features/galgame-workshop/editor/EditorSegmentPreviewDialog.tsx": {
+      "sha256": "33f0b1c4aa6988379924917e288971c8f1ac91ee23fe468a4e09ea6644489899",
+      "destination_sha256": "33f0b1c4aa6988379924917e288971c8f1ac91ee23fe468a4e09ea6644489899"
+    },
+    "web/src/features/galgame-workshop/editor/EditorShared.tsx": {
+      "sha256": "7f5596b18a08f3ec2d60a30cabb37fbca2cee2594950fa607832620ec969fdbd",
+      "destination_sha256": "7f5596b18a08f3ec2d60a30cabb37fbca2cee2594950fa607832620ec969fdbd"
+    },
+    "web/src/features/galgame-workshop/editor/ExpressionPortrait.tsx": {
+      "sha256": "82fb260e26caddb694021c3a8d0d6d6131840e2dbd6d7b5f4bd6041c177f1012",
+      "destination_sha256": "82fb260e26caddb694021c3a8d0d6d6131840e2dbd6d7b5f4bd6041c177f1012"
+    },
+    "web/src/features/galgame-workshop/editor/FastPreviewDialogueQueue.tsx": {
+      "sha256": "dffa4ce8fb1a89045f7bf83d31c20aafdd20ba04acb2b3731524e4fe54019752",
+      "destination_sha256": "dffa4ce8fb1a89045f7bf83d31c20aafdd20ba04acb2b3731524e4fe54019752"
+    },
+    "web/src/features/galgame-workshop/editor/FastPreviewInspector.tsx": {
+      "sha256": "019ac9feb4a33056507e48d91091e86cf1cfc095ab344c5892d8a7bcaa61ec90",
+      "destination_sha256": "019ac9feb4a33056507e48d91091e86cf1cfc095ab344c5892d8a7bcaa61ec90"
+    },
+    "web/src/features/galgame-workshop/editor/FastPreviewQuickEdit.tsx": {
+      "sha256": "76d6718b76047fc5ceaa4575061330ebcb76bcc4f130093b355ddadfc48a8646",
+      "destination_sha256": "76d6718b76047fc5ceaa4575061330ebcb76bcc4f130093b355ddadfc48a8646"
+    },
+    "web/src/features/galgame-workshop/editor/FastPreviewSaveActions.tsx": {
+      "sha256": "ee4ca92821c37091e21d0415b5f82b01a521d8ae71dcb57f0d45aaf3c5094461",
+      "destination_sha256": "ee4ca92821c37091e21d0415b5f82b01a521d8ae71dcb57f0d45aaf3c5094461"
+    },
+    "web/src/features/galgame-workshop/editor/FastPreviewStageActorList.tsx": {
+      "sha256": "5b1e583e868bfd11b6994d86089737e6f567e07a73bf9a1f32de3c012ba837ba",
+      "destination_sha256": "5b1e583e868bfd11b6994d86089737e6f567e07a73bf9a1f32de3c012ba837ba"
+    },
+    "web/src/features/galgame-workshop/editor/FastPreviewStageExpressionEditor.tsx": {
+      "sha256": "ce11748bbf8179ba812d95fb51829d6b2d971996f0479b40b95108e32c8f7944",
+      "destination_sha256": "ce11748bbf8179ba812d95fb51829d6b2d971996f0479b40b95108e32c8f7944"
+    },
+    "web/src/features/galgame-workshop/editor/FastPreviewWorkspace.tsx": {
+      "sha256": "8e9c0df0f6931347157edf1218ed889b775702930f969c40b8772ee46cb8b722",
+      "destination_sha256": "8e9c0df0f6931347157edf1218ed889b775702930f969c40b8772ee46cb8b722"
+    },
+    "web/src/features/galgame-workshop/editor/GalgameEditorScriptWorkspace.tsx": {
+      "sha256": "27b4eea439737e7a1cc0490727da18e27fceab3b92c4b10962111fe6c1c81e09",
+      "destination_sha256": "27b4eea439737e7a1cc0490727da18e27fceab3b92c4b10962111fe6c1c81e09"
+    },
+    "web/src/features/galgame-workshop/editor/GalgameEditorStatusAndSearch.tsx": {
+      "sha256": "5dc9a7a20785f0486b51430735ce57dda9ea2c0cd4c853dfa73a827306cc90f5",
+      "destination_sha256": "5dc9a7a20785f0486b51430735ce57dda9ea2c0cd4c853dfa73a827306cc90f5"
+    },
+    "web/src/features/galgame-workshop/editor/GalgameEditorStructurePanel.tsx": {
+      "sha256": "a8e44613bba2c18cd6f2f66cdc35933869cff07d246272d42e6e687802fbaa64",
+      "destination_sha256": "a8e44613bba2c18cd6f2f66cdc35933869cff07d246272d42e6e687802fbaa64"
+    },
+    "web/src/features/galgame-workshop/editor/GalgameEditorVideoExportDialog.tsx": {
+      "sha256": "97c95434cb67005671064f42bbcfe204c4ce4384370939f556d75a774856d413",
+      "destination_sha256": "97c95434cb67005671064f42bbcfe204c4ce4384370939f556d75a774856d413"
+    },
+    "web/src/features/galgame-workshop/editor/GalgameFastPreviewPage.tsx": {
+      "sha256": "4758b912e7b2cc7017fbab088a78dac7e3a74e62472435c57e8097980ae043ae",
+      "destination_sha256": "4758b912e7b2cc7017fbab088a78dac7e3a74e62472435c57e8097980ae043ae"
+    },
+    "web/src/features/galgame-workshop/editor/GalgameWorkshopEditorPage.tsx": {
+      "sha256": "d02e23b4882d29d7f2e783bbc5526e547df4eaa6fb262cfa10905100a2b09161",
+      "destination_sha256": "d02e23b4882d29d7f2e783bbc5526e547df4eaa6fb262cfa10905100a2b09161"
+    },
+    "web/src/features/galgame-workshop/editor/GalgameWorkshopEditorView.tsx": {
+      "sha256": "0e4eaf3c57b81ca851196a9dc46b5b329d7d379f2f58edff5b051e4cddb47311",
+      "destination_sha256": "0e4eaf3c57b81ca851196a9dc46b5b329d7d379f2f58edff5b051e4cddb47311"
+    },
+    "web/src/features/galgame-workshop/editor/GlobalStorySearch.tsx": {
+      "sha256": "afd610ce5318c9a53ea1061caa0c6fbc15bd0505056e8e94a88b95a3b6972645",
+      "destination_sha256": "afd610ce5318c9a53ea1061caa0c6fbc15bd0505056e8e94a88b95a3b6972645"
+    },
+    "web/src/features/galgame-workshop/editor/InspectorFieldControls.tsx": {
+      "sha256": "b98c4a3f0f52d1bcfbdac9fb92fb5c4737be2e7b3effa5075c80863c0828bf00",
+      "destination_sha256": "b98c4a3f0f52d1bcfbdac9fb92fb5c4737be2e7b3effa5075c80863c0828bf00"
+    },
+    "web/src/features/galgame-workshop/editor/MotionInspectorFields.tsx": {
+      "sha256": "9f8f0c93d7228ee845fcdfc71ac3fc45be280fe53e33a1cb241f6978f7b490d5",
+      "destination_sha256": "9f8f0c93d7228ee845fcdfc71ac3fc45be280fe53e33a1cb241f6978f7b490d5"
+    },
+    "web/src/features/galgame-workshop/editor/NarrativeMapWorkspace.tsx": {
+      "sha256": "3eb14c6c4534a4aa46a6e34dd2968a8762397103f876cfb1c1d5942386d84beb",
+      "destination_sha256": "3eb14c6c4534a4aa46a6e34dd2968a8762397103f876cfb1c1d5942386d84beb"
+    },
+    "web/src/features/galgame-workshop/editor/ProjectWorkspaces.tsx": {
+      "sha256": "4fb7cd92be31c345be55871c91e5174f12168e7e39912a56f4a6ce738a842ccb",
+      "destination_sha256": "4fb7cd92be31c345be55871c91e5174f12168e7e39912a56f4a6ce738a842ccb"
+    },
+    "web/src/features/galgame-workshop/editor/RichTextEditor.tsx": {
+      "sha256": "58236047aa6c7808131395eb36ad33729474445f8e302e33bd76084a642a2ded",
+      "destination_sha256": "58236047aa6c7808131395eb36ad33729474445f8e302e33bd76084a642a2ded"
+    },
+    "web/src/features/galgame-workshop/editor/RouteReport.tsx": {
+      "sha256": "26155a00970e25ab2713e70a5c4b0038a2479168b5200324e06de4446760ffe5",
+      "destination_sha256": "26155a00970e25ab2713e70a5c4b0038a2479168b5200324e06de4446760ffe5"
+    },
+    "web/src/features/galgame-workshop/editor/SceneTransitionInspector.tsx": {
+      "sha256": "46dd91a54ae69690f4075995c6c889624da637fda862100d122bd05e830d21b6",
+      "destination_sha256": "46dd91a54ae69690f4075995c6c889624da637fda862100d122bd05e830d21b6"
+    },
+    "web/src/features/galgame-workshop/editor/SoundWorkspace.tsx": {
+      "sha256": "7fd543b4b1b9506553a4467da2d2fd2a56116c68f0554ea1223adf552c57cb2f",
+      "destination_sha256": "7fd543b4b1b9506553a4467da2d2fd2a56116c68f0554ea1223adf552c57cb2f"
+    },
+    "web/src/features/galgame-workshop/editor/StageCastInspectorFields.tsx": {
+      "sha256": "35d36bd08f1b435224a5df7659eb02fd286b6f4378ba737dd3357610e383c89b",
+      "destination_sha256": "35d36bd08f1b435224a5df7659eb02fd286b6f4378ba737dd3357610e383c89b"
+    },
+    "web/src/features/galgame-workshop/editor/StageCommandCard.tsx": {
+      "sha256": "929aff134d0b2f873c398159dfdd33151dd7a54aa38d859a9a9c9c54bd97e995",
+      "destination_sha256": "929aff134d0b2f873c398159dfdd33151dd7a54aa38d859a9a9c9c54bd97e995"
+    },
+    "web/src/features/galgame-workshop/editor/StageStateOverview.tsx": {
+      "sha256": "e7ef1085b8610606359e0bfa50e47861fd76d050697b7aa2803afffba9f736bb",
+      "destination_sha256": "e7ef1085b8610606359e0bfa50e47861fd76d050697b7aa2803afffba9f736bb"
+    },
+    "web/src/features/galgame-workshop/editor/StoryAssetImage.tsx": {
+      "sha256": "a1da474be1030af0a660c6c9b08e3a0b3e39cc301f077c0b4c4accc914e7daac",
+      "destination_sha256": "a1da474be1030af0a660c6c9b08e3a0b3e39cc301f077c0b4c4accc914e7daac"
+    },
+    "web/src/features/galgame-workshop/editor/StoryAudioPicker.tsx": {
+      "sha256": "d7e5b18aaa2826e3b5971a0b535379ff585b479d9ebb3a19abcc0716332b9bc1",
+      "destination_sha256": "d7e5b18aaa2826e3b5971a0b535379ff585b479d9ebb3a19abcc0716332b9bc1"
+    },
+    "web/src/features/galgame-workshop/editor/StoryAudioPreview.tsx": {
+      "sha256": "73e80253e643e3258bd659f2d9edd56dff2e7e28cd8c4a0943f884fe58097308",
+      "destination_sha256": "73e80253e643e3258bd659f2d9edd56dff2e7e28cd8c4a0943f884fe58097308"
+    },
+    "web/src/features/galgame-workshop/editor/StoryBlockEditor.tsx": {
+      "sha256": "4dc5af5726bf5f8db15e617533cf6b3c93e79386ca49c994a24a22fc3a00a70b",
+      "destination_sha256": "4dc5af5726bf5f8db15e617533cf6b3c93e79386ca49c994a24a22fc3a00a70b"
+    },
+    "web/src/features/galgame-workshop/editor/StoryBlockEditorParts.tsx": {
+      "sha256": "8d233ba1d658f3524dedd5dcde9ff49a33fc536750eb501b78310d58f3708b3b",
+      "destination_sha256": "8d233ba1d658f3524dedd5dcde9ff49a33fc536750eb501b78310d58f3708b3b"
+    },
+    "web/src/features/galgame-workshop/editor/StoryBlockPresentationPicker.tsx": {
+      "sha256": "3d524e1bdc610692871d567c85e09f7cae7f7d0dacbd236899e99c40d855e071",
+      "destination_sha256": "3d524e1bdc610692871d567c85e09f7cae7f7d0dacbd236899e99c40d855e071"
+    },
+    "web/src/features/galgame-workshop/editor/StoryConflictBanner.tsx": {
+      "sha256": "5053fa9e90a39158227724f09945ad93584127ed960c07e826c2161f698a5a01",
+      "destination_sha256": "5053fa9e90a39158227724f09945ad93584127ed960c07e826c2161f698a5a01"
+    },
+    "web/src/features/galgame-workshop/editor/StoryImageCache.tsx": {
+      "sha256": "7e735e93a6707e4a49a3143325d9500e3a1db78284756b9b2c6d006d26bcf1b4",
+      "destination_sha256": "7e735e93a6707e4a49a3143325d9500e3a1db78284756b9b2c6d006d26bcf1b4"
+    },
+    "web/src/features/galgame-workshop/editor/StoryImagePicker.tsx": {
+      "sha256": "1d1c99f71ef53d1150d2c5e27167c81edc35d9475377ce7ffc367e14e3eb9637",
+      "destination_sha256": "1d1c99f71ef53d1150d2c5e27167c81edc35d9475377ce7ffc367e14e3eb9637"
+    },
+    "web/src/features/galgame-workshop/editor/StoryJsonView.tsx": {
+      "sha256": "999c826ed0b67538da8bf21ead37d09c11dd1d91e3a25d44ab9069de2cadcc0e",
+      "destination_sha256": "999c826ed0b67538da8bf21ead37d09c11dd1d91e3a25d44ab9069de2cadcc0e"
+    },
+    "web/src/features/galgame-workshop/editor/StoryLocalizationWorkspace.tsx": {
+      "sha256": "30421638eab6be41777776c46f5f70873621ecb0227d416ae4207f0f82b678c6",
+      "destination_sha256": "30421638eab6be41777776c46f5f70873621ecb0227d416ae4207f0f82b678c6"
+    },
+    "web/src/features/galgame-workshop/editor/StoryPlayer.tsx": {
+      "sha256": "e91f79bb01a67659a822c8ac042c328d686083155592f03860b2c1172bc72fa2",
+      "destination_sha256": "e91f79bb01a67659a822c8ac042c328d686083155592f03860b2c1172bc72fa2"
+    },
+    "web/src/features/galgame-workshop/editor/StoryPlayerContentLayer.tsx": {
+      "sha256": "898b33eeb40591a1520551818df5f3f8cd8cbeed03c0d6a80ee9afc86e0f56a2",
+      "destination_sha256": "898b33eeb40591a1520551818df5f3f8cd8cbeed03c0d6a80ee9afc86e0f56a2"
+    },
+    "web/src/features/galgame-workshop/editor/StoryPlayerControls.tsx": {
+      "sha256": "1ce030162e1e43284e904e1eb6a6e6c63c7833734223727073aa8e25c9e71a9a",
+      "destination_sha256": "1ce030162e1e43284e904e1eb6a6e6c63c7833734223727073aa8e25c9e71a9a"
+    },
+    "web/src/features/galgame-workshop/editor/StoryPlayerDialogueLayer.tsx": {
+      "sha256": "ac391061334f847e4b375d7b02c0df8b3726970f22843a3dc6b6780eacd3d2af",
+      "destination_sha256": "ac391061334f847e4b375d7b02c0df8b3726970f22843a3dc6b6780eacd3d2af"
+    },
+    "web/src/features/galgame-workshop/editor/StoryPlayerImageWarmup.tsx": {
+      "sha256": "43bea583438efdfdfd240d042f1ffd1ff6b6f9ea500d2b17446e96338739b681",
+      "destination_sha256": "43bea583438efdfdfd240d042f1ffd1ff6b6f9ea500d2b17446e96338739b681"
+    },
+    "web/src/features/galgame-workshop/editor/StoryPlayerView.tsx": {
+      "sha256": "6fcc94989cb0811078fe23afbdb947a2955d02e97864449cde3f6def7406f5ed",
+      "destination_sha256": "6fcc94989cb0811078fe23afbdb947a2955d02e97864449cde3f6def7406f5ed"
+    },
+    "web/src/features/galgame-workshop/editor/StoryTimelineEditor.tsx": {
+      "sha256": "59983815e5a99ae9f75e66676c40c7ea0fa417405a18e7ccd8657390163d076e",
+      "destination_sha256": "59983815e5a99ae9f75e66676c40c7ea0fa417405a18e7ccd8657390163d076e"
+    },
+    "web/src/features/galgame-workshop/editor/StoryTimelineToolbar.tsx": {
+      "sha256": "380a1ba289737c58071723c077f511e146f89ff063a2754bc9017beb883ade06",
+      "destination_sha256": "380a1ba289737c58071723c077f511e146f89ff063a2754bc9017beb883ade06"
+    },
+    "web/src/features/galgame-workshop/editor/TimelineAdvancedSettings.tsx": {
+      "sha256": "ddee5fcca3b7a4561793fa0362c1ce4dad173f77a861e7b57cce918421421e7a",
+      "destination_sha256": "ddee5fcca3b7a4561793fa0362c1ce4dad173f77a861e7b57cce918421421e7a"
+    },
+    "web/src/features/galgame-workshop/editor/TimelineGapInspector.tsx": {
+      "sha256": "65b5f944bb7f8dd4ff2578ece366883893238a5af77989b31a704a7a3b401d73",
+      "destination_sha256": "65b5f944bb7f8dd4ff2578ece366883893238a5af77989b31a704a7a3b401d73"
+    },
+    "web/src/features/galgame-workshop/editor/TimelinePlayheadAddMenu.tsx": {
+      "sha256": "4f6e151e0af530c3dde9223f7846219087fa567d08d71c136f50f1f4d415362d",
+      "destination_sha256": "4f6e151e0af530c3dde9223f7846219087fa567d08d71c136f50f1f4d415362d"
+    },
+    "web/src/features/galgame-workshop/editor/TimelineTrackLabels.tsx": {
+      "sha256": "81fb1f5724ccc0d9deab8c997d3b5080bd66db23360d5a62577d0fd19a124425",
+      "destination_sha256": "81fb1f5724ccc0d9deab8c997d3b5080bd66db23360d5a62577d0fd19a124425"
+    },
+    "web/src/features/galgame-workshop/editor/VideoCaptureFrameEditor.tsx": {
+      "sha256": "21a8af96ded8cbdfe39bc74d0337c294245e34d24f896fbcd09f6f2fe1e119a0",
+      "destination_sha256": "21a8af96ded8cbdfe39bc74d0337c294245e34d24f896fbcd09f6f2fe1e119a0"
+    },
+    "web/src/features/galgame-workshop/editor/VideoClipRangeEditor.tsx": {
+      "sha256": "f4d9ebef39cfb1a51d036e36b0e69ca6c1327e8e06e55bf83dec358fd40de62d",
+      "destination_sha256": "f4d9ebef39cfb1a51d036e36b0e69ca6c1327e8e06e55bf83dec358fd40de62d"
+    },
+    "web/src/features/galgame-workshop/editor/VideoClipTimecodeInput.tsx": {
+      "sha256": "94aae2cde5f61deab8fa66f4ad1928153ae828c80477bf93d97ee9b7baea8541",
+      "destination_sha256": "94aae2cde5f61deab8fa66f4ad1928153ae828c80477bf93d97ee9b7baea8541"
+    },
+    "web/src/features/galgame-workshop/editor/VideoEditorHandoffPanel.tsx": {
+      "sha256": "959e7cd0b5564c8a7f5c47371001687a41262416426951cd99051d300895ec3a",
+      "destination_sha256": "959e7cd0b5564c8a7f5c47371001687a41262416426951cd99051d300895ec3a"
+    },
+    "web/src/features/galgame-workshop/editor/VideoExportDialog.tsx": {
+      "sha256": "f1c0e1458ae8e142a07c0ca6463d488b1cb38d740e7d468d9b23f7501543c544",
+      "destination_sha256": "f1c0e1458ae8e142a07c0ca6463d488b1cb38d740e7d468d9b23f7501543c544"
+    },
+    "web/src/features/galgame-workshop/editor/VideoExportTaskProgress.tsx": {
+      "sha256": "7f3d517861d93745ec9976e379f4435a6b318f3ead0aac968e1852ccf1ae03a7",
+      "destination_sha256": "7f3d517861d93745ec9976e379f4435a6b318f3ead0aac968e1852ccf1ae03a7"
+    },
+    "web/src/features/galgame-workshop/editor/VideoWorkspace.tsx": {
+      "sha256": "84f4b619e2d3567f4ffd1934df3d6917ecbff3e840f99409d65586cccf2cf429",
+      "destination_sha256": "84f4b619e2d3567f4ffd1934df3d6917ecbff3e840f99409d65586cccf2cf429"
+    },
+    "web/src/features/galgame-workshop/editor/VisualWorkspace.tsx": {
+      "sha256": "cdbcd81f6f70b086129be116fbc69eae5068b4510d7ab3a5895bc22574bbb168",
+      "destination_sha256": "cdbcd81f6f70b086129be116fbc69eae5068b4510d7ab3a5895bc22574bbb168"
+    },
+    "web/src/features/galgame-workshop/editor/VisualWorkspaceView.tsx": {
+      "sha256": "bb151712f2e86c34b15534932721445a6d5a64acfd675e60413bf65b242554c6",
+      "destination_sha256": "bb151712f2e86c34b15534932721445a6d5a64acfd675e60413bf65b242554c6"
+    },
+    "web/src/features/galgame-workshop/editor/WaitInspectorFields.tsx": {
+      "sha256": "d8c3a540bf11cd0470385ee0dd14978513a9d4e6969e4b5e88be5c3fb5707e31",
+      "destination_sha256": "d8c3a540bf11cd0470385ee0dd14978513a9d4e6969e4b5e88be5c3fb5707e31"
+    },
+    "web/src/features/galgame-workshop/editor/assetOverviewModel.ts": {
+      "sha256": "a8afec54b832705732a0409b249f47ac0bdafd11bb79d84a27ba01f1d4845ae3",
+      "destination_sha256": "a8afec54b832705732a0409b249f47ac0bdafd11bb79d84a27ba01f1d4845ae3"
+    },
+    "web/src/features/galgame-workshop/editor/assets/AssetOverviewSummary.tsx": {
+      "sha256": "31a26bd11516d2f0c4195fd925bc41533d51794357acc7d3e2c3b6b8d4f6f76a",
+      "destination_sha256": "31a26bd11516d2f0c4195fd925bc41533d51794357acc7d3e2c3b6b8d4f6f76a"
+    },
+    "web/src/features/galgame-workshop/editor/assets/AssetOverviewView.tsx": {
+      "sha256": "5f7bcd2cdf3f9737a013f9fcbccfaab54835ba75cdb6036b3ea8f5de016687bb",
+      "destination_sha256": "5f7bcd2cdf3f9737a013f9fcbccfaab54835ba75cdb6036b3ea8f5de016687bb"
+    },
+    "web/src/features/galgame-workshop/editor/assets/DirectoryBranch.tsx": {
+      "sha256": "03363b436ff77583177bd0e161894e3e8bae825f2d1386ee5c0983f0a6d16137",
+      "destination_sha256": "03363b436ff77583177bd0e161894e3e8bae825f2d1386ee5c0983f0a6d16137"
+    },
+    "web/src/features/galgame-workshop/editor/assets/index.ts": {
+      "sha256": "860e85e0d7daf3a569c111903b6e3ddcff0bd026f98cb757453480c9623bd33a",
+      "destination_sha256": "860e85e0d7daf3a569c111903b6e3ddcff0bd026f98cb757453480c9623bd33a"
+    },
+    "web/src/features/galgame-workshop/editor/assets/useAssetOverviewController.ts": {
+      "sha256": "e71777648c73026908f4fb8deba047913a1e5483e4287efad7d6962f20fcbc32",
+      "destination_sha256": "e71777648c73026908f4fb8deba047913a1e5483e4287efad7d6962f20fcbc32"
+    },
+    "web/src/features/galgame-workshop/editor/audio/SoundWorkspaceView.tsx": {
+      "sha256": "74859a920bb2546184abb4189b9445ec15916e5f34002b1867b426fc7b7ba4ac",
+      "destination_sha256": "74859a920bb2546184abb4189b9445ec15916e5f34002b1867b426fc7b7ba4ac"
+    },
+    "web/src/features/galgame-workshop/editor/audio/index.ts": {
+      "sha256": "391c92b992c91df36e1d6b354d5ef8325787481a1019e8bb538966ecdf6dd592",
+      "destination_sha256": "391c92b992c91df36e1d6b354d5ef8325787481a1019e8bb538966ecdf6dd592"
+    },
+    "web/src/features/galgame-workshop/editor/audio/useSoundWorkspaceController.ts": {
+      "sha256": "1b7017c81bc0cc033b26eb68f6d72f0cd14d74e1a5b9b6455b887058f031616c",
+      "destination_sha256": "1b7017c81bc0cc033b26eb68f6d72f0cd14d74e1a5b9b6455b887058f031616c"
+    },
+    "web/src/features/galgame-workshop/editor/blockContextSettingBuilders.ts": {
+      "sha256": "60bf22b24e9a7dd8011dc88f971962d25637866545e91eb9f730cd2239140ad5",
+      "destination_sha256": "60bf22b24e9a7dd8011dc88f971962d25637866545e91eb9f730cd2239140ad5"
+    },
+    "web/src/features/galgame-workshop/editor/blockContextSettings.ts": {
+      "sha256": "8f7893c6034babd68126712d8834e8e6842ba1827a613fd3610e4bda9cfdebbc",
+      "destination_sha256": "8f7893c6034babd68126712d8834e8e6842ba1827a613fd3610e4bda9cfdebbc"
+    },
+    "web/src/features/galgame-workshop/editor/blockFlow.ts": {
+      "sha256": "e14dbc6d90a25fd76c92338105c2005084f5e22245274e7dc860b7ba89542b06",
+      "destination_sha256": "e14dbc6d90a25fd76c92338105c2005084f5e22245274e7dc860b7ba89542b06"
+    },
+    "web/src/features/galgame-workshop/editor/blockRegistry.ts": {
+      "sha256": "ed943a242e29dda65f114ca090387af70147ac7eae3b3057c55648b84cd00a87",
+      "destination_sha256": "ed943a242e29dda65f114ca090387af70147ac7eae3b3057c55648b84cd00a87"
+    },
+    "web/src/features/galgame-workshop/editor/characterPresentation.ts": {
+      "sha256": "2e70bb4da46839816c7b0208f570f112037dbe6aefd255d9905eaf3f890a1429",
+      "destination_sha256": "2e70bb4da46839816c7b0208f570f112037dbe6aefd255d9905eaf3f890a1429"
+    },
+    "web/src/features/galgame-workshop/editor/characterStageSettings.ts": {
+      "sha256": "88c4934f8b605072cc4673125ba9bd3b0dca14d903bbb25e3837e0c25edf8669",
+      "destination_sha256": "88c4934f8b605072cc4673125ba9bd3b0dca14d903bbb25e3837e0c25edf8669"
+    },
+    "web/src/features/galgame-workshop/editor/characterThumbnail.ts": {
+      "sha256": "877f788269b0e35cdb7fa36fce84ee0b8769a09f945a134f031fcbf99658631f",
+      "destination_sha256": "877f788269b0e35cdb7fa36fce84ee0b8769a09f945a134f031fcbf99658631f"
+    },
+    "web/src/features/galgame-workshop/editor/characterWorkspacePresentation.ts": {
+      "sha256": "6261bfce197c10e587944157000643c6aea190aaa2e8ba978568e05b98d8fc41",
+      "destination_sha256": "6261bfce197c10e587944157000643c6aea190aaa2e8ba978568e05b98d8fc41"
+    },
+    "web/src/features/galgame-workshop/editor/characterWorkspaceViewModel.ts": {
+      "sha256": "e6f9b5e35c2d959946b3ba410dcee169a1cd320093cb20950d4fc7a6c650d506",
+      "destination_sha256": "e6f9b5e35c2d959946b3ba410dcee169a1cd320093cb20950d4fc7a6c650d506"
+    },
+    "web/src/features/galgame-workshop/editor/characters/CharacterStageSettingsView.tsx": {
+      "sha256": "1f629bff1bb2914f13a4ca076c9fed3bcdbf31fcb5cfb7d57c4eadd6c9ef0537",
+      "destination_sha256": "1f629bff1bb2914f13a4ca076c9fed3bcdbf31fcb5cfb7d57c4eadd6c9ef0537"
+    },
+    "web/src/features/galgame-workshop/editor/characters/CharacterWorkspaceModes.tsx": {
+      "sha256": "fc6e088e028171831576511b7f0357326baa1750438cd7036378be331e3c1d3c",
+      "destination_sha256": "fc6e088e028171831576511b7f0357326baa1750438cd7036378be331e3c1d3c"
+    },
+    "web/src/features/galgame-workshop/editor/characters/characterViewModel.ts": {
+      "sha256": "94688897f96524bce844bc80b53d7fa51736319811c74fb6435a6fe1763a47f4",
+      "destination_sha256": "94688897f96524bce844bc80b53d7fa51736319811c74fb6435a6fe1763a47f4"
+    },
+    "web/src/features/galgame-workshop/editor/characters/index.ts": {
+      "sha256": "15643153c9b499fca5386fbec1f25a77911b7ba718ca7cd8d2cce2be53ad402a",
+      "destination_sha256": "15643153c9b499fca5386fbec1f25a77911b7ba718ca7cd8d2cce2be53ad402a"
+    },
+    "web/src/features/galgame-workshop/editor/characters/model.ts": {
+      "sha256": "9d4e2f8cb6938443aaeddc66cdf8171be3f7108aedaa8e19d659193686de5ebd",
+      "destination_sha256": "9d4e2f8cb6938443aaeddc66cdf8171be3f7108aedaa8e19d659193686de5ebd"
+    },
+    "web/src/features/galgame-workshop/editor/characters/useCharacterAssetBindings.ts": {
+      "sha256": "2c08012478322e29648324f16f620672888ecb025171e371c5ec427e595cc4ab",
+      "destination_sha256": "2c08012478322e29648324f16f620672888ecb025171e371c5ec427e595cc4ab"
+    },
+    "web/src/features/galgame-workshop/editor/characters/useCharacterCollectionActions.ts": {
+      "sha256": "23d17ac64d488942c9859041a7892e64d6a1318df8b6ccb68cc13dcb14969c2d",
+      "destination_sha256": "23d17ac64d488942c9859041a7892e64d6a1318df8b6ccb68cc13dcb14969c2d"
+    },
+    "web/src/features/galgame-workshop/editor/characters/useCharacterStageController.ts": {
+      "sha256": "3d8aeca1ee82505e6d770318cdd3ded4ac7a2b4d33d40cf4d46134851bc337b3",
+      "destination_sha256": "3d8aeca1ee82505e6d770318cdd3ded4ac7a2b4d33d40cf4d46134851bc337b3"
+    },
+    "web/src/features/galgame-workshop/editor/createGalgameEditorLayout.ts": {
+      "sha256": "0a84c7ed20f05d3f60c8e7e894d935d50e0dc0c550f027416ec04fda355b4ef7",
+      "destination_sha256": "0a84c7ed20f05d3f60c8e7e894d935d50e0dc0c550f027416ec04fda355b4ef7"
+    },
+    "web/src/features/galgame-workshop/editor/dialogue.ts": {
+      "sha256": "2d0a4c53585c5f32203a6a534ac0a14ed6866f6fbd5be6ede3fb004cc9c91307",
+      "destination_sha256": "2d0a4c53585c5f32203a6a534ac0a14ed6866f6fbd5be6ede3fb004cc9c91307"
+    },
+    "web/src/features/galgame-workshop/editor/editorFastPreviewSession.ts": {
+      "sha256": "4cd7a6957945cc4184d8349bf0b7c2f284f34f63e0a489fbe4dd0a6f261bd9c2",
+      "destination_sha256": "4cd7a6957945cc4184d8349bf0b7c2f284f34f63e0a489fbe4dd0a6f261bd9c2"
+    },
+    "web/src/features/galgame-workshop/editor/editorViewModel.ts": {
+      "sha256": "e467908feea0c76803d67f7ba399c0893d9ec116cb9876f9bbd3ee55f6052b73",
+      "destination_sha256": "e467908feea0c76803d67f7ba399c0893d9ec116cb9876f9bbd3ee55f6052b73"
+    },
+    "web/src/features/galgame-workshop/editor/editorWorkspaceModules.ts": {
+      "sha256": "911ac421f63ea7afe27f137362aeb15c6cbf4ad610c9a15d7b7a1465919629df",
+      "destination_sha256": "911ac421f63ea7afe27f137362aeb15c6cbf4ad610c9a15d7b7a1465919629df"
+    },
+    "web/src/features/galgame-workshop/editor/fast-preview-compact.css": {
+      "sha256": "4a351f615893a0dbcdc0a10a393de6689501ace049b24dc61f7018c5cae6d71e",
+      "destination_sha256": "4a351f615893a0dbcdc0a10a393de6689501ace049b24dc61f7018c5cae6d71e"
+    },
+    "web/src/features/galgame-workshop/editor/fast-preview-save-actions.css": {
+      "sha256": "9bab597d3bb082056f76c4d4b156cf051af7705cc06c5b4d57f19931fb1ed145",
+      "destination_sha256": "9bab597d3bb082056f76c4d4b156cf051af7705cc06c5b4d57f19931fb1ed145"
+    },
+    "web/src/features/galgame-workshop/editor/fast-preview-workspace.css": {
+      "sha256": "b2b3f5ae6df33fa9dee176f6f34b83e3d3f1911b7f937f49be15918459d24714",
+      "destination_sha256": "b2b3f5ae6df33fa9dee176f6f34b83e3d3f1911b7f937f49be15918459d24714"
+    },
+    "web/src/features/galgame-workshop/editor/fastPreviewDialogueEdit.ts": {
+      "sha256": "697b8bb6ebbc1d627f294fab7647aaecc605731ccc9fe9639af18ad917fce5be",
+      "destination_sha256": "697b8bb6ebbc1d627f294fab7647aaecc605731ccc9fe9639af18ad917fce5be"
+    },
+    "web/src/features/galgame-workshop/editor/fastPreviewEdits.ts": {
+      "sha256": "f0014f27ad40baa83241dd5fcc79e460423cc5947d621bfbcacdc99f1dd7a5fa",
+      "destination_sha256": "f0014f27ad40baa83241dd5fcc79e460423cc5947d621bfbcacdc99f1dd7a5fa"
+    },
+    "web/src/features/galgame-workshop/editor/fastPreviewPortraits.ts": {
+      "sha256": "1c54e84510d4b023eb64578e6709dff13f66b4ad07d68724773b6a17ca7442c5",
+      "destination_sha256": "1c54e84510d4b023eb64578e6709dff13f66b4ad07d68724773b6a17ca7442c5"
+    },
+    "web/src/features/galgame-workshop/editor/fastPreviewPreferences.ts": {
+      "sha256": "0e11a2549f8ced16627ff21be9ff2d19c6606c57d1ba3ccaa165ea79f23a50dc",
+      "destination_sha256": "0e11a2549f8ced16627ff21be9ff2d19c6606c57d1ba3ccaa165ea79f23a50dc"
+    },
+    "web/src/features/galgame-workshop/editor/fastPreviewSession.ts": {
+      "sha256": "9a97c87af1adcc221018dc949ddc39d4554ccd5019aeda2ca34535e1a1d4cfb5",
+      "destination_sha256": "9a97c87af1adcc221018dc949ddc39d4554ccd5019aeda2ca34535e1a1d4cfb5"
+    },
+    "web/src/features/galgame-workshop/editor/fastPreviewStageActors.ts": {
+      "sha256": "41b90cdd739b46e34415c51b441b1d582b44a93b1be6acb59203f80020692208",
+      "destination_sha256": "41b90cdd739b46e34415c51b441b1d582b44a93b1be6acb59203f80020692208"
+    },
+    "web/src/features/galgame-workshop/editor/fastPreviewStageExpressionEdit.ts": {
+      "sha256": "39de3dc89afab2214c9b93d01a0ed68475ecf9f92fdc1cfa99f48b68bfd14085",
+      "destination_sha256": "39de3dc89afab2214c9b93d01a0ed68475ecf9f92fdc1cfa99f48b68bfd14085"
+    },
+    "web/src/features/galgame-workshop/editor/index.ts": {
+      "sha256": "a1e2d3749cd404d40c7443cc105660a37664bb7206a8c60f4f4546f17ee5d607",
+      "destination_sha256": "a1e2d3749cd404d40c7443cc105660a37664bb7206a8c60f4f4546f17ee5d607"
+    },
+    "web/src/features/galgame-workshop/editor/lipSync.ts": {
+      "sha256": "49e7777c1e53ded67ac1bd55ae21fa74328772da44686d16d736c66aa958fd34",
+      "destination_sha256": "49e7777c1e53ded67ac1bd55ae21fa74328772da44686d16d736c66aa958fd34"
+    },
+    "web/src/features/galgame-workshop/editor/localization.ts": {
+      "sha256": "25cbc89de0a8731c9428823702ab86cda89882cc8033a7a52966858f02682ff1",
+      "destination_sha256": "25cbc89de0a8731c9428823702ab86cda89882cc8033a7a52966858f02682ff1"
+    },
+    "web/src/features/galgame-workshop/editor/model.ts": {
+      "sha256": "6d81058fc562ac42ca133d8333009787c8bb142699da033168fde3438a284ba7",
+      "destination_sha256": "6d81058fc562ac42ca133d8333009787c8bb142699da033168fde3438a284ba7"
+    },
+    "web/src/features/galgame-workshop/editor/portraitGrounding.ts": {
+      "sha256": "bd419b485e3b611dfe7149d8cd62b2c44c80af2b14adb9860f57ed925d1c5957",
+      "destination_sha256": "bd419b485e3b611dfe7149d8cd62b2c44c80af2b14adb9860f57ed925d1c5957"
+    },
+    "web/src/features/galgame-workshop/editor/portraitSizing.ts": {
+      "sha256": "f537ef96498eea7c7eff3d22b784722da7c5a2656459af307caf02d36171e425",
+      "destination_sha256": "f537ef96498eea7c7eff3d22b784722da7c5a2656459af307caf02d36171e425"
+    },
+    "web/src/features/galgame-workshop/editor/presentation/DialogueStageFocusSettings.tsx": {
+      "sha256": "78daa69e073aadaee0a55cea53895ec28ae16c1f462afb8fe4b02a279080277b",
+      "destination_sha256": "78daa69e073aadaee0a55cea53895ec28ae16c1f462afb8fe4b02a279080277b"
+    },
+    "web/src/features/galgame-workshop/editor/presentation/DialogueStyleInspectorView.tsx": {
+      "sha256": "767ebf56245c85e29b7f1e348c666336573ad8a1ac899f0295f3893687b0b435",
+      "destination_sha256": "767ebf56245c85e29b7f1e348c666336573ad8a1ac899f0295f3893687b0b435"
+    },
+    "web/src/features/galgame-workshop/editor/presentation/dialogueStyleOptions.ts": {
+      "sha256": "8978b3783012c84c5b4866b22472795174950d6b4e2fa9671689b84c9fa601c5",
+      "destination_sha256": "8978b3783012c84c5b4866b22472795174950d6b4e2fa9671689b84c9fa601c5"
+    },
+    "web/src/features/galgame-workshop/editor/presentation/index.ts": {
+      "sha256": "46116af8a596483d4da487df6df81207cdf2a874ee66cb179d87d014238c66e0",
+      "destination_sha256": "46116af8a596483d4da487df6df81207cdf2a874ee66cb179d87d014238c66e0"
+    },
+    "web/src/features/galgame-workshop/editor/presentation/useDialogueStyleController.ts": {
+      "sha256": "a1f7da528b87143c548e2a3ada4fdfc62d8e649ed3faded9c3a1da246742d7bc",
+      "destination_sha256": "a1f7da528b87143c548e2a3ada4fdfc62d8e649ed3faded9c3a1da246742d7bc"
+    },
+    "web/src/features/galgame-workshop/editor/preview/FastPreviewWorkspace.tsx": {
+      "sha256": "378f8c3dbaf3d5eb8f8625251ba1e9b9c3ecb08aa66a9638f1fde101b54b89aa",
+      "destination_sha256": "378f8c3dbaf3d5eb8f8625251ba1e9b9c3ecb08aa66a9638f1fde101b54b89aa"
+    },
+    "web/src/features/galgame-workshop/editor/preview/index.ts": {
+      "sha256": "7e2ae49223a374e58bdf3675026c9052ccd330ff0e023b7e95ade94e8d1aa4f5",
+      "destination_sha256": "7e2ae49223a374e58bdf3675026c9052ccd330ff0e023b7e95ade94e8d1aa4f5"
+    },
+    "web/src/features/galgame-workshop/editor/richText.ts": {
+      "sha256": "9f4ee9dbf6da9714e46ed93363fdd44c3b1a0badf8992afe29575758a47eb9aa",
+      "destination_sha256": "9f4ee9dbf6da9714e46ed93363fdd44c3b1a0badf8992afe29575758a47eb9aa"
+    },
+    "web/src/features/galgame-workshop/editor/scriptLayoutPreferences.ts": {
+      "sha256": "55ca6d6efbee0409f1bfec2cadc161c4f28fc3faa29a478856833320105fdda9",
+      "destination_sha256": "55ca6d6efbee0409f1bfec2cadc161c4f28fc3faa29a478856833320105fdda9"
+    },
+    "web/src/features/galgame-workshop/editor/segment-preview-dialog.css": {
+      "sha256": "679f4f10ad03b680193a3e68f470fa7b3c2476f510aa31107da09f226bd4d80f",
+      "destination_sha256": "679f4f10ad03b680193a3e68f470fa7b3c2476f510aa31107da09f226bd4d80f"
+    },
+    "web/src/features/galgame-workshop/editor/stage.ts": {
+      "sha256": "b5341cc24864b6afde730c24a1ddd8039ef4f7ca3cf63dbe92a30a8753cc9894",
+      "destination_sha256": "b5341cc24864b6afde730c24a1ddd8039ef4f7ca3cf63dbe92a30a8753cc9894"
+    },
+    "web/src/features/galgame-workshop/editor/stageStateIndex.ts": {
+      "sha256": "4cf8538d9b91ab5945e6f25c1b5f6eeeef28ad461837a15d124bc1559c63aaf9",
+      "destination_sha256": "4cf8538d9b91ab5945e6f25c1b5f6eeeef28ad461837a15d124bc1559c63aaf9"
+    },
+    "web/src/features/galgame-workshop/editor/stageViewportPreferences.ts": {
+      "sha256": "5ae9cec7523bf95dbc986b579d3676295744de92673c3236524050844a2d24da",
+      "destination_sha256": "5ae9cec7523bf95dbc986b579d3676295744de92673c3236524050844a2d24da"
+    },
+    "web/src/features/galgame-workshop/editor/stageVisualTransitions.ts": {
+      "sha256": "a46707a7c4543385fed02caa050b4d8ef8e2f271e4d4de351f9e22e6289f1bf1",
+      "destination_sha256": "a46707a7c4543385fed02caa050b4d8ef8e2f271e4d4de351f9e22e6289f1bf1"
+    },
+    "web/src/features/galgame-workshop/editor/story-authoring/BlockInsertPalette.tsx": {
+      "sha256": "d044fcd6326c5f9951f35a3df05557e21869e3917f9e491df17aae6da21d956a",
+      "destination_sha256": "d044fcd6326c5f9951f35a3df05557e21869e3917f9e491df17aae6da21d956a"
+    },
+    "web/src/features/galgame-workshop/editor/story-authoring/block-settings/flow.ts": {
+      "sha256": "75d82bc5e021eb03ad39c5ea11d215a156d7baa2ce75f750f22ce9884d3225f1",
+      "destination_sha256": "75d82bc5e021eb03ad39c5ea11d215a156d7baa2ce75f750f22ce9884d3225f1"
+    },
+    "web/src/features/galgame-workshop/editor/story-authoring/block-settings/index.ts": {
+      "sha256": "786f4197077444f3bcac128aeef796a52d2507b955fd25c7520f391522fe7d30",
+      "destination_sha256": "786f4197077444f3bcac128aeef796a52d2507b955fd25c7520f391522fe7d30"
+    },
+    "web/src/features/galgame-workshop/editor/story-authoring/block-settings/media.ts": {
+      "sha256": "b4c0f70f870e681addedc107918eab77e46bd2281794e049fcf0e3323815a6eb",
+      "destination_sha256": "b4c0f70f870e681addedc107918eab77e46bd2281794e049fcf0e3323815a6eb"
+    },
+    "web/src/features/galgame-workshop/editor/story-authoring/block-settings/presentation.ts": {
+      "sha256": "6d2017f5f7b816b91273f5be609a888db806550326c9de1b68de4429e7a62575",
+      "destination_sha256": "6d2017f5f7b816b91273f5be609a888db806550326c9de1b68de4429e7a62575"
+    },
+    "web/src/features/galgame-workshop/editor/story-authoring/block-settings/stage.ts": {
+      "sha256": "4a4f1c143fcc28b4cefa28fdc71efc2ce308e91b88d7bea1d2b71356ab859f44",
+      "destination_sha256": "4a4f1c143fcc28b4cefa28fdc71efc2ce308e91b88d7bea1d2b71356ab859f44"
+    },
+    "web/src/features/galgame-workshop/editor/story-authoring/block-settings/text.ts": {
+      "sha256": "901d126a7c5b2f90c39dd999919e1693bd0c88464a78762819c0f364f4991b56",
+      "destination_sha256": "901d126a7c5b2f90c39dd999919e1693bd0c88464a78762819c0f364f4991b56"
+    },
+    "web/src/features/galgame-workshop/editor/story-authoring/blockPresentation.tsx": {
+      "sha256": "17681a53dc12012ce826b45691c83f57a29e94b95636cbed801bff8d5e0d18cb",
+      "destination_sha256": "17681a53dc12012ce826b45691c83f57a29e94b95636cbed801bff8d5e0d18cb"
+    },
+    "web/src/features/galgame-workshop/editor/story-authoring/index.ts": {
+      "sha256": "422e5afe6a9318d296b32217b8bc7307c36c650eb1ba376f58e4120267b1b8aa",
+      "destination_sha256": "422e5afe6a9318d296b32217b8bc7307c36c650eb1ba376f58e4120267b1b8aa"
+    },
+    "web/src/features/galgame-workshop/editor/story-authoring/inspectors/BlockInspectorFields.tsx": {
+      "sha256": "ce1bcd819377adea7dd99848d497af84301a26791d81dc307c74bc487634fedb",
+      "destination_sha256": "ce1bcd819377adea7dd99848d497af84301a26791d81dc307c74bc487634fedb"
+    },
+    "web/src/features/galgame-workshop/editor/story-authoring/inspectors/CoreBlockInspectorFields.tsx": {
+      "sha256": "ec1e7b5e2b018df62ec476cff76ead3b29af7006393d786fae082f3d76b9a1d1",
+      "destination_sha256": "ec1e7b5e2b018df62ec476cff76ead3b29af7006393d786fae082f3d76b9a1d1"
+    },
+    "web/src/features/galgame-workshop/editor/story-authoring/inspectors/FlowBlockInspectorFields.tsx": {
+      "sha256": "3fff20441bbeb3e3b7f5d449b28e5377c61bb4e607a03644a61caf5004bc07ab",
+      "destination_sha256": "3fff20441bbeb3e3b7f5d449b28e5377c61bb4e607a03644a61caf5004bc07ab"
+    },
+    "web/src/features/galgame-workshop/editor/story-authoring/inspectors/MediaBlockInspectorFields.tsx": {
+      "sha256": "c34d345ed47487c1e85c16a74a6af4ac278040aaf82aac6cfbb1a93066000bef",
+      "destination_sha256": "c34d345ed47487c1e85c16a74a6af4ac278040aaf82aac6cfbb1a93066000bef"
+    },
+    "web/src/features/galgame-workshop/editor/story-authoring/inspectors/TextBlockInspectorFields.tsx": {
+      "sha256": "a3a7e838900f0a08b52eac4f3ae48382e5e29f85c2391ed7a86c125f5fc83174",
+      "destination_sha256": "a3a7e838900f0a08b52eac4f3ae48382e5e29f85c2391ed7a86c125f5fc83174"
+    },
+    "web/src/features/galgame-workshop/editor/story-authoring/inspectors/types.ts": {
+      "sha256": "a51972f66a60ee8f19402f7a4f31d2a3cc8c79db95f319c91b624a54bac86ee1",
+      "destination_sha256": "a51972f66a60ee8f19402f7a4f31d2a3cc8c79db95f319c91b624a54bac86ee1"
+    },
+    "web/src/features/galgame-workshop/editor/story-authoring/system/SystemBlockCards.tsx": {
+      "sha256": "bd7bc944d9e83cef98a6fa4414f2fea9a52ab9c332d77e2c1199eb803dcc7edd",
+      "destination_sha256": "bd7bc944d9e83cef98a6fa4414f2fea9a52ab9c332d77e2c1199eb803dcc7edd"
+    },
+    "web/src/features/galgame-workshop/editor/story-authoring/text/TextBlockCards.tsx": {
+      "sha256": "7ec36a383576902668620d22f979709a912903e5846f1013935c1f5b802d5311",
+      "destination_sha256": "7ec36a383576902668620d22f979709a912903e5846f1013935c1f5b802d5311"
+    },
+    "web/src/features/galgame-workshop/editor/storyExpression.ts": {
+      "sha256": "e4382b4535d5669e612d71eca286f713b754524a9961fc9ca6ea41d20f408a75",
+      "destination_sha256": "e4382b4535d5669e612d71eca286f713b754524a9961fc9ca6ea41d20f408a75"
+    },
+    "web/src/features/galgame-workshop/editor/storyPlayerModel.ts": {
+      "sha256": "61de0d1206972de960698420954dcb12e1a2880ae6c8226387204410936ab852",
+      "destination_sha256": "61de0d1206972de960698420954dcb12e1a2880ae6c8226387204410936ab852"
+    },
+    "web/src/features/galgame-workshop/editor/storyPlayerSceneStyle.ts": {
+      "sha256": "98bdb0f9e7e28ab19e852b773615e60093166cba790056580d64f6deefb25af1",
+      "destination_sha256": "98bdb0f9e7e28ab19e852b773615e60093166cba790056580d64f6deefb25af1"
+    },
+    "web/src/features/galgame-workshop/editor/storyRuntime.ts": {
+      "sha256": "ae19732462f202488a06cd9738c85eed4fa00ab292844541caec995ebeb84674",
+      "destination_sha256": "ae19732462f202488a06cd9738c85eed4fa00ab292844541caec995ebeb84674"
+    },
+    "web/src/features/galgame-workshop/editor/storyTimelineEditorModel.ts": {
+      "sha256": "27ea392fcf205f184810b42fcadb25eca53c3752293af5f7220657230abfbbfc",
+      "destination_sha256": "27ea392fcf205f184810b42fcadb25eca53c3752293af5f7220657230abfbbfc"
+    },
+    "web/src/features/galgame-workshop/editor/storyTimelineEditorProps.ts": {
+      "sha256": "20141df74e4ae12c1c8974e8d827f89b31ac3408cb6131d62e5632bd985702d8",
+      "destination_sha256": "20141df74e4ae12c1c8974e8d827f89b31ac3408cb6131d62e5632bd985702d8"
+    },
+    "web/src/features/galgame-workshop/editor/timeline.ts": {
+      "sha256": "9e2183cca96500139cae32e7dd793682bdae51bff3d7231abec9e3dacc084728",
+      "destination_sha256": "9e2183cca96500139cae32e7dd793682bdae51bff3d7231abec9e3dacc084728"
+    },
+    "web/src/features/galgame-workshop/editor/timeline/StoryTimelineToolbarPanel.tsx": {
+      "sha256": "55282ec2efac0111f5c1d2a9848cb97daa1228995863b4de3c6c0d5cbfbd7fe6",
+      "destination_sha256": "55282ec2efac0111f5c1d2a9848cb97daa1228995863b4de3c6c0d5cbfbd7fe6"
+    },
+    "web/src/features/galgame-workshop/editor/timeline/StoryTimelineTracksView.tsx": {
+      "sha256": "154cbbd7fc216033f4f8043534c4fa0b4fdc3a37960d8f85321699c0b8408e66",
+      "destination_sha256": "154cbbd7fc216033f4f8043534c4fa0b4fdc3a37960d8f85321699c0b8408e66"
+    },
+    "web/src/features/galgame-workshop/editor/timeline/editing.ts": {
+      "sha256": "13588be92b7c0089d4269d24901efebe097c4f91f43f7b46d549617a214d7564",
+      "destination_sha256": "13588be92b7c0089d4269d24901efebe097c4f91f43f7b46d549617a214d7564"
+    },
+    "web/src/features/galgame-workshop/editor/timeline/index.ts": {
+      "sha256": "1cd5bb62e4643c158e24df57c10f11e5af171453c02a4864af0c9fc57b971df7",
+      "destination_sha256": "1cd5bb62e4643c158e24df57c10f11e5af171453c02a4864af0c9fc57b971df7"
+    },
+    "web/src/features/galgame-workshop/editor/timeline/model.ts": {
+      "sha256": "72e6258a21c13261bb0085e3adaf2d2c71fd93159ccde56e68f5c0542985907a",
+      "destination_sha256": "72e6258a21c13261bb0085e3adaf2d2c71fd93159ccde56e68f5c0542985907a"
+    },
+    "web/src/features/galgame-workshop/editor/timeline/timelineTrackGeometry.ts": {
+      "sha256": "eddcfffe698608a2c234fcdd2e643cb071038987271b8c06e65c9abb9c6674b9",
+      "destination_sha256": "eddcfffe698608a2c234fcdd2e643cb071038987271b8c06e65c9abb9c6674b9"
+    },
+    "web/src/features/galgame-workshop/editor/timeline/useStoryTimelineController.ts": {
+      "sha256": "b3947c352208cba64da984afd1671325e6de795aed58d0c49055c82d695d6bd0",
+      "destination_sha256": "b3947c352208cba64da984afd1671325e6de795aed58d0c49055c82d695d6bd0"
+    },
+    "web/src/features/galgame-workshop/editor/timelineCharacterColor.ts": {
+      "sha256": "a5d90a889d4c7332d2cf300e97dce9a0c350e5eb6738dd4998060e9098ea68ba",
+      "destination_sha256": "a5d90a889d4c7332d2cf300e97dce9a0c350e5eb6738dd4998060e9098ea68ba"
+    },
+    "web/src/features/galgame-workshop/editor/timelineClock.ts": {
+      "sha256": "1fc7e178381629c19ba196f1666b5b1ed461fc7fb5cec3236fb411080937e4da",
+      "destination_sha256": "1fc7e178381629c19ba196f1666b5b1ed461fc7fb5cec3236fb411080937e4da"
+    },
+    "web/src/features/galgame-workshop/editor/timelineDragState.ts": {
+      "sha256": "7e1ec568dd12e7f846c2f23ead52e0a9294f3ec1d401bc3673ae292cc210bc6b",
+      "destination_sha256": "7e1ec568dd12e7f846c2f23ead52e0a9294f3ec1d401bc3673ae292cc210bc6b"
+    },
+    "web/src/features/galgame-workshop/editor/timelinePreferences.ts": {
+      "sha256": "6f26d1a0f651373b36902abdf3170d833822a095fcbe1261d4d325fcf0300697",
+      "destination_sha256": "6f26d1a0f651373b36902abdf3170d833822a095fcbe1261d4d325fcf0300697"
+    },
+    "web/src/features/galgame-workshop/editor/timelineStateSegments.ts": {
+      "sha256": "725138962680ebce30cbbf19417fa961be89743f3083c32cbda50503e91623f5",
+      "destination_sha256": "725138962680ebce30cbbf19417fa961be89743f3083c32cbda50503e91623f5"
+    },
+    "web/src/features/galgame-workshop/editor/useBlockInspectorController.tsx": {
+      "sha256": "548f0392ca047f3d5d18db818793bb5e0e1c594cabe905433df7614952983f9f",
+      "destination_sha256": "548f0392ca047f3d5d18db818793bb5e0e1c594cabe905433df7614952983f9f"
+    },
+    "web/src/features/galgame-workshop/editor/useCharacterWorkspaceController.tsx": {
+      "sha256": "6ee7b40056c610d97182f814d0c3d9c445b32db710dff96b01acae4223bef629",
+      "destination_sha256": "6ee7b40056c610d97182f814d0c3d9c445b32db710dff96b01acae4223bef629"
+    },
+    "web/src/features/galgame-workshop/editor/useDebouncedValue.ts": {
+      "sha256": "f1777d062d092f78ae4bd5060ef96a53cb009ed9acc4bd00544217fa4ff6a0c8",
+      "destination_sha256": "f1777d062d092f78ae4bd5060ef96a53cb009ed9acc4bd00544217fa4ff6a0c8"
+    },
+    "web/src/features/galgame-workshop/editor/useEditorSegmentPreviewController.tsx": {
+      "sha256": "cda658452971fb056ed5eb6e8d927ab43f214beb98074f2a94bf20d62fd3d6e0",
+      "destination_sha256": "cda658452971fb056ed5eb6e8d927ab43f214beb98074f2a94bf20d62fd3d6e0"
+    },
+    "web/src/features/galgame-workshop/editor/useFastPreviewDialogueDrafts.ts": {
+      "sha256": "f72ee722fe60c80b6b4fc5144f9c211f483a8c39f711c9eeddba0a669498a420",
+      "destination_sha256": "f72ee722fe60c80b6b4fc5144f9c211f483a8c39f711c9eeddba0a669498a420"
+    },
+    "web/src/features/galgame-workshop/editor/useFastPreviewDraftSaving.ts": {
+      "sha256": "d1d091979214f749244451285f7d4cc54b7b3e06670d1f147767f3a5b5c26cf5",
+      "destination_sha256": "d1d091979214f749244451285f7d4cc54b7b3e06670d1f147767f3a5b5c26cf5"
+    },
+    "web/src/features/galgame-workshop/editor/useFastPreviewExactFrame.ts": {
+      "sha256": "67dddc646056ca344fcd3dcf182933f869c6a477e651fb9da2295a5ccc639a62",
+      "destination_sha256": "67dddc646056ca344fcd3dcf182933f869c6a477e651fb9da2295a5ccc639a62"
+    },
+    "web/src/features/galgame-workshop/editor/useFastPreviewSourceDocument.ts": {
+      "sha256": "7ac529020c6f2cb4b6c21c637b38157968449b26476a33a08415119b3b3f808e",
+      "destination_sha256": "7ac529020c6f2cb4b6c21c637b38157968449b26476a33a08415119b3b3f808e"
+    },
+    "web/src/features/galgame-workshop/editor/useGalgameWorkshopEditorBase.tsx": {
+      "sha256": "e64b2d2dd9235c829154305982fd1fa71489f4fe6fcb4d5214be4cf102508f98",
+      "destination_sha256": "e64b2d2dd9235c829154305982fd1fa71489f4fe6fcb4d5214be4cf102508f98"
+    },
+    "web/src/features/galgame-workshop/editor/useGalgameWorkshopEditorController.tsx": {
+      "sha256": "fa7db7234186a47114791c7b276cfd9bb7318cd04534325efa195ed4dd5b5eca",
+      "destination_sha256": "fa7db7234186a47114791c7b276cfd9bb7318cd04534325efa195ed4dd5b5eca"
+    },
+    "web/src/features/galgame-workshop/editor/useStoryPlayerAudio.ts": {
+      "sha256": "85bfc53a36e0ab1e3fe5b976c706f3d6d2ded91e6d785ad3fa91356fab7f4c20",
+      "destination_sha256": "85bfc53a36e0ab1e3fe5b976c706f3d6d2ded91e6d785ad3fa91356fab7f4c20"
+    },
+    "web/src/features/galgame-workshop/editor/useStoryPlayerBase.tsx": {
+      "sha256": "6898905a4e93210b0e457a833487e595a7fffdd0f27e6e64a92de951e38026e7",
+      "destination_sha256": "6898905a4e93210b0e457a833487e595a7fffdd0f27e6e64a92de951e38026e7"
+    },
+    "web/src/features/galgame-workshop/editor/useStoryPlayerController.tsx": {
+      "sha256": "44c8656df5e0f9764103a52ec609bbc9815eac71aa192f02acff2b153ab899d0",
+      "destination_sha256": "44c8656df5e0f9764103a52ec609bbc9815eac71aa192f02acff2b153ab899d0"
+    },
+    "web/src/features/galgame-workshop/editor/useStoryPlayerPlaybackFollow.ts": {
+      "sha256": "49160f9e158f6454bdeeb2c42d712206d9941a9ca052a72ff4570d6192096d19",
+      "destination_sha256": "49160f9e158f6454bdeeb2c42d712206d9941a9ca052a72ff4570d6192096d19"
+    },
+    "web/src/features/galgame-workshop/editor/useStoryPlayerTimelineController.tsx": {
+      "sha256": "fecd0076b2a37730143f8d7771bafa321a6c3ad1b238777e7b4d3a9e9edfb040",
+      "destination_sha256": "fecd0076b2a37730143f8d7771bafa321a6c3ad1b238777e7b4d3a9e9edfb040"
+    },
+    "web/src/features/galgame-workshop/editor/useStoryPlayerVoicePlayback.ts": {
+      "sha256": "c56c5c76e9e78e1276ba07f5765779d98bdd358184deae3d3f940de0aa0832fe",
+      "destination_sha256": "c56c5c76e9e78e1276ba07f5765779d98bdd358184deae3d3f940de0aa0832fe"
+    },
+    "web/src/features/galgame-workshop/editor/useVirtualBlockRows.ts": {
+      "sha256": "a87fdb4c8388037f02b2805b2cde37fd35cf8ac0926c20cfcc0b28b783d563fc",
+      "destination_sha256": "a87fdb4c8388037f02b2805b2cde37fd35cf8ac0926c20cfcc0b28b783d563fc"
+    },
+    "web/src/features/galgame-workshop/editor/useVisualWorkspaceController.tsx": {
+      "sha256": "bc14812996eb84dd87b1609a1750fa28e136d353a71d2d153abed9206a3c4a96",
+      "destination_sha256": "bc14812996eb84dd87b1609a1750fa28e136d353a71d2d153abed9206a3c4a96"
+    },
+    "web/src/features/galgame-workshop/editor/video-capture-frame.css": {
+      "sha256": "d602713fc54f4bc8039bd0eb798b336907225692ea27f8ee2f6114738431d722",
+      "destination_sha256": "d602713fc54f4bc8039bd0eb798b336907225692ea27f8ee2f6114738431d722"
+    },
+    "web/src/features/galgame-workshop/editor/video-export-feedback.css": {
+      "sha256": "12ef3ad512f1b1106f6c00862ee6fbc8a5783ba571b62627764eec61c32e68ed",
+      "destination_sha256": "12ef3ad512f1b1106f6c00862ee6fbc8a5783ba571b62627764eec61c32e68ed"
+    },
+    "web/src/features/galgame-workshop/editor/video-export.css": {
+      "sha256": "a15c1981e527b7468d36a59533f27001922811798d203e83de42c6675393acaa",
+      "destination_sha256": "a15c1981e527b7468d36a59533f27001922811798d203e83de42c6675393acaa"
+    },
+    "web/src/features/galgame-workshop/editor/videoCaptureFrame.ts": {
+      "sha256": "9f3553f980e7e24e9c0562c6e707c327b105ceb4c90c665795f46532ed15c134",
+      "destination_sha256": "9f3553f980e7e24e9c0562c6e707c327b105ceb4c90c665795f46532ed15c134"
+    },
+    "web/src/features/galgame-workshop/editor/videoExportLanguage.ts": {
+      "sha256": "7b63c2cb8dc1fe4566414c730de853e1351b0e840a42a9b4e6514f0aef18df29",
+      "destination_sha256": "7b63c2cb8dc1fe4566414c730de853e1351b0e840a42a9b4e6514f0aef18df29"
+    },
+    "web/src/features/galgame-workshop/editor/videoExportRange.ts": {
+      "sha256": "ec31606de682a1c30cfd9831e9b28aedbf01a7614bd2e424759efce74d35979c",
+      "destination_sha256": "ec31606de682a1c30cfd9831e9b28aedbf01a7614bd2e424759efce74d35979c"
+    },
+    "web/src/features/galgame-workshop/editor/visuals/VisualBrowserItem.tsx": {
+      "sha256": "d0504e4c3e2b357e2758ddcc1ea8487fe4d175a5cb2e72849c3cec489c8f0e79",
+      "destination_sha256": "d0504e4c3e2b357e2758ddcc1ea8487fe4d175a5cb2e72849c3cec489c8f0e79"
+    },
+    "web/src/features/galgame-workshop/editor/visuals/VisualBrowserPanel.tsx": {
+      "sha256": "eec70ab691e032867e64413e2121144b44ec7f7e8807ab07d0d5f715670a2d6a",
+      "destination_sha256": "eec70ab691e032867e64413e2121144b44ec7f7e8807ab07d0d5f715670a2d6a"
+    },
+    "web/src/features/galgame-workshop/editor/visuals/VisualItemMenu.tsx": {
+      "sha256": "3bafc52e7a95b516dc537b73fea00a3be7f4475835ca1648d37aa9d55e69290c",
+      "destination_sha256": "3bafc52e7a95b516dc537b73fea00a3be7f4475835ca1648d37aa9d55e69290c"
+    },
+    "web/src/features/galgame-workshop/editor/visuals/VisualStackPanel.tsx": {
+      "sha256": "ea4e2319714f9a2c98b5e84d3c73c53cf83fd0e6aa1160b294611f24c39cbc8f",
+      "destination_sha256": "ea4e2319714f9a2c98b5e84d3c73c53cf83fd0e6aa1160b294611f24c39cbc8f"
+    },
+    "web/src/features/galgame-workshop/editor/visuals/index.ts": {
+      "sha256": "12a0c53cf1d7b8aae9dc8ba8aad30e08e8ff25e64024a98b802f4c25f395dae6",
+      "destination_sha256": "12a0c53cf1d7b8aae9dc8ba8aad30e08e8ff25e64024a98b802f4c25f395dae6"
+    },
+    "web/src/features/galgame-workshop/editor/visuals/model.ts": {
+      "sha256": "f5179c297205bdd0dc80dc391d1820957d60807e86538e500871c7471b135f2d",
+      "destination_sha256": "f5179c297205bdd0dc80dc391d1820957d60807e86538e500871c7471b135f2d"
+    },
+    "web/src/features/galgame-workshop/editor/visuals/useVisualStageInteractions.ts": {
+      "sha256": "a18746d87d5f27d88020bc2946b5f7adfb16cf857a10bd443edc256193966963",
+      "destination_sha256": "a18746d87d5f27d88020bc2946b5f7adfb16cf857a10bd443edc256193966963"
+    },
+    "web/src/features/galgame-workshop/galgame-json-view.css": {
+      "sha256": "722161657a0442ae071da67eed1320c350023d7f09100a1f5f3ea1cfe2fa4c51",
+      "destination_sha256": "722161657a0442ae071da67eed1320c350023d7f09100a1f5f3ea1cfe2fa4c51"
+    },
+    "web/src/features/galgame-workshop/galgame-script-workbench.css": {
+      "sha256": "28827df72113c8c138c1071f26456e34b2eb1cc1e7b60825aae424d2ec114bec",
+      "destination_sha256": "28827df72113c8c138c1071f26456e34b2eb1cc1e7b60825aae424d2ec114bec"
+    },
+    "web/src/features/galgame-workshop/galgameStyles.ts": {
+      "sha256": "72132d5cd2f3bf7316af16b2fe5adbc1070cd764e898d355c0a8c1a269649e08",
+      "destination_sha256": "72132d5cd2f3bf7316af16b2fe5adbc1070cd764e898d355c0a8c1a269649e08"
+    },
+    "web/src/features/galgame-workshop/index.ts": {
+      "sha256": "8b122dff23e5f29bd976a1684b2e5bf73a5957ff50cb8a3f816015be7de01be4",
+      "destination_sha256": "8b122dff23e5f29bd976a1684b2e5bf73a5957ff50cb8a3f816015be7de01be4"
+    },
+    "web/src/features/galgame-workshop/module.ts": {
+      "sha256": "570a095f180c4b6879db758608da658499d8e478539e463cc295ad61141eefcd",
+      "destination_sha256": "570a095f180c4b6879db758608da658499d8e478539e463cc295ad61141eefcd"
+    },
+    "web/src/features/galgame-workshop/overview/GalgameWorkshopOverviewPage.tsx": {
+      "sha256": "3ba78c5d790b32f39148b2422b80661d69d7f8c8b2aaf1f4357e5d6e0f9f3bb1",
+      "destination_sha256": "3ba78c5d790b32f39148b2422b80661d69d7f8c8b2aaf1f4357e5d6e0f9f3bb1"
+    },
+    "web/src/features/galgame-workshop/overview/index.ts": {
+      "sha256": "8ac141d7cad6192129dfb827bdb20d06bf2c4604ba3c3d86bd1f1edf4a62ef4b",
+      "destination_sha256": "8ac141d7cad6192129dfb827bdb20d06bf2c4604ba3c3d86bd1f1edf4a62ef4b"
+    },
+    "web/src/features/galgame-workshop/projects/GalgameWorkshopProjectsPage.tsx": {
+      "sha256": "2d997cb7edb311f2da241955a0048110b67af4d68856482713969a7c7e7bf8b7",
+      "destination_sha256": "2d997cb7edb311f2da241955a0048110b67af4d68856482713969a7c7e7bf8b7"
+    },
+    "web/src/features/galgame-workshop/projects/index.ts": {
+      "sha256": "f0125ca19296dcc139a84a5105d87a14db8f9bf0730dfc601ee44aeba931fd43",
+      "destination_sha256": "f0125ca19296dcc139a84a5105d87a14db8f9bf0730dfc601ee44aeba931fd43"
+    },
+    "web/src/features/galgame-workshop/projects/projectCover.ts": {
+      "sha256": "d32b6c1da5ff0bf5797d7e0b1aee625651d23ad7b60448c0d95874f846a2421d",
+      "destination_sha256": "d32b6c1da5ff0bf5797d7e0b1aee625651d23ad7b60448c0d95874f846a2421d"
+    },
+    "web/src/features/galgame-workshop/queryKeys.ts": {
+      "sha256": "695d0c16cc637b570c6af935826673be7f1f21fd6e0f8ffb2b72e010733a3285",
+      "destination_sha256": "695d0c16cc637b570c6af935826673be7f1f21fd6e0f8ffb2b72e010733a3285"
+    },
+    "web/src/features/galgame-workshop/styles/asset-inspector-components.css": {
+      "sha256": "83f9bd018dff99aae0bc9c9fbb31cbb15f00267e2acf6799432e9289533abfcc",
+      "destination_sha256": "83f9bd018dff99aae0bc9c9fbb31cbb15f00267e2acf6799432e9289533abfcc"
+    },
+    "web/src/features/galgame-workshop/styles/asset-inspector-foundation.css": {
+      "sha256": "61876927f7a775b3f87c1a9f59650c291ed95d71dc7c33bc6fefb1b76f240f98",
+      "destination_sha256": "61876927f7a775b3f87c1a9f59650c291ed95d71dc7c33bc6fefb1b76f240f98"
+    },
+    "web/src/features/galgame-workshop/styles/asset-inspector-interactions.css": {
+      "sha256": "d0f0e45ca0a1e243dc422af70acf7e88800cd3f656af36424ad0d6abbd108e6b",
+      "destination_sha256": "d0f0e45ca0a1e243dc422af70acf7e88800cd3f656af36424ad0d6abbd108e6b"
+    },
+    "web/src/features/galgame-workshop/styles/asset-inspector.css": {
+      "sha256": "e568b0508c912f0704abff1af5102e1de63eec62daf8b47e0e13c324508d9df2",
+      "destination_sha256": "e568b0508c912f0704abff1af5102e1de63eec62daf8b47e0e13c324508d9df2"
+    },
+    "web/src/features/galgame-workshop/styles/asset-library-components.css": {
+      "sha256": "06ef8029c91919c37d67e7a0547f2a8e7a418ae596cf60065c9acc7cfc8eb552",
+      "destination_sha256": "06ef8029c91919c37d67e7a0547f2a8e7a418ae596cf60065c9acc7cfc8eb552"
+    },
+    "web/src/features/galgame-workshop/styles/asset-library-foundation.css": {
+      "sha256": "bfde4297a24fd89d764b598e68ed730d30043a3597ded8e9e298cd283ecdd841",
+      "destination_sha256": "bfde4297a24fd89d764b598e68ed730d30043a3597ded8e9e298cd283ecdd841"
+    },
+    "web/src/features/galgame-workshop/styles/asset-library.css": {
+      "sha256": "ba3b7af6d108eda2efc1d01aaeab5ab43c5c359858cbe77cee7a7da4a1e540eb",
+      "destination_sha256": "ba3b7af6d108eda2efc1d01aaeab5ab43c5c359858cbe77cee7a7da4a1e540eb"
+    },
+    "web/src/features/galgame-workshop/styles/assets-and-player.css": {
+      "sha256": "6255135e66e76dda7e91311e1a04fc30fd71729244566ab6ea076e8839e29d87",
+      "destination_sha256": "6255135e66e76dda7e91311e1a04fc30fd71729244566ab6ea076e8839e29d87"
+    },
+    "web/src/features/galgame-workshop/styles/audio-workspaces-components.css": {
+      "sha256": "17386856e4dfcc90b1afe2c489472dac423be9b7e1fb777c0c000e3126b6924d",
+      "destination_sha256": "17386856e4dfcc90b1afe2c489472dac423be9b7e1fb777c0c000e3126b6924d"
+    },
+    "web/src/features/galgame-workshop/styles/audio-workspaces-foundation.css": {
+      "sha256": "e95c353ef417446683a59aa11b7854bc59c40933b29d5558d7e4f6ad92bbc421",
+      "destination_sha256": "e95c353ef417446683a59aa11b7854bc59c40933b29d5558d7e4f6ad92bbc421"
+    },
+    "web/src/features/galgame-workshop/styles/audio-workspaces.css": {
+      "sha256": "766800d03b7423b0619df3482dc33f9b6316a76c513d2e8b02399a682730b080",
+      "destination_sha256": "766800d03b7423b0619df3482dc33f9b6316a76c513d2e8b02399a682730b080"
+    },
+    "web/src/features/galgame-workshop/styles/block-command-inspector-components.css": {
+      "sha256": "97f6ba6f3c112abec6717f12030399ac3fa1b2a3f59328b5f5cb170d1b7076c0",
+      "destination_sha256": "97f6ba6f3c112abec6717f12030399ac3fa1b2a3f59328b5f5cb170d1b7076c0"
+    },
+    "web/src/features/galgame-workshop/styles/block-command-inspector-foundation.css": {
+      "sha256": "569d8d411b7a00a300b925df3bf3d0ff4269edbc7f42df1803a480f4b22bd36f",
+      "destination_sha256": "569d8d411b7a00a300b925df3bf3d0ff4269edbc7f42df1803a480f4b22bd36f"
+    },
+    "web/src/features/galgame-workshop/styles/block-command-inspector.css": {
+      "sha256": "45bf95caead4703c2ff50fc7db5f8deb83afe26a88f87a9899ac8388df8c2549",
+      "destination_sha256": "45bf95caead4703c2ff50fc7db5f8deb83afe26a88f87a9899ac8388df8c2549"
+    },
+    "web/src/features/galgame-workshop/styles/character-assets-compact.css": {
+      "sha256": "b9e7001fb5e48378ac291c704a2db3e5c51773e0d57b4ae7d953a78d95894a80",
+      "destination_sha256": "b9e7001fb5e48378ac291c704a2db3e5c51773e0d57b4ae7d953a78d95894a80"
+    },
+    "web/src/features/galgame-workshop/styles/character-assets-components.css": {
+      "sha256": "4c7ee9968f486f7f37713fbfbc96a6fae3812577d130bbe7dfa5686c469fa1bd",
+      "destination_sha256": "4c7ee9968f486f7f37713fbfbc96a6fae3812577d130bbe7dfa5686c469fa1bd"
+    },
+    "web/src/features/galgame-workshop/styles/character-assets-foundation.css": {
+      "sha256": "6885a28981a97da19b905b3b065edf72344da9481ee8210e75e4b1857a1d8673",
+      "destination_sha256": "6885a28981a97da19b905b3b065edf72344da9481ee8210e75e4b1857a1d8673"
+    },
+    "web/src/features/galgame-workshop/styles/character-assets-interactions.css": {
+      "sha256": "3d22c753d2819bd59cfb612ae1a39008c87ee39b92f04b92f6d7cec16cc5b48b",
+      "destination_sha256": "3d22c753d2819bd59cfb612ae1a39008c87ee39b92f04b92f6d7cec16cc5b48b"
+    },
+    "web/src/features/galgame-workshop/styles/character-assets.css": {
+      "sha256": "2c004ccf99ca41522e0c750436bd0bf392f22b54f0f5e71ff2b5aabbc9d2320a",
+      "destination_sha256": "2c004ccf99ca41522e0c750436bd0bf392f22b54f0f5e71ff2b5aabbc9d2320a"
+    },
+    "web/src/features/galgame-workshop/styles/character-stage-settings-components.css": {
+      "sha256": "772268d5523361cbfbf323a054ad27cddb6c8d855b64ccafba712c7b6d200ced",
+      "destination_sha256": "772268d5523361cbfbf323a054ad27cddb6c8d855b64ccafba712c7b6d200ced"
+    },
+    "web/src/features/galgame-workshop/styles/character-stage-settings-foundation.css": {
+      "sha256": "d84058d17a73ac8ce2ef1722810483e7ea6f6c564b75db0d6830aba2750eacf6",
+      "destination_sha256": "d84058d17a73ac8ce2ef1722810483e7ea6f6c564b75db0d6830aba2750eacf6"
+    },
+    "web/src/features/galgame-workshop/styles/character-stage-settings-interactions.css": {
+      "sha256": "96bfc9bf2f1084a7abbaa8978048f7c547a7321559d61e82c2106031dcdb655d",
+      "destination_sha256": "96bfc9bf2f1084a7abbaa8978048f7c547a7321559d61e82c2106031dcdb655d"
+    },
+    "web/src/features/galgame-workshop/styles/character-stage-settings.css": {
+      "sha256": "3388349e9eaf68b45a9ac00074cf50d26228fde5195d7c4919a000d6789002e2",
+      "destination_sha256": "3388349e9eaf68b45a9ac00074cf50d26228fde5195d7c4919a000d6789002e2"
+    },
+    "web/src/features/galgame-workshop/styles/character-stage.css": {
+      "sha256": "d8efde7033f550c53be635c11d795ba958414f611a025eb967a96b409e95af4d",
+      "destination_sha256": "d8efde7033f550c53be635c11d795ba958414f611a025eb967a96b409e95af4d"
+    },
+    "web/src/features/galgame-workshop/styles/character-voice-components.css": {
+      "sha256": "3d7f5e806caa0a6cd24ab33d0f4b17c1d7eaf70e442516e17185198023cd7664",
+      "destination_sha256": "3d7f5e806caa0a6cd24ab33d0f4b17c1d7eaf70e442516e17185198023cd7664"
+    },
+    "web/src/features/galgame-workshop/styles/character-voice-foundation.css": {
+      "sha256": "5cf01dee2ab08965191458765c13dfa459bdd272825bb11582ed409c582fda50",
+      "destination_sha256": "5cf01dee2ab08965191458765c13dfa459bdd272825bb11582ed409c582fda50"
+    },
+    "web/src/features/galgame-workshop/styles/character-voice.css": {
+      "sha256": "1ae1761a5b8e9f98ebbde3a4f27d0d6e97c838680229853b11908bdb563f90d8",
+      "destination_sha256": "1ae1761a5b8e9f98ebbde3a4f27d0d6e97c838680229853b11908bdb563f90d8"
+    },
+    "web/src/features/galgame-workshop/styles/character-workspace-components.css": {
+      "sha256": "98732dc09ac6f0535baa76d9c0f222422074ff95f72d530322b9d0b1c646f77e",
+      "destination_sha256": "98732dc09ac6f0535baa76d9c0f222422074ff95f72d530322b9d0b1c646f77e"
+    },
+    "web/src/features/galgame-workshop/styles/character-workspace-foundation.css": {
+      "sha256": "4bcc457a4a1d876ae4fd3d6358ba4b001c1b8ed76cbc740c68a5892164404b80",
+      "destination_sha256": "4bcc457a4a1d876ae4fd3d6358ba4b001c1b8ed76cbc740c68a5892164404b80"
+    },
+    "web/src/features/galgame-workshop/styles/character-workspace.css": {
+      "sha256": "b3bfde89c5301d5b241d38b161675d3a313280fb118361a0442c642dd633cdc9",
+      "destination_sha256": "b3bfde89c5301d5b241d38b161675d3a313280fb118361a0442c642dd633cdc9"
+    },
+    "web/src/features/galgame-workshop/styles/compact-workspaces.css": {
+      "sha256": "e53d287860a59a05d47b37de358cb00601c562db103927a253a14b872e4d442f",
+      "destination_sha256": "e53d287860a59a05d47b37de358cb00601c562db103927a253a14b872e4d442f"
+    },
+    "web/src/features/galgame-workshop/styles/creator-shell-components.css": {
+      "sha256": "df7f0e6a6d8b5dad26bddede3db41556fcd0ee8c96bd6f40fad23230c1b571b1",
+      "destination_sha256": "df7f0e6a6d8b5dad26bddede3db41556fcd0ee8c96bd6f40fad23230c1b571b1"
+    },
+    "web/src/features/galgame-workshop/styles/creator-shell-foundation.css": {
+      "sha256": "16e1344b2e8e21a06092ca719f81efc65176231f96b1ee8c2cfd411bd7f8ad57",
+      "destination_sha256": "16e1344b2e8e21a06092ca719f81efc65176231f96b1ee8c2cfd411bd7f8ad57"
+    },
+    "web/src/features/galgame-workshop/styles/creator-shell.css": {
+      "sha256": "1a26faadadd38f29c3dfd56d3a14a6b575cf89eab1d8bd4252c0c82a313ed717",
+      "destination_sha256": "1a26faadadd38f29c3dfd56d3a14a6b575cf89eab1d8bd4252c0c82a313ed717"
+    },
+    "web/src/features/galgame-workshop/styles/editor-shell-components.css": {
+      "sha256": "5df210cf42ed6da3c7b10adaf3bdf552ea52376aae219cc1b876835a868d80f5",
+      "destination_sha256": "5df210cf42ed6da3c7b10adaf3bdf552ea52376aae219cc1b876835a868d80f5"
+    },
+    "web/src/features/galgame-workshop/styles/editor-shell-foundation.css": {
+      "sha256": "14d067fb7c6c6a6105c47ae0a4128fff7426785f91f4818df9daae02415c948b",
+      "destination_sha256": "14d067fb7c6c6a6105c47ae0a4128fff7426785f91f4818df9daae02415c948b"
+    },
+    "web/src/features/galgame-workshop/styles/editor-shell.css": {
+      "sha256": "765899e07bcefc7abe3813152687b8521642ac7f08dcac0fa6287bc4a5996f0f",
+      "destination_sha256": "765899e07bcefc7abe3813152687b8521642ac7f08dcac0fa6287bc4a5996f0f"
+    },
+    "web/src/features/galgame-workshop/styles/galgame-shell.css": {
+      "sha256": "44151d8b7626e404db5738467d79ccaca55ed62d5f161dfb1bcc19dc6cd39ef8",
+      "destination_sha256": "44151d8b7626e404db5738467d79ccaca55ed62d5f161dfb1bcc19dc6cd39ef8"
+    },
+    "web/src/features/galgame-workshop/styles/personalization.css": {
+      "sha256": "5db5ea68c9f747574e5c33e233ded9567212846b2cec691b74a73fad25366db0",
+      "destination_sha256": "5db5ea68c9f747574e5c33e233ded9567212846b2cec691b74a73fad25366db0"
+    },
+    "web/src/features/galgame-workshop/styles/portrait-expression-editor-components.css": {
+      "sha256": "0aa3c717d9353232bd928e29024836598bc476080f9a43ebe994a09aa10e02f4",
+      "destination_sha256": "0aa3c717d9353232bd928e29024836598bc476080f9a43ebe994a09aa10e02f4"
+    },
+    "web/src/features/galgame-workshop/styles/portrait-expression-editor-foundation.css": {
+      "sha256": "3ef3f8ddb69b1089b6738bfc8d7c98f99ba5f5eba62bf9324fcb3d304c22c700",
+      "destination_sha256": "3ef3f8ddb69b1089b6738bfc8d7c98f99ba5f5eba62bf9324fcb3d304c22c700"
+    },
+    "web/src/features/galgame-workshop/styles/portrait-expression-editor-interactions.css": {
+      "sha256": "cb55c8c8ece62d9a69d6810ddd1ccb1d2f3b76f04d730a661da680bec607eee1",
+      "destination_sha256": "cb55c8c8ece62d9a69d6810ddd1ccb1d2f3b76f04d730a661da680bec607eee1"
+    },
+    "web/src/features/galgame-workshop/styles/portrait-expression-editor.css": {
+      "sha256": "8f6063d3e6eeaccf8e9589d69081ee91401ef74f23dbccd258d27865a1f3fde7",
+      "destination_sha256": "8f6063d3e6eeaccf8e9589d69081ee91401ef74f23dbccd258d27865a1f3fde7"
+    },
+    "web/src/features/galgame-workshop/styles/responsive-shell.css": {
+      "sha256": "ef159b5de9aaa95909bb5e5f1e4ddb67e0597bba7453d2d4042a4a0f7d28fd35",
+      "destination_sha256": "ef159b5de9aaa95909bb5e5f1e4ddb67e0597bba7453d2d4042a4a0f7d28fd35"
+    },
+    "web/src/features/galgame-workshop/styles/script-inspector-components.css": {
+      "sha256": "c38813062478eb61e281820c14dfd5cdc3dcbfd706bf3ac19d48f97926a85ab8",
+      "destination_sha256": "c38813062478eb61e281820c14dfd5cdc3dcbfd706bf3ac19d48f97926a85ab8"
+    },
+    "web/src/features/galgame-workshop/styles/script-inspector-foundation.css": {
+      "sha256": "522bd1ade5cdbb8aa7f29916630077d740c6d8da5ee378a0b9bb5847ad406755",
+      "destination_sha256": "522bd1ade5cdbb8aa7f29916630077d740c6d8da5ee378a0b9bb5847ad406755"
+    },
+    "web/src/features/galgame-workshop/styles/script-inspector.css": {
+      "sha256": "eab8d99b29f7b54ba1c60920b2ec43e749a5216ade0653d9bcc4a4f60ad0402c",
+      "destination_sha256": "eab8d99b29f7b54ba1c60920b2ec43e749a5216ade0653d9bcc4a4f60ad0402c"
+    },
+    "web/src/features/galgame-workshop/styles/script-stage-overview.css": {
+      "sha256": "774e778a3c7d98018885099f046edf0a58f6b825a0aa91153dd2739f03ceb4f9",
+      "destination_sha256": "774e778a3c7d98018885099f046edf0a58f6b825a0aa91153dd2739f03ceb4f9"
+    },
+    "web/src/features/galgame-workshop/styles/script-structure-components.css": {
+      "sha256": "d3ffb8d52c6ec4985c8801f18d58c006e9e7815bb4148b086b2aec3593c1813f",
+      "destination_sha256": "d3ffb8d52c6ec4985c8801f18d58c006e9e7815bb4148b086b2aec3593c1813f"
+    },
+    "web/src/features/galgame-workshop/styles/script-structure-foundation.css": {
+      "sha256": "eab045393a5d551c21e12459987073ed8857687989bdda0e67d5b945894fb799",
+      "destination_sha256": "eab045393a5d551c21e12459987073ed8857687989bdda0e67d5b945894fb799"
+    },
+    "web/src/features/galgame-workshop/styles/script-structure.css": {
+      "sha256": "c76db69d1e772f600ef75195736f1d00cf56694d00e5bd8d314584112ffb022f",
+      "destination_sha256": "c76db69d1e772f600ef75195736f1d00cf56694d00e5bd8d314584112ffb022f"
+    },
+    "web/src/features/galgame-workshop/styles/script-workbench-authoring-components.css": {
+      "sha256": "85e0e55ff61f85abf19c83862a69c04434df9bcce7fbe4eb029bfa3e3304e78e",
+      "destination_sha256": "85e0e55ff61f85abf19c83862a69c04434df9bcce7fbe4eb029bfa3e3304e78e"
+    },
+    "web/src/features/galgame-workshop/styles/script-workbench-authoring-foundation.css": {
+      "sha256": "4ce20be6cda1771f30a95f898ea47614e7b5ecbe1b94fdcb69b8504d080dcbc1",
+      "destination_sha256": "4ce20be6cda1771f30a95f898ea47614e7b5ecbe1b94fdcb69b8504d080dcbc1"
+    },
+    "web/src/features/galgame-workshop/styles/script-workbench-authoring.css": {
+      "sha256": "7dfe926ccf2439e2c10708a26d21ae35d4a552445b5c97c2a8bc90612df0f6c9",
+      "destination_sha256": "7dfe926ccf2439e2c10708a26d21ae35d4a552445b5c97c2a8bc90612df0f6c9"
+    },
+    "web/src/features/galgame-workshop/styles/script-workbench-layout-components.css": {
+      "sha256": "9a29b9796352aae6e7d93f387090e4a5502dcb15ce7f2f90aaa1101e610de774",
+      "destination_sha256": "9a29b9796352aae6e7d93f387090e4a5502dcb15ce7f2f90aaa1101e610de774"
+    },
+    "web/src/features/galgame-workshop/styles/script-workbench-layout-foundation.css": {
+      "sha256": "c64dbd2cd9c5c9756131f726964b2f1dd27c8199e4d517fefa81490e000082b0",
+      "destination_sha256": "c64dbd2cd9c5c9756131f726964b2f1dd27c8199e4d517fefa81490e000082b0"
+    },
+    "web/src/features/galgame-workshop/styles/script-workbench-layout.css": {
+      "sha256": "52dbcdc07f0205023a2566c9ff83092f3339e472df6bb37cc068e2a0c355d482",
+      "destination_sha256": "52dbcdc07f0205023a2566c9ff83092f3339e472df6bb37cc068e2a0c355d482"
+    },
+    "web/src/features/galgame-workshop/styles/script-workbench-preview.css": {
+      "sha256": "5452ac56ee27f19333ebef32717ac4114878add1a6a3b5acd5fe48a503e8ea6c",
+      "destination_sha256": "5452ac56ee27f19333ebef32717ac4114878add1a6a3b5acd5fe48a503e8ea6c"
+    },
+    "web/src/features/galgame-workshop/styles/sound-overview-components.css": {
+      "sha256": "a40fc20d9afa7a4cb8ef5bf5b7a4e18c96b9fb7051b7611845c53f608f610bb0",
+      "destination_sha256": "a40fc20d9afa7a4cb8ef5bf5b7a4e18c96b9fb7051b7611845c53f608f610bb0"
+    },
+    "web/src/features/galgame-workshop/styles/sound-overview-foundation.css": {
+      "sha256": "4fa20fb956cb299f550f34544559dfe20810be5236146abfd5c9479f03c7c19f",
+      "destination_sha256": "4fa20fb956cb299f550f34544559dfe20810be5236146abfd5c9479f03c7c19f"
+    },
+    "web/src/features/galgame-workshop/styles/sound-overview.css": {
+      "sha256": "f019fc3f213f4c1cb71fb942d1ae331900623cc6a48bcbfad0ffb37085206a74",
+      "destination_sha256": "f019fc3f213f4c1cb71fb942d1ae331900623cc6a48bcbfad0ffb37085206a74"
+    },
+    "web/src/features/galgame-workshop/styles/story-authoring.css": {
+      "sha256": "e41b5d09b27f0b57fd6b5cde73e8fb0b6d7e541dfbc11b4bddb88bbc7ad18d52",
+      "destination_sha256": "e41b5d09b27f0b57fd6b5cde73e8fb0b6d7e541dfbc11b4bddb88bbc7ad18d52"
+    },
+    "web/src/features/galgame-workshop/styles/theme-and-shell-components.css": {
+      "sha256": "c4ca3439659c59061415d41c79b23985b1c45af53932cccee08474890d899346",
+      "destination_sha256": "c4ca3439659c59061415d41c79b23985b1c45af53932cccee08474890d899346"
+    },
+    "web/src/features/galgame-workshop/styles/theme-and-shell-foundation.css": {
+      "sha256": "62690b2cb4194e786427bee316106227cc0bc2b0677d99f5f40dc44b3347984d",
+      "destination_sha256": "62690b2cb4194e786427bee316106227cc0bc2b0677d99f5f40dc44b3347984d"
+    },
+    "web/src/features/galgame-workshop/styles/theme-and-shell-interactions.css": {
+      "sha256": "251233d2b63deaa3d7980670e6b263e2f7cb899c9ac2bde22e1f7e75c3661a83",
+      "destination_sha256": "251233d2b63deaa3d7980670e6b263e2f7cb899c9ac2bde22e1f7e75c3661a83"
+    },
+    "web/src/features/galgame-workshop/styles/theme-and-shell.css": {
+      "sha256": "9d413108da8026560fea8c44572d22a44db960785fe8a82c074d24c921983403",
+      "destination_sha256": "9d413108da8026560fea8c44572d22a44db960785fe8a82c074d24c921983403"
+    },
+    "web/src/features/galgame-workshop/styles/timeline-controls-components.css": {
+      "sha256": "909128804600d73898a604e5d64c9da1fb91ca0b6a0cf1230b152a93d603ac5a",
+      "destination_sha256": "909128804600d73898a604e5d64c9da1fb91ca0b6a0cf1230b152a93d603ac5a"
+    },
+    "web/src/features/galgame-workshop/styles/timeline-controls-foundation.css": {
+      "sha256": "e4ab5c9683ec39e95572a5526ec8df6cab98f2190a30f84cdd817ea782692c90",
+      "destination_sha256": "e4ab5c9683ec39e95572a5526ec8df6cab98f2190a30f84cdd817ea782692c90"
+    },
+    "web/src/features/galgame-workshop/styles/timeline-controls-interactions.css": {
+      "sha256": "b96ab76df538f5362b6899c0ff797497c38ab965a278c39492a07603ebf25dfd",
+      "destination_sha256": "b96ab76df538f5362b6899c0ff797497c38ab965a278c39492a07603ebf25dfd"
+    },
+    "web/src/features/galgame-workshop/styles/timeline-controls.css": {
+      "sha256": "7224cdb856f7ae8167c01def9afee40a19e54f55b9cec5ae769ff197f3adf430",
+      "destination_sha256": "7224cdb856f7ae8167c01def9afee40a19e54f55b9cec5ae769ff197f3adf430"
+    },
+    "web/src/features/galgame-workshop/styles/timeline-tracks-components.css": {
+      "sha256": "7405fed7655d750b8df68e3dc1d1e30e9bc8f385098b99ca898ad3f19fc319ff",
+      "destination_sha256": "7405fed7655d750b8df68e3dc1d1e30e9bc8f385098b99ca898ad3f19fc319ff"
+    },
+    "web/src/features/galgame-workshop/styles/timeline-tracks-foundation.css": {
+      "sha256": "e6d6ecbeb5f393695e05664cf056d0e4476a9a5b3b8f5be31e50a67e7bc5e616",
+      "destination_sha256": "e6d6ecbeb5f393695e05664cf056d0e4476a9a5b3b8f5be31e50a67e7bc5e616"
+    },
+    "web/src/features/galgame-workshop/styles/timeline-tracks.css": {
+      "sha256": "35168bcd57eb1a0f8150357b26c0dc749d5127f17f543b6de4218b922164a240",
+      "destination_sha256": "35168bcd57eb1a0f8150357b26c0dc749d5127f17f543b6de4218b922164a240"
+    },
+    "web/src/features/galgame-workshop/styles/visual-assets-workspace.css": {
+      "sha256": "fc105767c3e887001854a94d4a1e68b7b042a886d87ee11a1babd4a12a07ca47",
+      "destination_sha256": "fc105767c3e887001854a94d4a1e68b7b042a886d87ee11a1babd4a12a07ca47"
+    },
+    "web/src/features/galgame-workshop/styles/visual-editor-components.css": {
+      "sha256": "b1f288ff3d4b5d35fb83aaa87514be93edfb6b6c8c9834f7a09b798e0ab11e3c",
+      "destination_sha256": "b1f288ff3d4b5d35fb83aaa87514be93edfb6b6c8c9834f7a09b798e0ab11e3c"
+    },
+    "web/src/features/galgame-workshop/styles/visual-editor-foundation.css": {
+      "sha256": "cd67517f3f34894e61bcaeb981801b2bf5e373c87b0147e8f43acf5dca009e77",
+      "destination_sha256": "cd67517f3f34894e61bcaeb981801b2bf5e373c87b0147e8f43acf5dca009e77"
+    },
+    "web/src/features/galgame-workshop/styles/visual-editor-interactions.css": {
+      "sha256": "11116c3c16e76da833fdca7679ffef1e2aa3384428f5290387fb4286de658051",
+      "destination_sha256": "11116c3c16e76da833fdca7679ffef1e2aa3384428f5290387fb4286de658051"
+    },
+    "web/src/features/galgame-workshop/styles/visual-editor.css": {
+      "sha256": "def2f5ad9563d04b9e2f6ad966274c29a6d10aa1266053928397feb3c33a1db5",
+      "destination_sha256": "def2f5ad9563d04b9e2f6ad966274c29a6d10aa1266053928397feb3c33a1db5"
+    },
+    "web/src/features/galgame-workshop/styles/visual-tree-components.css": {
+      "sha256": "3d47d662d27c671e944ab6e06ac651ebe65ab53bc268fcdc3c1789cf03d14d64",
+      "destination_sha256": "3d47d662d27c671e944ab6e06ac651ebe65ab53bc268fcdc3c1789cf03d14d64"
+    },
+    "web/src/features/galgame-workshop/styles/visual-tree-foundation.css": {
+      "sha256": "7569357c9ef0cf207c187815a9bbe1972df96ada00c286a768ee65da04e1ff9a",
+      "destination_sha256": "7569357c9ef0cf207c187815a9bbe1972df96ada00c286a768ee65da04e1ff9a"
+    },
+    "web/src/features/galgame-workshop/styles/visual-tree.css": {
+      "sha256": "daee4c3e11650891d7ec8ad184daabdaecb64326e834a9e5b113742c8979595c",
+      "destination_sha256": "daee4c3e11650891d7ec8ad184daabdaecb64326e834a9e5b113742c8979595c"
+    },
+    "web/src/features/galgame-workshop/styles/visual-workspace-foundation-components.css": {
+      "sha256": "e261cccd617f28a64236ae7aa456302d9090f08c117f6c138ec27129ad867026",
+      "destination_sha256": "e261cccd617f28a64236ae7aa456302d9090f08c117f6c138ec27129ad867026"
+    },
+    "web/src/features/galgame-workshop/styles/visual-workspace-foundation-foundation.css": {
+      "sha256": "6f7dc9d0318ff1c0a3f549c2383b8c6b2263859f917e42a7018e77a729c0d8b6",
+      "destination_sha256": "6f7dc9d0318ff1c0a3f549c2383b8c6b2263859f917e42a7018e77a729c0d8b6"
+    },
+    "web/src/features/galgame-workshop/styles/visual-workspace-foundation.css": {
+      "sha256": "5db12555f12ccc63e863fa9b896925d3f32b8c19a8ad86a08b9669f3bf95e780",
+      "destination_sha256": "5db12555f12ccc63e863fa9b896925d3f32b8c19a8ad86a08b9669f3bf95e780"
+    },
+    "web/src/features/models/api/index.ts": {
+      "sha256": "55cae4f21d89e50ac24fada7c83cec82297fdc6616dc2f00fb8abd86c5e2b754",
+      "destination_sha256": "55cae4f21d89e50ac24fada7c83cec82297fdc6616dc2f00fb8abd86c5e2b754"
+    },
+    "web/src/features/models/catalog/AccountDefaults.tsx": {
+      "sha256": "ed1633e89c36d55c820384c937221a248679db233648e8175b287378b69291e2",
+      "destination_sha256": "ed1633e89c36d55c820384c937221a248679db233648e8175b287378b69291e2"
+    },
+    "web/src/features/models/catalog/CatalogConnections.tsx": {
+      "sha256": "097155a8075a9c3f30d62ba18abd7e799186099034639e41058f70cab0c11d97",
+      "destination_sha256": "097155a8075a9c3f30d62ba18abd7e799186099034639e41058f70cab0c11d97"
+    },
+    "web/src/features/models/catalog/CatalogDialog.tsx": {
+      "sha256": "e1feff1735db056aada42bae5b7ae4e67fb91e5d491ca28ad8106cf09e320d92",
+      "destination_sha256": "e1feff1735db056aada42bae5b7ae4e67fb91e5d491ca28ad8106cf09e320d92"
+    },
+    "web/src/features/models/catalog/CatalogForms.tsx": {
+      "sha256": "3d609fc2f34782cc43598b78f376553d3541feac0eeb439b132eb0fea91f15da",
+      "destination_sha256": "3d609fc2f34782cc43598b78f376553d3541feac0eeb439b132eb0fea91f15da"
+    },
+    "web/src/features/models/catalog/CatalogMenu.tsx": {
+      "sha256": "2109db58700046c2ee3234e00b5a694291206ecb08465eb399179435e2e528cf",
+      "destination_sha256": "2109db58700046c2ee3234e00b5a694291206ecb08465eb399179435e2e528cf"
+    },
+    "web/src/features/models/catalog/CatalogModelTable.tsx": {
+      "sha256": "4ef3d21b1a1a4af44dc4f9f49fabba231a7ad570df184b5a9833b3712b7ce605",
+      "destination_sha256": "4ef3d21b1a1a4af44dc4f9f49fabba231a7ad570df184b5a9833b3712b7ce605"
+    },
+    "web/src/features/models/catalog/LocalModelDetails.tsx": {
+      "sha256": "748ec8d189a3c95f16caaf774ae87448bed601084e88116b5d43b3b550658daa",
+      "destination_sha256": "748ec8d189a3c95f16caaf774ae87448bed601084e88116b5d43b3b550658daa"
+    },
+    "web/src/features/models/catalog/LocalModelsPanel.tsx": {
+      "sha256": "d068553d022d53c8f791ed3b7715a53998b691f73ea4f1f92398098e298a6e04",
+      "destination_sha256": "d068553d022d53c8f791ed3b7715a53998b691f73ea4f1f92398098e298a6e04"
+    },
+    "web/src/features/models/catalog/ModelCatalogEditor.tsx": {
+      "sha256": "476edb31378991aee12424e87aa5d50cda000b8df16ed8200612ea1fce9733d3",
+      "destination_sha256": "476edb31378991aee12424e87aa5d50cda000b8df16ed8200612ea1fce9733d3"
+    },
+    "web/src/features/models/catalog/ModelServicePage.tsx": {
+      "sha256": "20ce51f86ff7ec6f99446fc56b706ee949693b3f09bed129c10f39501dc1337e",
+      "destination_sha256": "20ce51f86ff7ec6f99446fc56b706ee949693b3f09bed129c10f39501dc1337e"
+    },
+    "web/src/features/models/catalog/autodlPresets.ts": {
+      "sha256": "291a96c95916cd4bcd543d81ba257e7b054c475137413667cfffb6f78d83d3aa",
+      "destination_sha256": "291a96c95916cd4bcd543d81ba257e7b054c475137413667cfffb6f78d83d3aa"
+    },
+    "web/src/features/models/catalog/catalog-connections.css": {
+      "sha256": "c2afdde260522129f75ac33b143f63cb76ec46cfa5def57be10e546862cf6ae7",
+      "destination_sha256": "c2afdde260522129f75ac33b143f63cb76ec46cfa5def57be10e546862cf6ae7"
+    },
+    "web/src/features/models/catalog/catalog-dialogs.css": {
+      "sha256": "62c18e0ae8450e0d84b65e442e56492ec491e3a66a58e833330b97e338446aa8",
+      "destination_sha256": "62c18e0ae8450e0d84b65e442e56492ec491e3a66a58e833330b97e338446aa8"
+    },
+    "web/src/features/models/catalog/catalogKeyboard.ts": {
+      "sha256": "812ab42cd12d2e09edd44f682a07395737c8165adc7c51b822655867a4d768d7",
+      "destination_sha256": "812ab42cd12d2e09edd44f682a07395737c8165adc7c51b822655867a4d768d7"
+    },
+    "web/src/features/models/catalog/catalogOptions.ts": {
+      "sha256": "f1f5d0b56c4bdf7f81ecccfceafb71a67566f103336ccf399d3fb271a04bba60",
+      "destination_sha256": "f1f5d0b56c4bdf7f81ecccfceafb71a67566f103336ccf399d3fb271a04bba60"
+    },
+    "web/src/features/models/catalog/catalogPresentation.ts": {
+      "sha256": "83a60f0015b4ef01c5f48db9193a788a48f38091ced45ac191556059f53f4cc5",
+      "destination_sha256": "83a60f0015b4ef01c5f48db9193a788a48f38091ced45ac191556059f53f4cc5"
+    },
+    "web/src/features/models/catalog/catalogTypes.ts": {
+      "sha256": "b57047239057f285fbbdec9a3774960281914ac324a84289e3522a4b91ffe36b",
+      "destination_sha256": "b57047239057f285fbbdec9a3774960281914ac324a84289e3522a4b91ffe36b"
+    },
+    "web/src/features/models/catalog/index.ts": {
+      "sha256": "6e25fb7c83a0ccaf3e260970a23384858456a01466dad1e83b3929d1c0810d72",
+      "destination_sha256": "6e25fb7c83a0ccaf3e260970a23384858456a01466dad1e83b3929d1c0810d72"
+    },
+    "web/src/features/models/catalog/local-models.css": {
+      "sha256": "8d2e03050d9947440c0abe0721b3197e856f5015480c4688ed48406370f220c6",
+      "destination_sha256": "8d2e03050d9947440c0abe0721b3197e856f5015480c4688ed48406370f220c6"
+    },
+    "web/src/features/models/catalog/localModelPresentation.ts": {
+      "sha256": "3b5bd9862e242334bdecdaefa240bfd7db0a13d6be704333a0afaa49885e4d1d",
+      "destination_sha256": "3b5bd9862e242334bdecdaefa240bfd7db0a13d6be704333a0afaa49885e4d1d"
+    },
+    "web/src/features/models/catalog/model-catalog.css": {
+      "sha256": "702c61f829b877a91cf32644973918e287b829311a16714e8c076bcb9b2ea5e6",
+      "destination_sha256": "702c61f829b877a91cf32644973918e287b829311a16714e8c076bcb9b2ea5e6"
+    },
+    "web/src/features/models/catalog/supplierApi.ts": {
+      "sha256": "fcd50a54791283f46310356c4412707614c76096b8a61b0a1f26d3d4a0f3542e",
+      "destination_sha256": "fcd50a54791283f46310356c4412707614c76096b8a61b0a1f26d3d4a0f3542e"
+    },
+    "web/src/features/models/catalog/useLocalModels.ts": {
+      "sha256": "02effac933f14d8de61a7ec31330f4d316bb94f5b11f5a9adc2361733390e2d3",
+      "destination_sha256": "02effac933f14d8de61a7ec31330f4d316bb94f5b11f5a9adc2361733390e2d3"
+    },
+    "web/src/features/models/generation/VideoSeedControl.tsx": {
+      "sha256": "491c1c68e047d81137501fa2bf9bfa088b9566f95f9fe831ee5d6278c2246fa2",
+      "destination_sha256": "491c1c68e047d81137501fa2bf9bfa088b9566f95f9fe831ee5d6278c2246fa2"
+    },
+    "web/src/features/models/generation/VideoSubjectControl.tsx": {
+      "sha256": "db15ab15b59622e5a7c232a0637a8fb8488b915e3296faee973f39d88eec46fd",
+      "destination_sha256": "db15ab15b59622e5a7c232a0637a8fb8488b915e3296faee973f39d88eec46fd"
+    },
+    "web/src/features/models/generation/WorkflowVideoControls.tsx": {
+      "sha256": "5c612ce7b3b1ee36c81633d664a17940143ae42f5cd3d2462404afae4719fb10",
+      "destination_sha256": "5c612ce7b3b1ee36c81633d664a17940143ae42f5cd3d2462404afae4719fb10"
+    },
+    "web/src/features/models/generation/video-subject-control.css": {
+      "sha256": "eabf0af8884e1497b3e60ebb9d795eea5fb99946883f09c9396de859e754d446",
+      "destination_sha256": "eabf0af8884e1497b3e60ebb9d795eea5fb99946883f09c9396de859e754d446"
+    },
+    "web/src/features/models/generation/videoCapabilities.ts": {
+      "sha256": "b0fc71c4239f3d2a75d93b3fa7915be8fa76d991f6c57b0bff99afbacad86467",
+      "destination_sha256": "b0fc71c4239f3d2a75d93b3fa7915be8fa76d991f6c57b0bff99afbacad86467"
+    },
+    "web/src/features/models/index.ts": {
+      "sha256": "8c0efe75821b3394c9a75ef7f9727c3d7401bc704da638111fcb4ae3c6988866",
+      "destination_sha256": "8c0efe75821b3394c9a75ef7f9727c3d7401bc704da638111fcb4ae3c6988866"
+    },
+    "web/src/features/models/localModelApi.ts": {
+      "sha256": "8a8d2d0218f10f282d7cd61408d94e27e6e25ce57328a571c94b6d780218c83e",
+      "destination_sha256": "8a8d2d0218f10f282d7cd61408d94e27e6e25ce57328a571c94b6d780218c83e"
+    },
+    "web/src/features/models/metadata.ts": {
+      "sha256": "f9d84d3112ca7a8e8d7959e84716a6e9c43666f95057faa83494a17efd733103",
+      "destination_sha256": "f9d84d3112ca7a8e8d7959e84716a6e9c43666f95057faa83494a17efd733103"
+    },
+    "web/src/features/models/models.css": {
+      "sha256": "9f801d76de7b8f6f7f8b09f4bc501970bd5dcc8ddcce7c5dac8d9b8e676afa9a",
+      "destination_sha256": "9f801d76de7b8f6f7f8b09f4bc501970bd5dcc8ddcce7c5dac8d9b8e676afa9a"
+    },
+    "web/src/features/models/queryKeys.ts": {
+      "sha256": "1907c38d27c2c1a62415f0a19f41404b7fdf74fc755edb232bb766a878baa885",
+      "destination_sha256": "1907c38d27c2c1a62415f0a19f41404b7fdf74fc755edb232bb766a878baa885"
+    },
+    "web/src/features/models/styles/catalog-components.css": {
+      "sha256": "83f366131d7fab8ca141b8f5c1a62ef219f13ce80ec3ac4f9b0a84e2e0307767",
+      "destination_sha256": "83f366131d7fab8ca141b8f5c1a62ef219f13ce80ec3ac4f9b0a84e2e0307767"
+    },
+    "web/src/features/models/styles/catalog-foundation.css": {
+      "sha256": "dd9b10f0e82dcf9b30c0ee806d9ff088ca7aacb8ac264d04e4f5f190243b9415",
+      "destination_sha256": "dd9b10f0e82dcf9b30c0ee806d9ff088ca7aacb8ac264d04e4f5f190243b9415"
+    },
+    "web/src/features/models/styles/catalog-interactions.css": {
+      "sha256": "b19b85c773588b629a993dc6ca4aea60295c983599a92896089d12f883d03018",
+      "destination_sha256": "b19b85c773588b629a993dc6ca4aea60295c983599a92896089d12f883d03018"
+    },
+    "web/src/features/models/styles/catalog.css": {
+      "sha256": "028f7cd261e50f22ce93b61f91b6aa8ce4c68fa9b891a493d9b56fd2e33f4430",
+      "destination_sha256": "028f7cd261e50f22ce93b61f91b6aa8ce4c68fa9b891a493d9b56fd2e33f4430"
+    },
+    "web/src/features/models/styles/generation-logs-components.css": {
+      "sha256": "1df187bac4cfdbc30789edd6721802501c241237cdbd2edfca87cb197fa8a961",
+      "destination_sha256": "1df187bac4cfdbc30789edd6721802501c241237cdbd2edfca87cb197fa8a961"
+    },
+    "web/src/features/models/styles/generation-logs-foundation.css": {
+      "sha256": "e1ca9b59a206f3a63043e56e991c80cfb04e82fdb84e8a389a6ebdde376f620b",
+      "destination_sha256": "e1ca9b59a206f3a63043e56e991c80cfb04e82fdb84e8a389a6ebdde376f620b"
+    },
+    "web/src/features/models/styles/generation-logs-interactions.css": {
+      "sha256": "30d3c74b6b606bdaa8672cb1de8d5e2cc9caae4838846199daf353ba61e84278",
+      "destination_sha256": "30d3c74b6b606bdaa8672cb1de8d5e2cc9caae4838846199daf353ba61e84278"
+    },
+    "web/src/features/models/styles/generation-logs.css": {
+      "sha256": "a2748cd6675d7e9c27fdf1883d2e7f42afbfaacf0415d7dd23c5eff7f03763b1",
+      "destination_sha256": "a2748cd6675d7e9c27fdf1883d2e7f42afbfaacf0415d7dd23c5eff7f03763b1"
+    },
+    "web/src/features/models/styles/model-high-fidelity.css": {
+      "sha256": "47b02dd0ad5ada3f1b27554ab7cce0d3b9145867bbe06e397c5bb7f84f0ffad2",
+      "destination_sha256": "47b02dd0ad5ada3f1b27554ab7cce0d3b9145867bbe06e397c5bb7f84f0ffad2"
+    },
+    "web/src/features/models/styles/playground-components.css": {
+      "sha256": "3eed376cdae14607b8f87060f44a8ea6a87b173b56766b190c0566215bdd61c9",
+      "destination_sha256": "3eed376cdae14607b8f87060f44a8ea6a87b173b56766b190c0566215bdd61c9"
+    },
+    "web/src/features/models/styles/playground-foundation.css": {
+      "sha256": "a42cbebac9d5c20057cdf6fad06831eaf9488589e70d4ee00679c1f6b204d182",
+      "destination_sha256": "a42cbebac9d5c20057cdf6fad06831eaf9488589e70d4ee00679c1f6b204d182"
+    },
+    "web/src/features/models/styles/playground-interactions.css": {
+      "sha256": "6af0aa168df33bea62603bf7fbb5977b797b02ab116c928a6dcc4daaf04150d9",
+      "destination_sha256": "6af0aa168df33bea62603bf7fbb5977b797b02ab116c928a6dcc4daaf04150d9"
+    },
+    "web/src/features/models/styles/playground.css": {
+      "sha256": "6037d455f4de3d11bc6adce33fba06e10145d0c0afae2f401289febf309c0f31",
+      "destination_sha256": "6037d455f4de3d11bc6adce33fba06e10145d0c0afae2f401289febf309c0f31"
+    },
+    "web/src/features/models/styles/provider-editor-components.css": {
+      "sha256": "a5b9e7a6160d1f7d3983087d266fbec26da249059978b1a961a06b87619aab95",
+      "destination_sha256": "a5b9e7a6160d1f7d3983087d266fbec26da249059978b1a961a06b87619aab95"
+    },
+    "web/src/features/models/styles/provider-editor-foundation.css": {
+      "sha256": "aca310b1e53126cee698ea942cd02ce707e32786a19ef8e00e29656dff57255b",
+      "destination_sha256": "aca310b1e53126cee698ea942cd02ce707e32786a19ef8e00e29656dff57255b"
+    },
+    "web/src/features/models/styles/provider-editor-interactions.css": {
+      "sha256": "203192b7248d78443806e02f939b3b0b02a031bc683670fab884248aeb5f8544",
+      "destination_sha256": "203192b7248d78443806e02f939b3b0b02a031bc683670fab884248aeb5f8544"
+    },
+    "web/src/features/models/styles/provider-editor.css": {
+      "sha256": "d3931cbbfa7b0ace1ce9939122fa28f6628d9287206770ea4f7b0690a41fb453",
+      "destination_sha256": "d3931cbbfa7b0ace1ce9939122fa28f6628d9287206770ea4f7b0690a41fb453"
+    },
+    "web/src/features/models/styles/transcription-components.css": {
+      "sha256": "ad2b7f9dfb978a1057618133bbb3929844338a728bc1def50b66adc8988a6fcc",
+      "destination_sha256": "ad2b7f9dfb978a1057618133bbb3929844338a728bc1def50b66adc8988a6fcc"
+    },
+    "web/src/features/models/styles/transcription-foundation.css": {
+      "sha256": "008a632a888eef3763287443fdd4405fbc924aa71370e5ab4768d08883fb8223",
+      "destination_sha256": "008a632a888eef3763287443fdd4405fbc924aa71370e5ab4768d08883fb8223"
+    },
+    "web/src/features/models/styles/transcription-interactions.css": {
+      "sha256": "78b85585656d0af0583f73a211d2bad573a915fbcd85c003e4fde0caa3f72e1b",
+      "destination_sha256": "78b85585656d0af0583f73a211d2bad573a915fbcd85c003e4fde0caa3f72e1b"
+    },
+    "web/src/features/models/styles/transcription.css": {
+      "sha256": "3a1359c05a201a46fefd3b1e76af951a5fd2b7753acd9a11abfdef9ad01a697f",
+      "destination_sha256": "3a1359c05a201a46fefd3b1e76af951a5fd2b7753acd9a11abfdef9ad01a697f"
+    },
+    "web/src/generated/api.ts": {
+      "sha256": "0c19477709bb597a43f3df1c2ff2c598151f3e909a61463fcf56334b28b18b1a",
+      "destination_sha256": "0c19477709bb597a43f3df1c2ff2c598151f3e909a61463fcf56334b28b18b1a"
+    },
+    "web/src/platform/AmadeusButton.tsx": {
+      "sha256": "f5c2a00e3c2e94f1399597e3ea2895631ba881866d1c034e1357969f9912b8b0",
+      "destination_sha256": "8ef1e4a62025f065d534f0bced50d3fde59284bb5877e6d5cbe8c5b7adc05363"
+    },
+    "web/src/platform/api/applicationBuild.ts": {
+      "sha256": "d255c60ddeb441bb9b665b3d6e54a6f3fb865da539be9c2850533aa5135e5bcf",
+      "destination_sha256": "d255c60ddeb441bb9b665b3d6e54a6f3fb865da539be9c2850533aa5135e5bcf"
+    },
+    "web/src/platform/api/client.ts": {
+      "sha256": "62cff3f2966225a8f7ca5ad8f383a79ad4ebb8594c7fb4874949f527d567ab9e",
+      "destination_sha256": "62cff3f2966225a8f7ca5ad8f383a79ad4ebb8594c7fb4874949f527d567ab9e"
+    },
+    "web/src/platform/api/errors.ts": {
+      "sha256": "f4cd6b63470368d2a4f2c57caeb5264c53592b0c0192f09135fb39ed3291fe5f",
+      "destination_sha256": "f4cd6b63470368d2a4f2c57caeb5264c53592b0c0192f09135fb39ed3291fe5f"
+    },
+    "web/src/platform/api/sse.ts": {
+      "sha256": "b0b00b63421b9f910b05c6418e67e6b3cf55ec19f2947e36099028e8c5b8cf93",
+      "destination_sha256": "b0b00b63421b9f910b05c6418e67e6b3cf55ec19f2947e36099028e8c5b8cf93"
+    },
+    "web/src/platform/api/studioAuth.ts": {
+      "sha256": "4ad641e984990246684c65401359b3bca762728f8830fed2b9a077a7e4c7954c",
+      "destination_sha256": "049d3b9f5d42c4e8b7cd2d67e1d8b004a95cd07e2c83c9bd7adde5c90becfddc"
+    },
+    "web/src/platform/api/transfer.ts": {
+      "sha256": "25b12eb7a02f2c1db4805fec1e53b3e7879fe6d9438f65560484522c2a2afaf4",
+      "destination_sha256": "25b12eb7a02f2c1db4805fec1e53b3e7879fe6d9438f65560484522c2a2afaf4"
+    },
+    "web/src/platform/api/useApiBlobUrl.ts": {
+      "sha256": "adb13c7b9e9a9b7f122499ed761baa040cf16484f6ae1e9aa6bd65e1cb217b51",
+      "destination_sha256": "adb13c7b9e9a9b7f122499ed761baa040cf16484f6ae1e9aa6bd65e1cb217b51"
+    },
+    "web/src/platform/api/useTransferProgress.ts": {
+      "sha256": "56c35ea84b63143b4cdcdb198a2f172a64c8f7ec4256f936dc01ae7f509ff60e",
+      "destination_sha256": "56c35ea84b63143b4cdcdb198a2f172a64c8f7ec4256f936dc01ae7f509ff60e"
+    },
+    "web/src/platform/api/useVisibleApiBlobUrl.ts": {
+      "sha256": "026c0e6e2081023ebc3f02db10f68560ff039cbe65570abc20ca9c6ab21dd581",
+      "destination_sha256": "026c0e6e2081023ebc3f02db10f68560ff039cbe65570abc20ca9c6ab21dd581"
+    },
+    "web/src/platform/assistant.ts": {
+      "sha256": "2e96b58a3a46406b2e15ea15dc8974984eb18063abc076dfeee5107d50c16e7a",
+      "destination_sha256": "384634f6a9d3a21d4d84f213729cdeba9e13fb68e2ec831cfa44b7cc2b354794"
+    },
+    "web/src/platform/assistantElements.ts": {
+      "sha256": "83d32f62ac269f20112e730334e30e1f72e99b9471bd5463b9eb427123e46938",
+      "destination_sha256": "83d32f62ac269f20112e730334e30e1f72e99b9471bd5463b9eb427123e46938"
+    },
+    "web/src/platform/assistantLayout.ts": {
+      "sha256": "37a38d2139654395260e75b5ed44c112111cbbb4b8ff710068ac7887c45932b8",
+      "destination_sha256": "37a38d2139654395260e75b5ed44c112111cbbb4b8ff710068ac7887c45932b8"
+    },
+    "web/src/platform/auth/AccountAccess.tsx": {
+      "sha256": "b0acf1c5104c31ecf2406ba7ce41dfc4dfb74e1ee635ab414c523b540e98c170",
+      "destination_sha256": "b0acf1c5104c31ecf2406ba7ce41dfc4dfb74e1ee635ab414c523b540e98c170"
+    },
+    "web/src/platform/programAsset.ts": {
+      "sha256": "a13c172773604da71660e3015f22274d7f7f09136cb6c42d7fa60ab9f0df0bfe",
+      "destination_sha256": "a13c172773604da71660e3015f22274d7f7f09136cb6c42d7fa60ab9f0df0bfe"
+    },
+    "web/src/platform/sync/resourceBroadcast.ts": {
+      "sha256": "020b31709936297c7a6de938deab8475d756f49e6a8f7113a3669274a28805ba",
+      "destination_sha256": "020b31709936297c7a6de938deab8475d756f49e6a8f7113a3669274a28805ba"
+    },
+    "web/src/shared/lib/date.ts": {
+      "sha256": "cc41dc48408d25b0e8c3f32b5c25e5dcb18b96885338c837f8efb298c8c7af63",
+      "destination_sha256": "cc41dc48408d25b0e8c3f32b5c25e5dcb18b96885338c837f8efb298c8c7af63"
+    },
+    "web/src/shared/lib/fileSize.ts": {
+      "sha256": "ba4f2ee277c7c28b33f813d044c285def771fb190d071197f3318d23972ed421",
+      "destination_sha256": "ba4f2ee277c7c28b33f813d044c285def771fb190d071197f3318d23972ed421"
+    },
+    "web/src/shared/lib/imageSources.ts": {
+      "sha256": "5909ed1d439a975f2f49076dd0b059348f414b23e3b3aee1d3a4456c65292baa",
+      "destination_sha256": "5909ed1d439a975f2f49076dd0b059348f414b23e3b3aee1d3a4456c65292baa"
+    },
+    "web/src/shared/lib/imageVariants.ts": {
+      "sha256": "70752063a138cb185eb26780ba56fb0682c68a1290a994d98db3b1a85399524d",
+      "destination_sha256": "70752063a138cb185eb26780ba56fb0682c68a1290a994d98db3b1a85399524d"
+    },
+    "web/src/shared/live2d/bundled.ts": {
+      "sha256": "dd3732758725b5a583118fbe8d67dc5b986fbd6c686846f5187e8c163718c27e",
+      "destination_sha256": "dd3732758725b5a583118fbe8d67dc5b986fbd6c686846f5187e8c163718c27e"
+    },
+    "web/src/shared/live2d/fallback.ts": {
+      "sha256": "3664c155465fc0a2596633ef38a06f23508da1e77b1b57ca47ba61c96b6257be",
+      "destination_sha256": "3664c155465fc0a2596633ef38a06f23508da1e77b1b57ca47ba61c96b6257be"
+    },
+    "web/src/shared/live2d/idle.ts": {
+      "sha256": "7ed2947ba16ddc00c21cb6e2451bae7fd833ae5843a614d2d955855fbd00e418",
+      "destination_sha256": "7ed2947ba16ddc00c21cb6e2451bae7fd833ae5843a614d2d955855fbd00e418"
+    },
+    "web/src/shared/live2d/mesh.ts": {
+      "sha256": "fd3050f1008d8dd762e1cfe310333674ab84a3d3208d5f3df988fa5567eb67b6",
+      "destination_sha256": "fd3050f1008d8dd762e1cfe310333674ab84a3d3208d5f3df988fa5567eb67b6"
+    },
+    "web/src/shared/live2d/modelSchema.ts": {
+      "sha256": "a7fcf284a0bc1ae847a7170b0587a1f1f976f744eae6eeac4adb97fc1939c226",
+      "destination_sha256": "a7fcf284a0bc1ae847a7170b0587a1f1f976f744eae6eeac4adb97fc1939c226"
+    },
+    "web/src/shared/live2d/pose.ts": {
+      "sha256": "0a57d0e746f25e03b6e648ee04fa6472fd0c1e1d86cbf52972268580435360b9",
+      "destination_sha256": "0a57d0e746f25e03b6e648ee04fa6472fd0c1e1d86cbf52972268580435360b9"
+    },
+    "web/src/shared/live2d/types.ts": {
+      "sha256": "4857fab06bb375ec7d44b2d1d6c6e3f7805d766c2373994c6177d176fedae681",
+      "destination_sha256": "4857fab06bb375ec7d44b2d1d6c6e3f7805d766c2373994c6177d176fedae681"
+    },
+    "web/src/shared/ui/CompactPanelTabs.tsx": {
+      "sha256": "f0d5b9c725358b5a66b68e4a599103491cabc706b990c9956164c0f5cac42eaa",
+      "destination_sha256": "f0d5b9c725358b5a66b68e4a599103491cabc706b990c9956164c0f5cac42eaa"
+    },
+    "web/src/shared/ui/ConfirmDialog.tsx": {
+      "sha256": "7993b5d42ccdd3c96af5a67f2f38f0a64995fbfbccf3c25dca419266f719bdb4",
+      "destination_sha256": "7993b5d42ccdd3c96af5a67f2f38f0a64995fbfbccf3c25dca419266f719bdb4"
+    },
+    "web/src/shared/ui/CustomColorPicker.tsx": {
+      "sha256": "1924b4fd0583938f2a969f44ac550c27d4ee729a16aa3e66c75ab511f5486cd1",
+      "destination_sha256": "1924b4fd0583938f2a969f44ac550c27d4ee729a16aa3e66c75ab511f5486cd1"
+    },
+    "web/src/shared/ui/CustomSelect.tsx": {
+      "sha256": "bb2283bc407fe30f2bf55450029b908ff9166646c34198a7b545d6b4900fd7ad",
+      "destination_sha256": "bb2283bc407fe30f2bf55450029b908ff9166646c34198a7b545d6b4900fd7ad"
+    },
+    "web/src/shared/ui/ImagePreview.tsx": {
+      "sha256": "b3ee8b10f8cba31b77561b5c7b7cbc29a334c550a140ac6eca1c5197e7e05426",
+      "destination_sha256": "b3ee8b10f8cba31b77561b5c7b7cbc29a334c550a140ac6eca1c5197e7e05426"
+    },
+    "web/src/shared/ui/LoadingCharacter.tsx": {
+      "sha256": "58cf0d67c53293662e9a72b9100c692e07d1566105318a60d5709381172e176e",
+      "destination_sha256": "58cf0d67c53293662e9a72b9100c692e07d1566105318a60d5709381172e176e"
+    },
+    "web/src/shared/ui/LoadingScene.tsx": {
+      "sha256": "74828fabb17052dd368f0ef73503c93dde62c7c495d74dfb17bee22b177fc25f",
+      "destination_sha256": "74828fabb17052dd368f0ef73503c93dde62c7c495d74dfb17bee22b177fc25f"
+    },
+    "web/src/shared/ui/LoadingState.tsx": {
+      "sha256": "1e26ed072aad602fda148e516293832a8736c64dd4214e37f6a54b89be8db320",
+      "destination_sha256": "1e26ed072aad602fda148e516293832a8736c64dd4214e37f6a54b89be8db320"
+    },
+    "web/src/shared/ui/NavigationProtection.tsx": {
+      "sha256": "7209e9f7deca4356b6bed69868e389da0821d6b44254401d22c86084e120ad15",
+      "destination_sha256": "7209e9f7deca4356b6bed69868e389da0821d6b44254401d22c86084e120ad15"
+    },
+    "web/src/shared/ui/ProviderIcon.tsx": {
+      "sha256": "cf6ea008f7ea93dd8ce211ce82acc22a0b4a27eaca093b3e3c822daf9e8bd1c1",
+      "destination_sha256": "cf6ea008f7ea93dd8ce211ce82acc22a0b4a27eaca093b3e3c822daf9e8bd1c1"
+    },
+    "web/src/shared/ui/QueryFeedback.tsx": {
+      "sha256": "1c0eac6ed4095629761eed251888476a73b74bfcd47900955dfcac913dbed483",
+      "destination_sha256": "1c0eac6ed4095629761eed251888476a73b74bfcd47900955dfcac913dbed483"
+    },
+    "web/src/shared/ui/ReadOnlyAssetList.tsx": {
+      "sha256": "c8864636d124ff093cd56b180f59e4918b4eb185324affeb410a41c5583c9aeb",
+      "destination_sha256": "c8864636d124ff093cd56b180f59e4918b4eb185324affeb410a41c5583c9aeb"
+    },
+    "web/src/shared/ui/ReadOnlyMedia.tsx": {
+      "sha256": "cff66e6c0a02d5803fc748f53665cf39c7493794c1f8dbc27c2255ab345f50d8",
+      "destination_sha256": "cff66e6c0a02d5803fc748f53665cf39c7493794c1f8dbc27c2255ab345f50d8"
+    },
+    "web/src/shared/ui/ReadOnlyPage.tsx": {
+      "sha256": "db570fa507cc42ef51f58a6d9f3c055a4825928586ded7f42928a93af5e0569c",
+      "destination_sha256": "db570fa507cc42ef51f58a6d9f3c055a4825928586ded7f42928a93af5e0569c"
+    },
+    "web/src/shared/ui/ResponsiveImage.tsx": {
+      "sha256": "998d5a0052dd20ae3efa221e5e2cc6dfd74b07c36660ac3d9f6a5811becbf701",
+      "destination_sha256": "998d5a0052dd20ae3efa221e5e2cc6dfd74b07c36660ac3d9f6a5811becbf701"
+    },
+    "web/src/shared/ui/ResponsiveSidebar.tsx": {
+      "sha256": "ce867c165a982c2928cfb68b22eb02a27806c8c7f4d9d0a8bf838c1ee0530b42",
+      "destination_sha256": "ce867c165a982c2928cfb68b22eb02a27806c8c7f4d9d0a8bf838c1ee0530b42"
+    },
+    "web/src/shared/ui/SearchablePickerDialog.tsx": {
+      "sha256": "8121e40117da67e64f025b3e8b78b617ee28f692d5aaeee2bae565175491cdcf",
+      "destination_sha256": "8121e40117da67e64f025b3e8b78b617ee28f692d5aaeee2bae565175491cdcf"
+    },
+    "web/src/shared/ui/TextInputDialog.tsx": {
+      "sha256": "688fcc3889c2fbcf950782f04f368bd3bff615b85ed6a2530ee457f6da1efd9f",
+      "destination_sha256": "688fcc3889c2fbcf950782f04f368bd3bff615b85ed6a2530ee457f6da1efd9f"
+    },
+    "web/src/shared/ui/ThemeToggle.tsx": {
+      "sha256": "f24944a54879d9cd571f75f1a0f1de15839f7a035d14cffe0b546c0c3767e7da",
+      "destination_sha256": "f24944a54879d9cd571f75f1a0f1de15839f7a035d14cffe0b546c0c3767e7da"
+    },
+    "web/src/shared/ui/TransferFeedback.tsx": {
+      "sha256": "e990c29987c5dc81e41f552e292f7d74f3e89ba5b5d71c5919a8dd884886daac",
+      "destination_sha256": "e990c29987c5dc81e41f552e292f7d74f3e89ba5b5d71c5919a8dd884886daac"
+    },
+    "web/src/shared/ui/ViewportBounds.tsx": {
+      "sha256": "811829ec4801e7f4287b9913e5b5e52850a970d3fb4ec6309f3aeaf69b208eb0",
+      "destination_sha256": "811829ec4801e7f4287b9913e5b5e52850a970d3fb4ec6309f3aeaf69b208eb0"
+    },
+    "web/src/shared/ui/WorkshopAppChrome.tsx": {
+      "sha256": "a25c9572fbfce01b216c1cf3a3cff8ec5507e3c48f39168c1f86166c4557ea14",
+      "destination_sha256": "a25c9572fbfce01b216c1cf3a3cff8ec5507e3c48f39168c1f86166c4557ea14"
+    },
+    "web/src/shared/ui/WorkshopSidebar.tsx": {
+      "sha256": "82c36ab05ee09091f52f9b0578b2e210a3527936951f8d6155478aa6c4a3fb65",
+      "destination_sha256": "82c36ab05ee09091f52f9b0578b2e210a3527936951f8d6155478aa6c4a3fb65"
+    },
+    "web/src/shared/ui/compact-panel-tabs.css": {
+      "sha256": "4081998ac136e50a70e0f7952638d784d6472f68ddd1c5e22afe4ab7454453fc",
+      "destination_sha256": "4081998ac136e50a70e0f7952638d784d6472f68ddd1c5e22afe4ab7454453fc"
+    },
+    "web/src/shared/ui/confirm-dialog.css": {
+      "sha256": "d8c851540e8fce33d3e6214bcc9d48ae707606cc17d08c88586cdecefc8e5d9d",
+      "destination_sha256": "d8c851540e8fce33d3e6214bcc9d48ae707606cc17d08c88586cdecefc8e5d9d"
+    },
+    "web/src/shared/ui/custom-color-picker.css": {
+      "sha256": "0a26593a0a47f01bcc0690dee052c7ddfcc29cfc8482a4814e061912fbc35da7",
+      "destination_sha256": "0a26593a0a47f01bcc0690dee052c7ddfcc29cfc8482a4814e061912fbc35da7"
+    },
+    "web/src/shared/ui/custom-select.css": {
+      "sha256": "a71ee899787f3b7437c9444ef7b45f68e1773889f1fadb4150dc64ad074ba6bc",
+      "destination_sha256": "a71ee899787f3b7437c9444ef7b45f68e1773889f1fadb4150dc64ad074ba6bc"
+    },
+    "web/src/shared/ui/loading-scene.css": {
+      "sha256": "ea10039a3a18128c22fbaecee530aaa759d61d5ef65849a5a56861856bd2e3cd",
+      "destination_sha256": "ea10039a3a18128c22fbaecee530aaa759d61d5ef65849a5a56861856bd2e3cd"
+    },
+    "web/src/shared/ui/loading-state.css": {
+      "sha256": "18a2bd717ab5a2dfb9d2031f10561530cea5e8e7206f17e6919e5e8701c41f9b",
+      "destination_sha256": "18a2bd717ab5a2dfb9d2031f10561530cea5e8e7206f17e6919e5e8701c41f9b"
+    },
+    "web/src/shared/ui/navigationGuards.ts": {
+      "sha256": "4b053c782254d758cffbf18e1691f92d821b36af1be9823578822ff51052692d",
+      "destination_sha256": "4b053c782254d758cffbf18e1691f92d821b36af1be9823578822ff51052692d"
+    },
+    "web/src/shared/ui/project-library/ProjectCoverPreview.tsx": {
+      "sha256": "b780f74257fb1a98d44b4336134e69778a43e145bb809995245f21094eb5760f",
+      "destination_sha256": "b780f74257fb1a98d44b4336134e69778a43e145bb809995245f21094eb5760f"
+    },
+    "web/src/shared/ui/project-library/ProjectEditorDialog.tsx": {
+      "sha256": "000633437e485174f0fc701305e7f44e7704650682586964c08cd526bb4afc56",
+      "destination_sha256": "000633437e485174f0fc701305e7f44e7704650682586964c08cd526bb4afc56"
+    },
+    "web/src/shared/ui/project-library/ProjectLibraryCard.tsx": {
+      "sha256": "cb45fbb82429731e4f434fcbcbd5179286261e321d776423ba9ac288b663bdcb",
+      "destination_sha256": "cb45fbb82429731e4f434fcbcbd5179286261e321d776423ba9ac288b663bdcb"
+    },
+    "web/src/shared/ui/project-library/ProjectSnapshotControls.tsx": {
+      "sha256": "a3e3feca225b38a046c6eda169f13bb703ba5af5ba015973ecad730200cceb54",
+      "destination_sha256": "a3e3feca225b38a046c6eda169f13bb703ba5af5ba015973ecad730200cceb54"
+    },
+    "web/src/shared/ui/project-library/downloadProjectSnapshot.ts": {
+      "sha256": "c6f9fc0fadaaa1d1c07819c47197c6783e432412226d54465f9355cc3865cc3d",
+      "destination_sha256": "c6f9fc0fadaaa1d1c07819c47197c6783e432412226d54465f9355cc3865cc3d"
+    },
+    "web/src/shared/ui/project-library/index.ts": {
+      "sha256": "b0f99c228fc632a94986915c4549dc40a5dd1a36aadcf240dca8ac7e6716de1b",
+      "destination_sha256": "b0f99c228fc632a94986915c4549dc40a5dd1a36aadcf240dca8ac7e6716de1b"
+    },
+    "web/src/shared/ui/project-library/previewQueue.ts": {
+      "sha256": "e50da91864be55cce4e44f1fcdd1d42304971c75f2f0c46f02b77e1923eef6e1",
+      "destination_sha256": "e50da91864be55cce4e44f1fcdd1d42304971c75f2f0c46f02b77e1923eef6e1"
+    },
+    "web/src/shared/ui/project-library/project-preview.css": {
+      "sha256": "9ed2f0ead8c0e0a81d0828bc8ea3dba3ba591b74b160e383bca18720b6b63a68",
+      "destination_sha256": "9ed2f0ead8c0e0a81d0828bc8ea3dba3ba591b74b160e383bca18720b6b63a68"
+    },
+    "web/src/shared/ui/project-library/projectCollection.ts": {
+      "sha256": "356b44b39dc7df5753abf266bf7fc2e34515a1df592abef3887fac4ac03a1812",
+      "destination_sha256": "356b44b39dc7df5753abf266bf7fc2e34515a1df592abef3887fac4ac03a1812"
+    },
+    "web/src/shared/ui/project-library/useProjectLibraryController.ts": {
+      "sha256": "bf3a6ab31061c4c45575692ea74c30efa392d50f708f3bb696747a6634eeafef",
+      "destination_sha256": "bf3a6ab31061c4c45575692ea74c30efa392d50f708f3bb696747a6634eeafef"
+    },
+    "web/src/shared/ui/read-only-page.css": {
+      "sha256": "f9ac9f09a0ed194ace7c72442bb461f6c44ea34c35fcd570a7f96f1b349c8920",
+      "destination_sha256": "f9ac9f09a0ed194ace7c72442bb461f6c44ea34c35fcd570a7f96f1b349c8920"
+    },
+    "web/src/shared/ui/responsive-image.css": {
+      "sha256": "f391dd4c9c45ba3db071e7804804625871cefde04e90e4c42462cc22f90b43e0",
+      "destination_sha256": "f391dd4c9c45ba3db071e7804804625871cefde04e90e4c42462cc22f90b43e0"
+    },
+    "web/src/shared/ui/responsive-sidebar.css": {
+      "sha256": "909af8d0ecdbb00736563728891ce68d70282879c8b5d0db839b004500420cec",
+      "destination_sha256": "909af8d0ecdbb00736563728891ce68d70282879c8b5d0db839b004500420cec"
+    },
+    "web/src/shared/ui/searchable-picker.css": {
+      "sha256": "f69ce822335b421440eea0d8b0954d85f0c4a1dc6724413ac1a1380be706bafa",
+      "destination_sha256": "f69ce822335b421440eea0d8b0954d85f0c4a1dc6724413ac1a1380be706bafa"
+    },
+    "web/src/shared/ui/sidebarLayoutContext.ts": {
+      "sha256": "f99d2d735f4cb04bac9c71afcc27d66a454b043297ef8519da3474aeadbbeaa9",
+      "destination_sha256": "f99d2d735f4cb04bac9c71afcc27d66a454b043297ef8519da3474aeadbbeaa9"
+    },
+    "web/src/shared/ui/text-input-dialog.css": {
+      "sha256": "b90ca147e61812eabdfafda0688df073b282663151ff2a633d544f70b0004d0f",
+      "destination_sha256": "b90ca147e61812eabdfafda0688df073b282663151ff2a633d544f70b0004d0f"
+    },
+    "web/src/shared/ui/theme.css": {
+      "sha256": "2a69d3d2daecec47ade3ff5f1981d0a6dd985e15aa06a9ca0378860ae6b8f8e6",
+      "destination_sha256": "2a69d3d2daecec47ade3ff5f1981d0a6dd985e15aa06a9ca0378860ae6b8f8e6"
+    },
+    "web/src/shared/ui/theme.ts": {
+      "sha256": "e72ba99769d1efa9b2bbe157a5c7c5a7ccb335eb6b6ab4f021dd99a2ab2858d4",
+      "destination_sha256": "e72ba99769d1efa9b2bbe157a5c7c5a7ccb335eb6b6ab4f021dd99a2ab2858d4"
+    },
+    "web/src/shared/ui/themePreference.ts": {
+      "sha256": "6f723d44593d4c4e8923c08af77e4c719ddaa9db61588f77527bf49d9c825c7e",
+      "destination_sha256": "6f723d44593d4c4e8923c08af77e4c719ddaa9db61588f77527bf49d9c825c7e"
+    },
+    "web/src/shared/ui/useBackdropDismiss.ts": {
+      "sha256": "171925faa8b10f1c9201eec89b3cbd8c9705444289011e8fa35cf883c55e9dc2",
+      "destination_sha256": "171925faa8b10f1c9201eec89b3cbd8c9705444289011e8fa35cf883c55e9dc2"
+    },
+    "web/src/shared/ui/useDrawerFocus.ts": {
+      "sha256": "04241e1d388f93ca00ae2aa70fb381389f707d531bc61f69aca73ac6fcbaad0f",
+      "destination_sha256": "04241e1d388f93ca00ae2aa70fb381389f707d531bc61f69aca73ac6fcbaad0f"
+    },
+    "web/src/shared/ui/useSelectPopover.ts": {
+      "sha256": "8202ab82e59947dba248eb67cf35517dba9d14a2658f93dc5dda754d7acda377",
+      "destination_sha256": "8202ab82e59947dba248eb67cf35517dba9d14a2658f93dc5dda754d7acda377"
+    },
+    "web/src/shared/ui/useUnsavedNavigation.tsx": {
+      "sha256": "48cb912b5d1cd872a3197dd28f0190f236d1248039bb71a08bda0906da304998",
+      "destination_sha256": "48cb912b5d1cd872a3197dd28f0190f236d1248039bb71a08bda0906da304998"
+    },
+    "web/src/shared/ui/viewport-bounds.css": {
+      "sha256": "6a0204821250d30ccc1c18c7f71f9faced3ed77fa6071ddecd063aad1e403e37",
+      "destination_sha256": "6a0204821250d30ccc1c18c7f71f9faced3ed77fa6071ddecd063aad1e403e37"
+    },
+    "web/src/shared/ui/workshop-app-chrome.css": {
+      "sha256": "f41155a8db86897bb494dbf284db1fa95398028f4b22f7e0dea19a95839eeeab",
+      "destination_sha256": "f41155a8db86897bb494dbf284db1fa95398028f4b22f7e0dea19a95839eeeab"
+    },
+    "web/src/shared/ui/workshop-sidebar.css": {
+      "sha256": "07de1091af4d51e25eeeac1e170c620bc5d6f347018ffbc0eaa0fb3cc37bacaa",
+      "destination_sha256": "07de1091af4d51e25eeeac1e170c620bc5d6f347018ffbc0eaa0fb3cc37bacaa"
+    }
+  }
+}

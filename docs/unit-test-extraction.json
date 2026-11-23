@@ -1,0 +1,127 @@
+{
+  "tests/apps/galgame_workshop/test_galgame_video_lip_sync.py": {
+    "sha256": "648550ba5062bff3b04807e4171c0136ca97aa72f0d4de783515ae8129beea06",
+    "test_functions": [
+      "test_audio_envelope_reports_silence_half_and_loud_levels",
+      "test_audio_envelope_cache_is_reused",
+      "test_lip_tracker_cycles_strong_voice_at_ten_fps_and_closes_on_silence",
+      "test_lip_tracker_limits_quieter_voice_to_half_open",
+      "test_lip_tracker_forgets_previous_opening_after_playback_stops"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/galgame_workshop/test_galgame_workshop.py": {
+    "sha256": "bb7e49cbb9db0bb83ba92dbed3cc873a9bce1fb4229de88da6ff1323faf58a26",
+    "test_functions": [
+      "test_galgame_timeline_master_audio_schema_is_optional_and_role_checked",
+      "test_galgame_dialogue_box_classic_gradient_schema_and_legacy_defaults",
+      "test_galgame_stage_cast_and_sprite_motion_contracts",
+      "test_galgame_story_localization_schema_and_legacy_compatibility",
+      "test_galgame_story_defaults_character_themes_and_stage_settings",
+      "test_story_12_migrates_position_presets_and_preserves_legacy_block_anchor",
+      "test_galgame_story_v11_migrates_official_dialogue_blocks",
+      "test_galgame_story_validates_rich_text_and_message_results",
+      "test_galgame_timeline_accepts_parallel_point_events_and_rejects_conflicts",
+      "test_story_v2_typed_variables_attributes_and_builtin_block_families",
+      "test_galgame_curtain_modes_default_and_validate",
+      "test_galgame_dialogue_supports_multiple_speakers_without_changing_legacy_blocks"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/galgame_workshop/test_galgame_video_compiler.py": {
+    "sha256": "42fff37120f15b1c86ddc7ebf0865ff1e3bddf4a23b168cd5e51d20b19a85c9c",
+    "test_functions": [
+      "test_story_compiler_builds_layered_timeline_and_capture_frame",
+      "test_speakers_use_dynamic_foreground_tracks_above_every_non_speaker",
+      "test_dialogue_quick_edit_inheritance_matches_browser_preview",
+      "test_long_floating_text_uses_bundled_chinese_font",
+      "test_floating_text_renders_above_fullscreen_curtain",
+      "test_short_long_lived_floating_text_renders_as_emphasis_title",
+      "test_clip_export_does_not_restore_expired_floating_text",
+      "test_clip_export_restores_active_story_cg",
+      "test_scene_and_cg_changes_compile_as_single_crossfades",
+      "test_clip_export_replays_stage_and_trims_master_audio_without_line_voice",
+      "test_curtain_transitions_are_continuous_absolute_fades",
+      "test_lip_sync_sequence_restores_mid_clip_audio_phase",
+      "test_timed_sequence_uses_expression_absolute_phase"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/galgame_workshop/test_galgame_asset_management.py": {
+    "sha256": "b7b2e142920b3b80d9a37d0c7abbf640b5e40c8b8c5b2282ab698c50fd06dce0",
+    "test_functions": [
+      "test_story_11_multibackground_scene_splits_deterministically",
+      "test_import_filename_normalization_removes_paths_and_reserved_symbols"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/galgame_workshop/test_galgame_annotation_emotion_sync.py": {
+    "sha256": "52c7034b544a601f5646739c4d51025730fe94026d7130f708dc9645a4d0244c",
+    "test_functions": [
+      "test_syncs_story_expression_labels_without_changing_speakers",
+      "test_syncs_live_audio_speaker_expression_cast_asset_and_emotion"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/galgame_workshop/test_galgame_video_dialogue.py": {
+    "sha256": "f6cbfc6be622427fc8250a8a773c6bcd7a541e04fad9fb6ba2e9c7b3df764ff5",
+    "test_functions": [
+      "test_gradient_nodes_multiply_the_overall_opacity_pixel_for_pixel",
+      "test_all_speaker_name_placements_render_at_the_shared_logical_positions",
+      "test_top_name_reserves_body_space_and_bottom_name_does_not"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/galgame_workshop/test_galgame_performance_upgrade.py": {
+    "sha256": "bd6022196d9033c0bce3055d144c7c6e3f93c4ea0d4ded97d50251f353c97328",
+    "test_functions": [
+      "test_runaway_expression_cues_are_explicit_and_personality_checked",
+      "test_curated_closeup_keeps_motion_safe_headroom",
+      "test_unified_cg_manifest_installs_expected_events",
+      "test_opening_full_cast_cg_and_declaration_finish_before_voice",
+      "test_ending_thanks_uses_opening_blackboard_timing",
+      "test_v8_scene_timing_contract",
+      "test_lab_scene_schedule_uses_two_main_compositions_with_time_progression",
+      "test_v8_transition_cards_include_explanation_intertitle",
+      "test_mayuri_gets_a_shy_expression_preset_with_lip_sync",
+      "test_curated_expressions_add_pose_variety_and_private_clothes",
+      "test_kurisu_expression_labels_are_audited_per_pose_and_variant",
+      "test_every_expression_character_has_a_complete_audited_label_map",
+      "test_curated_expression_overrides_are_used_for_performance",
+      "test_performance_pose_changes_without_changing_emotion",
+      "test_v8_cg_timing_and_scene_consistency",
+      "test_fullscreen_cg_detection_excludes_phone_overlay",
+      "test_pair_layout_uses_larger_medium_portraits",
+      "test_dialogue_text_is_enlarged_without_changing_layout",
+      "test_shadowed_cast_member_keeps_previous_expression",
+      "test_shadowed_cast_member_uses_default_before_first_expression",
+      "test_adjacent_direct_portraits_do_not_linger_in_the_same_slot"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/galgame_workshop/test_galgame_ground_portraits.py": {
+    "sha256": "469918dcbdfeb4afec954eae12bdc696e537f6a2ffa28399905a541984a16f21",
+    "test_functions": [
+      "test_ground_document_only_changes_stage_vertical_placement"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/galgame_workshop/test_galgame_runaway_exports.py": {
+    "sha256": "1ee18f88d0e9b1b3f3fc06c09cf84e1b80894619fe28722730852615afbe8e66",
+    "test_functions": [
+      "test_default_export_is_one_random_three_minute_clip",
+      "test_full_export_requires_explicit_option",
+      "test_seeded_random_sample_is_reproducible"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  },
+  "tests/apps/galgame_workshop/test_galgame_story_media.py": {
+    "sha256": "ce1137f15ab4343b8b56875ca89354473dc483cdd141fe7d3fd07a5c48f11a1e",
+    "test_functions": [
+      "test_character_expression_flip_defaults_and_round_trips",
+      "test_character_expression_sequence_validates_and_round_trips",
+      "test_galgame_cgs_validate_variants_blocks_and_timeline_conflicts"
+    ],
+    "adaptation": "Owned imports and independent app fixtures; original website process harness replaced by real Core/app workspace acceptance."
+  }
+}

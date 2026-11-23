@@ -1,0 +1,103 @@
+{
+  "scripts/demo/galgame_runaway/annotation_emotion_sync.py": {
+    "sha256": "e13c8d000d86eb062267ba8e49e7e54f20df7f41641a2f84c9ed8e044a9b78ac",
+    "selected_definitions": [
+      "Any",
+      "RUNAWAY_EXPRESSION_OVERRIDES",
+      "build_synced_document",
+      "deepcopy",
+      "emotion_by_interval",
+      "story_character_map",
+      "sync_story_speakers"
+    ],
+    "adaptation": "Pure regression vector helpers only; website API management and credential entrypoints excluded."
+  },
+  "scripts/demo/galgame_runaway/cues.py": {
+    "sha256": "cd95eb163f8743387d206eecbd6a3c49897d7170a0ff9924b8bf8ba72f4017c3",
+    "adaptation": "Pure demo regression data/transformations; local imports, no website CLI execution or credentials."
+  },
+  "scripts/demo/galgame_runaway/performance_upgrade.py": {
+    "sha256": "0c6974680dd2218e61e8c1d832f7489e782eb88f30913917c79e24692d6771d0",
+    "selected_definitions": [
+      "AUDITED_EXPRESSION_LABELS",
+      "Any",
+      "CURATED_CHARACTER_POSES",
+      "DIALOGUE_BOX_OPACITY",
+      "DIALOGUE_EXPRESSION_CUES",
+      "ENDING_THANKS_ID",
+      "ENDING_THANKS_TEXT",
+      "HIDDEN_SCENE_SWITCH_MS",
+      "KURISU_EXPRESSION_LABELS",
+      "LIP_SYNC_FPS",
+      "OPENING_DECLARATION_ID",
+      "OPENING_DECLARATION_TEXT",
+      "SCENE_BEATS",
+      "TRANSITION_CARD_BLOCKS",
+      "cast_member",
+      "clear_adjacent_direct_portrait_overlaps",
+      "curated_portrait_entry",
+      "enlarge_dialogue_text",
+      "fullscreen_cg_at",
+      "install_cgs",
+      "install_curated_character_expressions",
+      "install_ending_thanks",
+      "install_opening_declaration",
+      "install_special_character_expressions",
+      "install_transition_cards",
+      "normalize_expression_labels",
+      "performance_expression_for_turn",
+      "performance_expression_id",
+      "remembered_cast_expression",
+      "rename_audited_expression_labels",
+      "rename_kurisu_expression_labels",
+      "scene_id_for_code"
+    ],
+    "adaptation": "Pure regression vector helpers only; website API management and credential entrypoints excluded."
+  },
+  "scripts/demo/galgame_runaway/ground_portraits.py": {
+    "sha256": "d559da8321e28585a9bd0d95f1b6dd0f4af403787fb7d0b09f80b4d3da9c6103",
+    "selected_definitions": [
+      "Any",
+      "_ground_stage_settings",
+      "_ground_transform",
+      "defaultdict",
+      "ground_document",
+      "placement_audit"
+    ],
+    "adaptation": "Pure regression vector helpers only; website API management and credential entrypoints excluded."
+  },
+  "scripts/demo/galgame_runaway/exports.py": {
+    "sha256": "805addb7441f36c71be4f149f6316c88922b2dcec98f754c14614dd893963b63",
+    "selected_definitions": [
+      "BOUNDARY_EXPORTS",
+      "EXPORTS",
+      "EXPRESSION_SYNC_EXPORTS",
+      "FINAL_CG_REVIEW_EXPORTS",
+      "FULL_DURATION_MS",
+      "LATEST_FIX_EXPORTS",
+      "LATEST_REVISION_EXPORTS",
+      "PORTRAIT_REVIEW_EXPORTS",
+      "PREVIEW_REGRESSION_EXPORTS",
+      "Q_OPENING_EXPORT",
+      "SAMPLE_DURATION_MS",
+      "SCENE_TIME_EXPORTS",
+      "SPEAKER_FIX_EXPORTS",
+      "random",
+      "random_sample",
+      "requested_exports"
+    ],
+    "adaptation": "Pure regression vector helpers only; website API management and credential entrypoints excluded."
+  },
+  "scripts/demo/galgame_runaway/performance_spec.py": {
+    "sha256": "78e258cd799f363773afd8997009ccaa71f7816d7e2ff06cb765c64678ea3644",
+    "adaptation": "Pure demo regression data/transformations; local imports, no website CLI execution or credentials."
+  },
+  "scripts/demo/galgame_runaway/performance_transform.py": {
+    "sha256": "d924f4da99abab6f33be5fcc586802572462c99f664a80e6c93dfb0516079ccc",
+    "adaptation": "Pure demo regression data/transformations; local imports, no website CLI execution or credentials."
+  },
+  "scripts/demo/galgame_runaway/expression_cues.json": {
+    "sha256": "95ea3d84e9145b72fd18871c66d77795cced9ec63100d2c7835f31e388705a75",
+    "adaptation": "Pure demo regression data/transformations; local imports, no website CLI execution or credentials."
+  }
+}

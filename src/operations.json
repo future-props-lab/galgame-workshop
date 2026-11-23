@@ -1,0 +1,2662 @@
+[
+  {
+    "operation_id": "list_projects_v1_galgame_workshop_projects_get",
+    "method": "GET",
+    "path": "/v1/galgame-workshop/projects",
+    "operation": {
+      "operationId": "list_projects_v1_galgame_workshop_projects_get",
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameWorkshopProjectListOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        }
+      },
+      "summary": "List Projects",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "create_project_v1_galgame_workshop_projects_post",
+    "method": "POST",
+    "path": "/v1/galgame-workshop/projects",
+    "operation": {
+      "operationId": "create_project_v1_galgame_workshop_projects_post",
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GalgameWorkshopProjectCreateIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameWorkshopProjectOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Create Project",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "import_project_snapshot_v1_galgame_workshop_projects_snapshot_imports_post",
+    "method": "POST",
+    "path": "/v1/galgame-workshop/projects/snapshot-imports",
+    "operation": {
+      "operationId": "import_project_snapshot_v1_galgame_workshop_projects_snapshot_imports_post",
+      "requestBody": {
+        "content": {
+          "multipart/form-data": {
+            "schema": {
+              "$ref": "#/components/schemas/Body_import_project_snapshot_v1_galgame_workshop_projects_snapshot_imports_post"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameProjectSnapshotImportOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Import Project Snapshot",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "delete_project_v1_galgame_workshop_projects__project_id__delete",
+    "method": "DELETE",
+    "path": "/v1/galgame-workshop/projects/{project_id}",
+    "operation": {
+      "operationId": "delete_project_v1_galgame_workshop_projects__project_id__delete",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "expected_revision",
+          "required": true,
+          "schema": {
+            "minimum": 0,
+            "title": "Expected Revision",
+            "type": "integer"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": {
+                  "type": "boolean"
+                },
+                "title": "Response Delete Project V1 Galgame Workshop Projects  Project Id  Delete",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Delete Project",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "get_project_v1_galgame_workshop_projects__project_id__get",
+    "method": "GET",
+    "path": "/v1/galgame-workshop/projects/{project_id}",
+    "operation": {
+      "operationId": "get_project_v1_galgame_workshop_projects__project_id__get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameWorkshopProjectOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Get Project",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "patch_project_v1_galgame_workshop_projects__project_id__patch",
+    "method": "PATCH",
+    "path": "/v1/galgame-workshop/projects/{project_id}",
+    "operation": {
+      "operationId": "patch_project_v1_galgame_workshop_projects__project_id__patch",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GalgameWorkshopProjectPatchIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameWorkshopProjectOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Patch Project",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "create_annotation_import_v1_galgame_workshop_projects__project_id__annotation_imports_post",
+    "method": "POST",
+    "path": "/v1/galgame-workshop/projects/{project_id}/annotation-imports",
+    "operation": {
+      "operationId": "create_annotation_import_v1_galgame_workshop_projects__project_id__annotation_imports_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GalgameAnnotationImportIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "202": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameAnnotationImportTaskOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Create Annotation Import",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "preview_annotation_import_v1_galgame_workshop_projects__project_id__annotation_imports_preview_post",
+    "method": "POST",
+    "path": "/v1/galgame-workshop/projects/{project_id}/annotation-imports/preview",
+    "operation": {
+      "operationId": "preview_annotation_import_v1_galgame_workshop_projects__project_id__annotation_imports_preview_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GalgameAnnotationImportIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameAnnotationImportPreviewOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Preview Annotation Import",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "get_annotation_import_v1_galgame_workshop_projects__project_id__annotation_imports__import_id__get",
+    "method": "GET",
+    "path": "/v1/galgame-workshop/projects/{project_id}/annotation-imports/{import_id}",
+    "operation": {
+      "operationId": "get_annotation_import_v1_galgame_workshop_projects__project_id__annotation_imports__import_id__get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "import_id",
+          "required": true,
+          "schema": {
+            "title": "Import Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameAnnotationImportTaskOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Get Annotation Import",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "list_project_assets_v1_galgame_workshop_projects__project_id__assets_get",
+    "method": "GET",
+    "path": "/v1/galgame-workshop/projects/{project_id}/assets",
+    "operation": {
+      "operationId": "list_project_assets_v1_galgame_workshop_projects__project_id__assets_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "query",
+          "required": false,
+          "schema": {
+            "default": "",
+            "maxLength": 255,
+            "title": "Query",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameProjectAssetListOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "List Project Assets",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "upload_project_asset_v1_galgame_workshop_projects__project_id__assets_post",
+    "method": "POST",
+    "path": "/v1/galgame-workshop/projects/{project_id}/assets",
+    "operation": {
+      "operationId": "upload_project_asset_v1_galgame_workshop_projects__project_id__assets_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "multipart/form-data": {
+            "schema": {
+              "$ref": "#/components/schemas/Body_upload_project_asset_v1_galgame_workshop_projects__project_id__assets_post"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameProjectAssetOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Upload Project Asset",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "match_voice_to_dialogue_v1_galgame_workshop_projects__project_id__assets_asr_match_dialogue_post",
+    "method": "POST",
+    "path": "/v1/galgame-workshop/projects/{project_id}/assets/asr/match-dialogue",
+    "operation": {
+      "operationId": "match_voice_to_dialogue_v1_galgame_workshop_projects__project_id__assets_asr_match_dialogue_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GalgameVoiceMatchIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameVoiceMatchOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Match Voice To Dialogue",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "get_asr_settings_v1_galgame_workshop_projects__project_id__assets_asr_settings_get",
+    "method": "GET",
+    "path": "/v1/galgame-workshop/projects/{project_id}/assets/asr/settings",
+    "operation": {
+      "operationId": "get_asr_settings_v1_galgame_workshop_projects__project_id__assets_asr_settings_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameAsrSettingsOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Get Asr Settings",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "patch_asr_settings_v1_galgame_workshop_projects__project_id__assets_asr_settings_patch",
+    "method": "PATCH",
+    "path": "/v1/galgame-workshop/projects/{project_id}/assets/asr/settings",
+    "operation": {
+      "operationId": "patch_asr_settings_v1_galgame_workshop_projects__project_id__assets_asr_settings_patch",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GalgameAsrSettingsPatchIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameAsrSettingsOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Patch Asr Settings",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "list_transcriptions_v1_galgame_workshop_projects__project_id__assets_asr_transcriptions_get",
+    "method": "GET",
+    "path": "/v1/galgame-workshop/projects/{project_id}/assets/asr/transcriptions",
+    "operation": {
+      "operationId": "list_transcriptions_v1_galgame_workshop_projects__project_id__assets_asr_transcriptions_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameTranscriptionTaskListOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "List Transcriptions",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "create_transcriptions_v1_galgame_workshop_projects__project_id__assets_asr_transcriptions_post",
+    "method": "POST",
+    "path": "/v1/galgame-workshop/projects/{project_id}/assets/asr/transcriptions",
+    "operation": {
+      "operationId": "create_transcriptions_v1_galgame_workshop_projects__project_id__assets_asr_transcriptions_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GalgameTranscriptionCreateIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameTranscriptionTaskListOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Create Transcriptions",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "batch_upload_project_assets_v1_galgame_workshop_projects__project_id__assets_batch_post",
+    "method": "POST",
+    "path": "/v1/galgame-workshop/projects/{project_id}/assets/batch",
+    "operation": {
+      "operationId": "batch_upload_project_assets_v1_galgame_workshop_projects__project_id__assets_batch_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "multipart/form-data": {
+            "schema": {
+              "$ref": "#/components/schemas/Body_batch_upload_project_assets_v1_galgame_workshop_projects__project_id__assets_batch_post"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameAssetBatchUploadOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Batch Upload Project Assets",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "preview_project_asset_import_v1_galgame_workshop_projects__project_id__assets_import_preview_post",
+    "method": "POST",
+    "path": "/v1/galgame-workshop/projects/{project_id}/assets/import-preview",
+    "operation": {
+      "operationId": "preview_project_asset_import_v1_galgame_workshop_projects__project_id__assets_import_preview_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GalgameAssetImportPreviewIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameAssetImportPreviewOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Preview Project Asset Import",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "scan_project_asset_metadata_v1_galgame_workshop_projects__project_id__assets_metadata_scan_post",
+    "method": "POST",
+    "path": "/v1/galgame-workshop/projects/{project_id}/assets/metadata-scan",
+    "operation": {
+      "operationId": "scan_project_asset_metadata_v1_galgame_workshop_projects__project_id__assets_metadata_scan_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameProjectAssetListOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Scan Project Asset Metadata",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "get_project_asset_overview_v1_galgame_workshop_projects__project_id__assets_overview_get",
+    "method": "GET",
+    "path": "/v1/galgame-workshop/projects/{project_id}/assets/overview",
+    "operation": {
+      "operationId": "get_project_asset_overview_v1_galgame_workshop_projects__project_id__assets_overview_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameAssetOverviewOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Get Project Asset Overview",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "get_project_package_manifest_v1_galgame_workshop_projects__project_id__assets_package_manifest_get",
+    "method": "GET",
+    "path": "/v1/galgame-workshop/projects/{project_id}/assets/package-manifest",
+    "operation": {
+      "operationId": "get_project_package_manifest_v1_galgame_workshop_projects__project_id__assets_package_manifest_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgamePackageManifestOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Get Project Package Manifest",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "repair_project_asset_v1_galgame_workshop_projects__project_id__assets_repair_post",
+    "method": "POST",
+    "path": "/v1/galgame-workshop/projects/{project_id}/assets/repair",
+    "operation": {
+      "operationId": "repair_project_asset_v1_galgame_workshop_projects__project_id__assets_repair_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GalgameMissingAssetRepairIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameStoryDocumentOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Repair Project Asset",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "delete_project_asset_v1_galgame_workshop_projects__project_id__assets__asset_id__delete",
+    "method": "DELETE",
+    "path": "/v1/galgame-workshop/projects/{project_id}/assets/{asset_id}",
+    "operation": {
+      "operationId": "delete_project_asset_v1_galgame_workshop_projects__project_id__assets__asset_id__delete",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "asset_id",
+          "required": true,
+          "schema": {
+            "title": "Asset Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "query",
+          "name": "expected_revision",
+          "required": true,
+          "schema": {
+            "minimum": 0,
+            "title": "Expected Revision",
+            "type": "integer"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": {
+                  "type": "boolean"
+                },
+                "title": "Response Delete Project Asset V1 Galgame Workshop Projects  Project Id  Assets  Asset Id  Delete",
+                "type": "object"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Delete Project Asset",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "patch_project_asset_v1_galgame_workshop_projects__project_id__assets__asset_id__patch",
+    "method": "PATCH",
+    "path": "/v1/galgame-workshop/projects/{project_id}/assets/{asset_id}",
+    "operation": {
+      "operationId": "patch_project_asset_v1_galgame_workshop_projects__project_id__assets__asset_id__patch",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "asset_id",
+          "required": true,
+          "schema": {
+            "title": "Asset Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GalgameProjectAssetPatchIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameProjectAssetOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Patch Project Asset",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "patch_asset_transcript_v1_galgame_workshop_projects__project_id__assets__asset_id__transcript_patch",
+    "method": "PATCH",
+    "path": "/v1/galgame-workshop/projects/{project_id}/assets/{asset_id}/transcript",
+    "operation": {
+      "operationId": "patch_asset_transcript_v1_galgame_workshop_projects__project_id__assets__asset_id__transcript_patch",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "asset_id",
+          "required": true,
+          "schema": {
+            "title": "Asset Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GalgameTranscriptPatchIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "title": "Response Patch Asset Transcript V1 Galgame Workshop Projects  Project Id  Assets  Asset Id  Transcript Patch"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Patch Asset Transcript",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "reveal_project_folder_v1_galgame_workshop_projects__project_id__open_folder_post",
+    "method": "POST",
+    "path": "/v1/galgame-workshop/projects/{project_id}/open-folder",
+    "operation": {
+      "operationId": "reveal_project_folder_v1_galgame_workshop_projects__project_id__open_folder_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProjectFolderOpenOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Reveal Project Folder",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "export_project_snapshot_v1_galgame_workshop_projects__project_id__snapshot_get",
+    "method": "GET",
+    "path": "/v1/galgame-workshop/projects/{project_id}/snapshot",
+    "operation": {
+      "operationId": "export_project_snapshot_v1_galgame_workshop_projects__project_id__snapshot_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/zip": {}
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Export Project Snapshot",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "get_story_v1_galgame_workshop_projects__project_id__story_get",
+    "method": "GET",
+    "path": "/v1/galgame-workshop/projects/{project_id}/story",
+    "operation": {
+      "operationId": "get_story_v1_galgame_workshop_projects__project_id__story_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameStoryDocumentOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Get Story",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "put_story_v1_galgame_workshop_projects__project_id__story_put",
+    "method": "PUT",
+    "path": "/v1/galgame-workshop/projects/{project_id}/story",
+    "operation": {
+      "operationId": "put_story_v1_galgame_workshop_projects__project_id__story_put",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GalgameStoryDocumentPutIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameStoryDocumentOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Put Story",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "patch_story_dialogue_v1_galgame_workshop_projects__project_id__story_dialogue_patch",
+    "method": "PATCH",
+    "path": "/v1/galgame-workshop/projects/{project_id}/story/dialogue",
+    "operation": {
+      "operationId": "patch_story_dialogue_v1_galgame_workshop_projects__project_id__story_dialogue_patch",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GalgameStoryDialoguePatchIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameStoryDialoguePatchOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Patch Story Dialogue",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "patch_story_edits_v1_galgame_workshop_projects__project_id__story_edits_patch",
+    "method": "PATCH",
+    "path": "/v1/galgame-workshop/projects/{project_id}/story/edits",
+    "operation": {
+      "operationId": "patch_story_edits_v1_galgame_workshop_projects__project_id__story_edits_patch",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GalgameStoryEditsPatchIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameStoryDocumentOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Patch Story Edits",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "import_legacy_story_v1_galgame_workshop_projects__project_id__story_import_post",
+    "method": "POST",
+    "path": "/v1/galgame-workshop/projects/{project_id}/story/import",
+    "operation": {
+      "operationId": "import_legacy_story_v1_galgame_workshop_projects__project_id__story_import_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "multipart/form-data": {
+            "schema": {
+              "$ref": "#/components/schemas/Body_import_legacy_story_v1_galgame_workshop_projects__project_id__story_import_post"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameStoryDocumentOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Import Legacy Story",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "apply_story_operations_v1_galgame_workshop_projects__project_id__story_operations_post",
+    "method": "POST",
+    "path": "/v1/galgame-workshop/projects/{project_id}/story/operations",
+    "operation": {
+      "operationId": "apply_story_operations_v1_galgame_workshop_projects__project_id__story_operations_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GalgameOperationsIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameStoryDocumentOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Apply Story Operations",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "preview_portrait_upgrade_v1_galgame_workshop_projects__project_id__story_portrait_upgrade_get",
+    "method": "GET",
+    "path": "/v1/galgame-workshop/projects/{project_id}/story/portrait-upgrade",
+    "operation": {
+      "operationId": "preview_portrait_upgrade_v1_galgame_workshop_projects__project_id__story_portrait_upgrade_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgamePortraitUpgradePreviewOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Preview Portrait Upgrade",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "apply_portrait_upgrade_v1_galgame_workshop_projects__project_id__story_portrait_upgrade_post",
+    "method": "POST",
+    "path": "/v1/galgame-workshop/projects/{project_id}/story/portrait-upgrade",
+    "operation": {
+      "operationId": "apply_portrait_upgrade_v1_galgame_workshop_projects__project_id__story_portrait_upgrade_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GalgamePortraitUpgradeApplyIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameStoryDocumentOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Apply Portrait Upgrade",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "get_story_report_v1_galgame_workshop_projects__project_id__story_report_get",
+    "method": "GET",
+    "path": "/v1/galgame-workshop/projects/{project_id}/story/report",
+    "operation": {
+      "operationId": "get_story_report_v1_galgame_workshop_projects__project_id__story_report_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameStoryRouteReportOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Get Story Report",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "list_story_snapshots_v1_galgame_workshop_projects__project_id__story_snapshots_get",
+    "method": "GET",
+    "path": "/v1/galgame-workshop/projects/{project_id}/story/snapshots",
+    "operation": {
+      "operationId": "list_story_snapshots_v1_galgame_workshop_projects__project_id__story_snapshots_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "items": {
+                  "$ref": "#/components/schemas/GalgameStorySnapshotOut"
+                },
+                "title": "Response List Story Snapshots V1 Galgame Workshop Projects  Project Id  Story Snapshots Get",
+                "type": "array"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "List Story Snapshots",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "restore_story_snapshot_v1_galgame_workshop_projects__project_id__story_snapshots__snapshot_id__restore_post",
+    "method": "POST",
+    "path": "/v1/galgame-workshop/projects/{project_id}/story/snapshots/{snapshot_id}/restore",
+    "operation": {
+      "operationId": "restore_story_snapshot_v1_galgame_workshop_projects__project_id__story_snapshots__snapshot_id__restore_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "snapshot_id",
+          "required": true,
+          "schema": {
+            "title": "Snapshot Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GalgameStorySnapshotRestoreIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameStoryDocumentOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Restore Story Snapshot",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "patch_story_stage_expression_v1_galgame_workshop_projects__project_id__story_stage_expression_patch",
+    "method": "PATCH",
+    "path": "/v1/galgame-workshop/projects/{project_id}/story/stage-expression",
+    "operation": {
+      "operationId": "patch_story_stage_expression_v1_galgame_workshop_projects__project_id__story_stage_expression_patch",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GalgameStoryStageExpressionPatchIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameStoryStageExpressionPatchOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Patch Story Stage Expression",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "list_handoffs_v1_galgame_workshop_projects__project_id__video_editor_handoffs_get",
+    "method": "GET",
+    "path": "/v1/galgame-workshop/projects/{project_id}/video-editor-handoffs",
+    "operation": {
+      "operationId": "list_handoffs_v1_galgame_workshop_projects__project_id__video_editor_handoffs_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameVideoEditorHandoffTaskListOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "List Handoffs",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "create_handoff_v1_galgame_workshop_projects__project_id__video_editor_handoffs_post",
+    "method": "POST",
+    "path": "/v1/galgame-workshop/projects/{project_id}/video-editor-handoffs",
+    "operation": {
+      "operationId": "create_handoff_v1_galgame_workshop_projects__project_id__video_editor_handoffs_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GalgameVideoEditorHandoffCreateIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "202": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameVideoEditorHandoffTaskOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Create Handoff",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "get_handoff_v1_galgame_workshop_projects__project_id__video_editor_handoffs__task_id__get",
+    "method": "GET",
+    "path": "/v1/galgame-workshop/projects/{project_id}/video-editor-handoffs/{task_id}",
+    "operation": {
+      "operationId": "get_handoff_v1_galgame_workshop_projects__project_id__video_editor_handoffs__task_id__get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "task_id",
+          "required": true,
+          "schema": {
+            "title": "Task Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameVideoEditorHandoffTaskOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Get Handoff",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "cancel_handoff_v1_galgame_workshop_projects__project_id__video_editor_handoffs__task_id__cancel_post",
+    "method": "POST",
+    "path": "/v1/galgame-workshop/projects/{project_id}/video-editor-handoffs/{task_id}/cancel",
+    "operation": {
+      "operationId": "cancel_handoff_v1_galgame_workshop_projects__project_id__video_editor_handoffs__task_id__cancel_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "task_id",
+          "required": true,
+          "schema": {
+            "title": "Task Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameVideoEditorHandoffTaskOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Cancel Handoff",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "list_video_exports_v1_galgame_workshop_projects__project_id__video_exports_get",
+    "method": "GET",
+    "path": "/v1/galgame-workshop/projects/{project_id}/video-exports",
+    "operation": {
+      "operationId": "list_video_exports_v1_galgame_workshop_projects__project_id__video_exports_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameVideoExportTaskListOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "List Video Exports",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "create_video_export_v1_galgame_workshop_projects__project_id__video_exports_post",
+    "method": "POST",
+    "path": "/v1/galgame-workshop/projects/{project_id}/video-exports",
+    "operation": {
+      "operationId": "create_video_export_v1_galgame_workshop_projects__project_id__video_exports_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GalgameVideoExportCreateIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "202": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameVideoExportTaskOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Create Video Export",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "exact_video_export_frame_v1_galgame_workshop_projects__project_id__video_exports_frame_post",
+    "method": "POST",
+    "path": "/v1/galgame-workshop/projects/{project_id}/video-exports/frame",
+    "operation": {
+      "operationId": "exact_video_export_frame_v1_galgame_workshop_projects__project_id__video_exports_frame_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GalgameVideoExportFrameIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Exact Video Export Frame",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "preview_video_export_v1_galgame_workshop_projects__project_id__video_exports_preview_post",
+    "method": "POST",
+    "path": "/v1/galgame-workshop/projects/{project_id}/video-exports/preview",
+    "operation": {
+      "operationId": "preview_video_export_v1_galgame_workshop_projects__project_id__video_exports_preview_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GalgameVideoExportPreviewIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameVideoExportPreviewOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Preview Video Export",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "get_video_export_v1_galgame_workshop_projects__project_id__video_exports__export_id__get",
+    "method": "GET",
+    "path": "/v1/galgame-workshop/projects/{project_id}/video-exports/{export_id}",
+    "operation": {
+      "operationId": "get_video_export_v1_galgame_workshop_projects__project_id__video_exports__export_id__get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "export_id",
+          "required": true,
+          "schema": {
+            "title": "Export Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameVideoExportTaskOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Get Video Export",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "cancel_video_export_v1_galgame_workshop_projects__project_id__video_exports__export_id__cancel_post",
+    "method": "POST",
+    "path": "/v1/galgame-workshop/projects/{project_id}/video-exports/{export_id}/cancel",
+    "operation": {
+      "operationId": "cancel_video_export_v1_galgame_workshop_projects__project_id__video_exports__export_id__cancel_post",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "export_id",
+          "required": true,
+          "schema": {
+            "title": "Export Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameVideoExportTaskOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Cancel Video Export",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "download_video_export_v1_galgame_workshop_projects__project_id__video_exports__export_id__download_get",
+    "method": "GET",
+    "path": "/v1/galgame-workshop/projects/{project_id}/video-exports/{export_id}/download",
+    "operation": {
+      "operationId": "download_video_export_v1_galgame_workshop_projects__project_id__video_exports__export_id__download_get",
+      "parameters": [
+        {
+          "in": "path",
+          "name": "project_id",
+          "required": true,
+          "schema": {
+            "title": "Project Id",
+            "type": "string"
+          }
+        },
+        {
+          "in": "path",
+          "name": "export_id",
+          "required": true,
+          "schema": {
+            "title": "Export Id",
+            "type": "string"
+          }
+        }
+      ],
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {}
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Download Video Export",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "run_story_migrations_v1_galgame_workshop_story_migrations_run_post",
+    "method": "POST",
+    "path": "/v1/galgame-workshop/story-migrations/run",
+    "operation": {
+      "operationId": "run_story_migrations_v1_galgame_workshop_story_migrations_run_post",
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/GalgameStoryMigrationRunIn"
+            }
+          }
+        },
+        "required": true
+      },
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameStoryMigrationRunOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        },
+        "422": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HTTPValidationError"
+              }
+            }
+          },
+          "description": "Validation Error"
+        }
+      },
+      "summary": "Run Story Migrations",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  },
+  {
+    "operation_id": "get_story_migration_status_v1_galgame_workshop_story_migrations_status_get",
+    "method": "GET",
+    "path": "/v1/galgame-workshop/story-migrations/status",
+    "operation": {
+      "operationId": "get_story_migration_status_v1_galgame_workshop_story_migrations_status_get",
+      "responses": {
+        "200": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GalgameStoryMigrationStatusOut"
+              }
+            }
+          },
+          "description": "Successful Response"
+        }
+      },
+      "summary": "Get Story Migration Status",
+      "tags": [
+        "galgame-workshop"
+      ]
+    }
+  }
+]

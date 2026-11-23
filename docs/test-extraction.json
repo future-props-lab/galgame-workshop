@@ -1,0 +1,39 @@
+{
+  "ported": {
+    "tests/apps/galgame_workshop/test_galgame_annotation_emotion_sync.py": {
+      "destination": "tests/upstream/test_galgame_annotation_emotion_sync.py",
+      "sha256": "52c7034b544a601f5646739c4d51025730fe94026d7130f708dc9645a4d0244c"
+    },
+    "tests/apps/galgame_workshop/test_galgame_ground_portraits.py": {
+      "destination": "tests/upstream/test_galgame_ground_portraits.py",
+      "sha256": "469918dcbdfeb4afec954eae12bdc696e537f6a2ffa28399905a541984a16f21"
+    },
+    "tests/apps/galgame_workshop/test_galgame_runaway_exports.py": {
+      "destination": "tests/upstream/test_galgame_runaway_exports.py",
+      "sha256": "1ee18f88d0e9b1b3f3fc06c09cf84e1b80894619fe28722730852615afbe8e66"
+    }
+  },
+  "website_tests_requiring_independent_equivalents": {
+    "test_galgame_video_lip_sync.py": "external provider assembly",
+    "test_galgame_uploads_service.py": "website integration fixture",
+    "test_galgame_workshop.py": "website integration fixture",
+    "test_galgame_task_records.py": "website integration fixture",
+    "test_galgame_video_compiler.py": "external provider assembly",
+    "test_galgame_asr_catalog_protocol.py": "website integration fixture",
+    "test_galgame_story_flow.py": "website integration fixture",
+    "test_galgame_annotation_import.py": "website integration fixture",
+    "test_galgame_asset_management.py": "website integration fixture",
+    "test_galgame_history_migration.py": "website integration fixture",
+    "test_galgame_story_dialogue_patch.py": "website integration fixture",
+    "test_galgame_asr_execution_service.py": "website integration fixture",
+    "test_galgame_video_dialogue.py": "external provider assembly",
+    "test_galgame_performance_upgrade.py": "external provider assembly",
+    "test_galgame_story_migrations.py": "website integration fixture",
+    "test_galgame_video_export.py": "website integration fixture",
+    "test_galgame_annotation_preview_service.py": "website integration fixture",
+    "test_galgame_workshop_api.py": "website integration fixture",
+    "test_galgame_export_preflight_service.py": "website integration fixture",
+    "test_galgame_story_media.py": "website integration fixture"
+  },
+  "validation": "独立 Python 环境运行保留的原业务断言；跨应用端到端用例在总仓库使用公开 CLI/HTTP/WS 验收。不得将未选入的旧网站组合测试计为通过。"
+}

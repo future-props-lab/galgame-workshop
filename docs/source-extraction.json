@@ -1,0 +1,2720 @@
+{
+  "source_commit": "ffce0d2061e3a314074027e322f9633a3ef2e33f",
+  "mapping": {
+    "studio.apps.galgame_workshop": "fpl_galgame.business",
+    "studio.apps.asset_library": "fpl_galgame.media",
+    "studio.apps.media_rendering": "fpl_galgame.rendering",
+    "studio.apps.identity.clients": "fpl_galgame.identity_clients",
+    "studio.apps.integrations.clients": "fpl_galgame.integration_clients",
+    "studio.assembly.http_dependencies": "fpl_galgame.http_dependencies",
+    "studio.runtime.http.dependencies": "fpl_galgame.http_dependencies",
+    "studio.assembly.independent.galgame_workshop": "fpl_galgame.assembly.application",
+    "studio.assembly.independent.asset_library": "fpl_galgame.assembly.media",
+    "studio.assembly.independent.media_rendering": "fpl_galgame.assembly.rendering",
+    "studio.assembly.independent.asset_references": "fpl_galgame.assembly.asset_references",
+    "studio.assembly.independent.certified_project": "fpl_galgame.assembly.certified_project",
+    "studio.assembly.independent.project_owner": "fpl_galgame.assembly.project_owner",
+    "studio.assembly.annotation": "fpl_galgame.assembly.annotation",
+    "studio.assembly.identity_http": "fpl_galgame.adapters.identity_http",
+    "studio.assembly.model_credentials": "fpl_galgame.adapters.model_credentials",
+    "studio.website.account_directory": "fpl_galgame.bindings.account_directory",
+    "studio.website.asset_metadata": "fpl_galgame.bindings.asset_metadata",
+    "studio.config.settings": "fpl_galgame.settings",
+    "studio.contracts": "fpl_galgame.contracts",
+    "studio.runtime": "fpl_galgame.runtime",
+    "studio.apps.identity.retention": "fpl_galgame.retention_policy"
+  },
+  "files": {
+    "backend/studio/apps/asset_library/__init__.py": {
+      "destination": "python/fpl_galgame/media/__init__.py",
+      "sha256": "1f22cf72c47bec6bf5a97cb48ffb0d148edbfed96fb90d05961601dd4d74e40a",
+      "destination_sha256": "1f22cf72c47bec6bf5a97cb48ffb0d148edbfed96fb90d05961601dd4d74e40a"
+    },
+    "backend/studio/apps/asset_library/archive_staging.py": {
+      "destination": "python/fpl_galgame/media/archive_staging.py",
+      "sha256": "d13ff8b48a59f0a1d7620c58e4a60c6927abd891cc8feab57b313ea20b3313e6",
+      "destination_sha256": "27172040699ee9d57cacc81bb05cde89eb4ad0d799c74d47d3dd937a213c1963"
+    },
+    "backend/studio/apps/asset_library/archives/__init__.py": {
+      "destination": "python/fpl_galgame/media/archives/__init__.py",
+      "sha256": "77cc3788455327ce8ceaeb7d31b85d087362d52a0e0eab8432d9e2a1e0985597",
+      "destination_sha256": "3e7366d919e6d756aa71020b07372f3629cd3d8e3c6dd849874d30294838a2a8"
+    },
+    "backend/studio/apps/asset_library/archives/folder_archive.py": {
+      "destination": "python/fpl_galgame/media/archives/folder_archive.py",
+      "sha256": "ea146d815c0c3195521161b5cb901ed9aa4fe1e325e420909f07355bc3b22d6b",
+      "destination_sha256": "dc0779e11a64bb2841cb78a5c53bf177d7ef2545a34501627918820a58bf22d2"
+    },
+    "backend/studio/apps/asset_library/clients/__init__.py": {
+      "destination": "python/fpl_galgame/media/clients/__init__.py",
+      "sha256": "50347f6b2f839ff7984d4c29aa48c431802cb139f285e6771885c3765729c212",
+      "destination_sha256": "b76561474672e2c311ba3ef3fa5de893e57be5659a8b4633fab08acd12fc027c"
+    },
+    "backend/studio/apps/asset_library/clients/archive_delivery.py": {
+      "destination": "python/fpl_galgame/media/clients/archive_delivery.py",
+      "sha256": "42ffcf174219f7ae08809cee4ca460e8a5ea3e366530185e1c1787f8430b0961",
+      "destination_sha256": "9419bc8dd5ebd4c0367846a6c1d5621b38787a8cc1819b53b6e0867d9bf41d6b"
+    },
+    "backend/studio/apps/asset_library/clients/archive_transfer.py": {
+      "destination": "python/fpl_galgame/media/clients/archive_transfer.py",
+      "sha256": "dab7da06a37d5f37c0f644ea9ed6b5d90728f92c42858631073fb2ad9c231855",
+      "destination_sha256": "1b5d9a008f0c5993dbcf765a717a947e66d694548a4e54f7021de6d6c53c65b6"
+    },
+    "backend/studio/apps/asset_library/clients/project_reveal_http.py": {
+      "destination": "python/fpl_galgame/media/clients/project_reveal_http.py",
+      "sha256": "f03ae3d7be16cfaca5b614f43f5bb95d81027eacc8a25d5206dbbc0e21e8412d",
+      "destination_sha256": "8b8e11a35391d9b5e7d40648865ffb9c58e038bfa9a3d2856da0343f910710ad"
+    },
+    "backend/studio/apps/asset_library/clients/reference_mutations.py": {
+      "destination": "python/fpl_galgame/media/clients/reference_mutations.py",
+      "sha256": "9a88ca94453ea8923ceca0ddebcc24f6c41e7e47b0c62f0ce64584ecf07fc211",
+      "destination_sha256": "a54f7aaa401f5a646949f679b80074837964a2a707acc314b8337bd5fd8415c9"
+    },
+    "backend/studio/apps/asset_library/clients/reference_records.py": {
+      "destination": "python/fpl_galgame/media/clients/reference_records.py",
+      "sha256": "31d80eb32d65d249a0bf09627291034b1f43d42b38e7854eab9328a0c1f9453d",
+      "destination_sha256": "d3fb8765e5dda15f96533d977f6d02c69dd1e615220764a0dd2e519afe0ba60f"
+    },
+    "backend/studio/apps/asset_library/clients/retention.py": {
+      "destination": "python/fpl_galgame/media/clients/retention.py",
+      "sha256": "06139cbd106e70ec81b2d113e67d0889723b0deff9193c346b5c8d0530b1d589",
+      "destination_sha256": "60a9be91d27dc9c76aa92b9be00b2aff2099d83785d6a2a7ce8b716f3e1b0208"
+    },
+    "backend/studio/apps/asset_library/content_audits.py": {
+      "destination": "python/fpl_galgame/media/content_audits.py",
+      "sha256": "11ad120c0b763b678568b5144b5dd55577a95dc2a9ad4eecea2da36cfdb9c3c6",
+      "destination_sha256": "c43381ad2e23a7e63f132dbbc234bb994a07a4857c2dc0b62ad9b856ed5b2095"
+    },
+    "backend/studio/apps/asset_library/content_cleanup.py": {
+      "destination": "python/fpl_galgame/media/content_cleanup.py",
+      "sha256": "a24f9c16412e32100b3038da6eb735c701650ab456d3f5524e76111f5baf0678",
+      "destination_sha256": "729a14d21cde1fb1b24c527f3da80121f5ab895fdbb1ccc07184f590de54f8c1"
+    },
+    "backend/studio/apps/asset_library/content_fingerprints.py": {
+      "destination": "python/fpl_galgame/media/content_fingerprints.py",
+      "sha256": "be09ab9b638ee518ee0ac826b4c019f86e11bd8d4a06bb96180c164db431fb30",
+      "destination_sha256": "31877ffe50b273c330431a9d9a911068f59dfed639ee1ad2343b2d0ab79f90e8"
+    },
+    "backend/studio/apps/asset_library/deletions.py": {
+      "destination": "python/fpl_galgame/media/deletions.py",
+      "sha256": "5ac1a577db64f5af2568d0c00c76f2ade472a24c699eeb647d32f67cd31d4b51",
+      "destination_sha256": "25e8559e90dd69f356868c914f51f8cb75ff15ef81f0f27baf6887b7861a04f3"
+    },
+    "backend/studio/apps/asset_library/files.py": {
+      "destination": "python/fpl_galgame/media/files.py",
+      "sha256": "f25f9919619d0f16522050000423ae9bcd194c4dbdf6e2e66dd0ba42d34784ae",
+      "destination_sha256": "f256f8bcd8c405aa4fcb0783050d7d04b59a6fc62eed4b53177e304f36d9cb8b"
+    },
+    "backend/studio/apps/asset_library/galgame/__init__.py": {
+      "destination": "python/fpl_galgame/media/galgame/__init__.py",
+      "sha256": "2b202c6e4cbe47f2ab4931884fafbd507cfd935aa545e9675ba1100af0cfa1f1",
+      "destination_sha256": "007d62db56848c35c3046495e90b7e58bee8acec36abc22dc2c1a67be82e5a3f"
+    },
+    "backend/studio/apps/asset_library/galgame/galgame_archives.py": {
+      "destination": "python/fpl_galgame/media/galgame/galgame_archives.py",
+      "sha256": "052478759a19c8607e0859a3b7e1f9fc1a6024175b9a6f3500102de8e42c9a78",
+      "destination_sha256": "a1fa49873b9f1922682f2cd2dbe799e4170c3f998e31475274d7236ff8562580"
+    },
+    "backend/studio/apps/asset_library/galgame/galgame_audio_digest.py": {
+      "destination": "python/fpl_galgame/media/galgame/galgame_audio_digest.py",
+      "sha256": "dfb6ea35264071d35995b956d986cd120cee63a4bf9690b28c997ab1cc02c5e4",
+      "destination_sha256": "802375dfa7430908064bc4f9772ba810e3e1bc17007db5072b9ff928c267f926"
+    },
+    "backend/studio/apps/asset_library/galgame/galgame_file_changes.py": {
+      "destination": "python/fpl_galgame/media/galgame/galgame_file_changes.py",
+      "sha256": "ac6a1d5eb3be5281f88a1fe8101bb5d11e5ce0e20326cbc17239075f046ff24e",
+      "destination_sha256": "6924dd303c842e0928ac6cdbc47c397d19c0948c5b71caf10bfd63d626009814"
+    },
+    "backend/studio/apps/asset_library/galgame/galgame_files.py": {
+      "destination": "python/fpl_galgame/media/galgame/galgame_files.py",
+      "sha256": "a6538185674cec42c78218a9adff20600ddec1cbfbaa970155db25eaa3f1c92b",
+      "destination_sha256": "4aeb4f140ff953206f5f08ffb4a607303ad99e66af57e62a5d413a32ba342eee"
+    },
+    "backend/studio/apps/asset_library/galgame/galgame_project_removal.py": {
+      "destination": "python/fpl_galgame/media/galgame/galgame_project_removal.py",
+      "sha256": "9a905fd161d3186b7cf0f692d4fd84852ec18c3819c01989cdcfd9db8eb7a2f6",
+      "destination_sha256": "a02d3dfd34f0addf4587116ceb5aab6652b7dc40d3bb2437d2c7be24736ea220"
+    },
+    "backend/studio/apps/asset_library/galgame/galgame_upload.py": {
+      "destination": "python/fpl_galgame/media/galgame/galgame_upload.py",
+      "sha256": "06aa3c8022d3070f9130ea9be531b5ac1619110b694cd579313f1a8879e6c171",
+      "destination_sha256": "0daf9dbff9b6a6bc8eb4980a0e6f2c0030f6a7c0096b7e87495ae5568754f8e4"
+    },
+    "backend/studio/apps/asset_library/galgame/galgame_upload_recovery.py": {
+      "destination": "python/fpl_galgame/media/galgame/galgame_upload_recovery.py",
+      "sha256": "1f0db3e320435a186bd15ae78706fdfd1529fee0e62a81a0c6e44abc07d3e5ff",
+      "destination_sha256": "d655b60886ed8530078c0616847c0bfadfa97dfb5098a21eae3be2d1cfc7d589"
+    },
+    "backend/studio/apps/asset_library/layout.py": {
+      "destination": "python/fpl_galgame/media/layout.py",
+      "sha256": "9e1e939f3b0c966643ee33da2fbaec75ed7b377daaf90c1abec82723e8c9f80a",
+      "destination_sha256": "74b9b437c8c9e04b42555031074420f429880dfff61cd74a817cc6a597043c16"
+    },
+    "backend/studio/apps/asset_library/library_inputs.py": {
+      "destination": "python/fpl_galgame/media/library_inputs.py",
+      "sha256": "dc608401f6c718b87677322d95b21e7a05167b18bcdc00ab4af51a43779fe54f",
+      "destination_sha256": "9c11b71b4554573c98e1707ccfb3d441ea06d3b98b4be6303e8b6ad4111c21a6"
+    },
+    "backend/studio/apps/asset_library/library_outputs.py": {
+      "destination": "python/fpl_galgame/media/library_outputs.py",
+      "sha256": "8df3c0802718117ae3bd81dd4863331b78b929077e942dbe593f04162c01b174",
+      "destination_sha256": "1439f1ad31fec9691f29456f6fdeb7a81cdf422a84c80dec67904b591c73444e"
+    },
+    "backend/studio/apps/asset_library/library_reads.py": {
+      "destination": "python/fpl_galgame/media/library_reads.py",
+      "sha256": "93399b0ea2912f748e91bd922bfe0a31af5e76ccc5d1f1edd2bef2e7fa017845",
+      "destination_sha256": "279717f4e607ebcffcae507f9e754872455d830a61578646d2f001668eb86962"
+    },
+    "backend/studio/apps/asset_library/motion/__init__.py": {
+      "destination": "python/fpl_galgame/media/motion/__init__.py",
+      "sha256": "5867c51a72eccb5472649d94da2f56be0139cadcd92b44263a5cc29ababf1c32",
+      "destination_sha256": "d02eda66a27ceaaf2aed6636efa8e64a37308a20af6d545f4e7f0a7e41d16755"
+    },
+    "backend/studio/apps/asset_library/motion/motion_archives.py": {
+      "destination": "python/fpl_galgame/media/motion/motion_archives.py",
+      "sha256": "711282fa0bc5f52555d97e9ff8a63b243a81149e812439f7ce0bd7974fabd4c2",
+      "destination_sha256": "5e557e618cf9d562f133bf527ac852adf6261b22cd02fbd43263e24cd081ec7c"
+    },
+    "backend/studio/apps/asset_library/motion/motion_files.py": {
+      "destination": "python/fpl_galgame/media/motion/motion_files.py",
+      "sha256": "61d3e9dac6196a85544a78d3ecf4dd24153d3e0dcd35e7fcc4132596f501198f",
+      "destination_sha256": "8b24ef520c2ae2d1ab0467dd994d275f8d5ab098b6d9caa4111a3c47c5daad03"
+    },
+    "backend/studio/apps/asset_library/presentation_archives.py": {
+      "destination": "python/fpl_galgame/media/presentation_archives.py",
+      "sha256": "d4dfa81d3003bd9e7e694caf99d0bf0d1d4abd3b4f8857e1ae5b435c81b5f86f",
+      "destination_sha256": "90784ff919dadd10519391f6d2454dfcb19dc6cdd1c6e11b764735ab8b5e60bd"
+    },
+    "backend/studio/apps/asset_library/previews/__init__.py": {
+      "destination": "python/fpl_galgame/media/previews/__init__.py",
+      "sha256": "cff73a4e88d95fc2f47c348dd960e1017691461f8e6ec542ff4049d4df5f1cfc",
+      "destination_sha256": "3f306620a82daa0ef5c3dfb3bd49774cc38acd966ebb30c60c179d122f6172a2"
+    },
+    "backend/studio/apps/asset_library/previews/thumbnails.py": {
+      "destination": "python/fpl_galgame/media/previews/thumbnails.py",
+      "sha256": "aec4289c33599db2cb09e5a2d3c8721c72cd88e2a4c86adbdf06b561caf717a7",
+      "destination_sha256": "b5ee0682497b348632e54974f709bfd0f0689f07d26401eacda3f241d2935c3e"
+    },
+    "backend/studio/apps/asset_library/project_links.py": {
+      "destination": "python/fpl_galgame/media/project_links.py",
+      "sha256": "04b7720353e3a69853765038c7e7d7ca98d3e9d23cc44947513756dac6938fa7",
+      "destination_sha256": "057362529d7d428d3db285776417abc639a443c1cc34c4493e6f4ec98f1f668a"
+    },
+    "backend/studio/apps/asset_library/project_reveal.py": {
+      "destination": "python/fpl_galgame/media/project_reveal.py",
+      "sha256": "96fe60172a412b2d32b9fba989ea53e715deeaf96740f80bde2a5e007bad21c6",
+      "destination_sha256": "3ebaf027b432d25879439cca408d82b0ceeb78c389a10b71914f5d62047e873c"
+    },
+    "backend/studio/apps/asset_library/references/__init__.py": {
+      "destination": "python/fpl_galgame/media/references/__init__.py",
+      "sha256": "adca70eec0057d3c9dc532bce1e6201405815da1f2082632d8c9304501128117",
+      "destination_sha256": "7868fc3fc618674a24356ac0bd878a52c9ce475c1e0643e64ff720f790b9541c"
+    },
+    "backend/studio/apps/asset_library/references/canvas_retention.py": {
+      "destination": "python/fpl_galgame/media/references/canvas_retention.py",
+      "sha256": "b3938174373e840dd3f9253ab8168eff48fcd9cf735e8315cbde59d28d6fb127",
+      "destination_sha256": "e21ef59f231624910fce0de04b3ad33642a603105d2b7139ceb788097763926e"
+    },
+    "backend/studio/apps/asset_library/references/reference_changes.py": {
+      "destination": "python/fpl_galgame/media/references/reference_changes.py",
+      "sha256": "305ae6eef010aff379ecb4c61808e94e047c3696c901f769298339af2067e842",
+      "destination_sha256": "c4f0cfb0796c9bc7996c5410c57ee85cb4bc95c3fea90cfa50bb499262b91a1f"
+    },
+    "backend/studio/apps/asset_library/references/references.py": {
+      "destination": "python/fpl_galgame/media/references/references.py",
+      "sha256": "be8fa005a53ecab6af07fcd9bf12aa441ac619a8c38214193b32318cf89e8609",
+      "destination_sha256": "3d1c470888a7cfbf62310e70b6e499f92a3814d4554c5cca1dbf7cfb58de3990"
+    },
+    "backend/studio/apps/asset_library/references/retention_api.py": {
+      "destination": "python/fpl_galgame/media/references/retention_api.py",
+      "sha256": "44f19f6f607eb9aa30d30ae72843c3081d7315e12f32dbc9913ef0468e67ec4e",
+      "destination_sha256": "9e3701e27ed34a51765d8663c7d31133efde0c22b509f55ce3a16f8019a50517"
+    },
+    "backend/studio/apps/asset_library/scoped_project_files.py": {
+      "destination": "python/fpl_galgame/media/scoped_project_files.py",
+      "sha256": "15a2a813eb78ab3b4e97c0c591654b46a81b7dd1b511f6f10a7b5cfd7405d94e",
+      "destination_sha256": "2dc3226c6db29ae6634e47fb58ebd766c1414ee11b756c61bc1cd36944bf8afe"
+    },
+    "backend/studio/apps/asset_library/scoped_writes.py": {
+      "destination": "python/fpl_galgame/media/scoped_writes.py",
+      "sha256": "f8b97427665ac8c0828f9bb5b7c8cf548f0c2a7285fa1c9b056ccd32ac5aa82d",
+      "destination_sha256": "3fb2b9a258fbe1598419017794126989df655d57270b01d0e534c968169bfc28"
+    },
+    "backend/studio/apps/asset_library/storage/__init__.py": {
+      "destination": "python/fpl_galgame/media/storage/__init__.py",
+      "sha256": "ddf84e6a3b2304cf9b934765982e78c84759807a3bd2b3e302ac4f7341ae98c1",
+      "destination_sha256": "5f43734dacacff89cc33e4667a18dda8bd3c799c410cbb0047f1d1e8068c7e43"
+    },
+    "backend/studio/apps/asset_library/storage/asset_edits.py": {
+      "destination": "python/fpl_galgame/media/storage/asset_edits.py",
+      "sha256": "a0955ab4af0bb43241dd84eb0d5b038dcee8fac260c77d5d322fdcf068c84d21",
+      "destination_sha256": "4a3927dd22da3bf65beb8cc852fba7d02e7100ae7614a9efade8a70300479879"
+    },
+    "backend/studio/apps/asset_library/storage/content_models.py": {
+      "destination": "python/fpl_galgame/media/storage/content_models.py",
+      "sha256": "5ad6388611fbd93058caeb73b5c00ebe818628f4100285488f536c86f2684202",
+      "destination_sha256": "84825e2f1639b019bb18da22fc568a7b80b60e09f4a2a66b7e7ce14160f532f0"
+    },
+    "backend/studio/apps/asset_library/storage/context.py": {
+      "destination": "python/fpl_galgame/media/storage/context.py",
+      "sha256": "c6772399b6afc02d576df16bc560f80c1f4e59d007ba0af3189d82fd198c2804",
+      "destination_sha256": "7b6a54dc97d093ae79b1dfc1ff017675847881c25865fca2580d409b4d2e8e3d"
+    },
+    "backend/studio/apps/asset_library/storage/file_paths.py": {
+      "destination": "python/fpl_galgame/media/storage/file_paths.py",
+      "sha256": "b9abaf34c329ccd1390767967d68fc2bb9bdc4a7a0061374b0e7d2a53e981c79",
+      "destination_sha256": "f796fc648813032bf536144c7c82c55e40f1ce29c394a5949d8fbc5e22b4774f"
+    },
+    "backend/studio/apps/asset_library/storage/folders.py": {
+      "destination": "python/fpl_galgame/media/storage/folders.py",
+      "sha256": "310a0ac2002160a7a9dd2b3b5b5935245fb436bdabf9e06caafed0e071257591",
+      "destination_sha256": "50d21e0fdc1d1f0dc03e0bca31d644391149595532da3d5e881044030afe92f8"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/__init__.py": {
+      "destination": "python/fpl_galgame/media/storage/migrations/__init__.py",
+      "sha256": "b74d39d6e3e8ff09f39c48cce938f748980ec004edb65fce82575cce65a4997d",
+      "destination_sha256": "b74d39d6e3e8ff09f39c48cce938f748980ec004edb65fce82575cce65a4997d"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/registry.py": {
+      "destination": "python/fpl_galgame/media/storage/migrations/registry.py",
+      "sha256": "596e5ecbc50b52f02238a4a86379a4d8d7e5bb7880f16de844d94825193e0f23",
+      "destination_sha256": "f9a5ec6342fcf6293b80f50c5c5279717371d8150e97a80084bfaa988a30b3be"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/__init__.py": {
+      "destination": "python/fpl_galgame/media/storage/migrations/versions/__init__.py",
+      "sha256": "c94559ad864ad3f3dcd2931a45e76dbfc4882ae802941020df3eb5f6c6dd2061",
+      "destination_sha256": "c94559ad864ad3f3dcd2931a45e76dbfc4882ae802941020df3eb5f6c6dd2061"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0001.py": {
+      "destination": "python/fpl_galgame/media/storage/migrations/versions/v0001.py",
+      "sha256": "248ccf4920cd10409463eac84c8cb456a672d18f22d7b1aae4c4c8c7875d5279",
+      "destination_sha256": "248ccf4920cd10409463eac84c8cb456a672d18f22d7b1aae4c4c8c7875d5279"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0002.py": {
+      "destination": "python/fpl_galgame/media/storage/migrations/versions/v0002.py",
+      "sha256": "18cc89a485594112dffde163e39f8c28e8f7fb20f94b8e1a56333fad4ab80c4b",
+      "destination_sha256": "18cc89a485594112dffde163e39f8c28e8f7fb20f94b8e1a56333fad4ab80c4b"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0003.py": {
+      "destination": "python/fpl_galgame/media/storage/migrations/versions/v0003.py",
+      "sha256": "e3df6dc654a75f792354930e4113e8514508e23624bcdabbf03c649becde1a47",
+      "destination_sha256": "e3df6dc654a75f792354930e4113e8514508e23624bcdabbf03c649becde1a47"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0004.py": {
+      "destination": "python/fpl_galgame/media/storage/migrations/versions/v0004.py",
+      "sha256": "de9b962014f203b14d6c1f45e8f3969079837d4b0d37aa53adb737ebbf781569",
+      "destination_sha256": "de9b962014f203b14d6c1f45e8f3969079837d4b0d37aa53adb737ebbf781569"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0005.py": {
+      "destination": "python/fpl_galgame/media/storage/migrations/versions/v0005.py",
+      "sha256": "a5d2ddb1b398305b9977caf37a39d279490d88352a3851af568ec91669899696",
+      "destination_sha256": "a5d2ddb1b398305b9977caf37a39d279490d88352a3851af568ec91669899696"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0006.py": {
+      "destination": "python/fpl_galgame/media/storage/migrations/versions/v0006.py",
+      "sha256": "53688fb76141dc11ba1adee1c4d39c5939d3b35b558eb345a7f1b07cdc23b355",
+      "destination_sha256": "53688fb76141dc11ba1adee1c4d39c5939d3b35b558eb345a7f1b07cdc23b355"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0007.py": {
+      "destination": "python/fpl_galgame/media/storage/migrations/versions/v0007.py",
+      "sha256": "99c1a30a46da9efbd90d07ba69ad8aac4dbf9f362565eb3cd175532018d58571",
+      "destination_sha256": "99c1a30a46da9efbd90d07ba69ad8aac4dbf9f362565eb3cd175532018d58571"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0008.py": {
+      "destination": "python/fpl_galgame/media/storage/migrations/versions/v0008.py",
+      "sha256": "f501f9a714a20d52726fe86e2b0084b0240dcf585c6bf853a9fd662b6300819a",
+      "destination_sha256": "f501f9a714a20d52726fe86e2b0084b0240dcf585c6bf853a9fd662b6300819a"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0009.py": {
+      "destination": "python/fpl_galgame/media/storage/migrations/versions/v0009.py",
+      "sha256": "f57ef99fec2deb9e5194a0d57c44b0277a3ddbfba7990c7deed0b3e0ecaeae54",
+      "destination_sha256": "f57ef99fec2deb9e5194a0d57c44b0277a3ddbfba7990c7deed0b3e0ecaeae54"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0010.py": {
+      "destination": "python/fpl_galgame/media/storage/migrations/versions/v0010.py",
+      "sha256": "378f5a468b5a7d79aa69ee7ea74edf774cd15ab4e4f310983fa4afde790484a3",
+      "destination_sha256": "378f5a468b5a7d79aa69ee7ea74edf774cd15ab4e4f310983fa4afde790484a3"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0011.py": {
+      "destination": "python/fpl_galgame/media/storage/migrations/versions/v0011.py",
+      "sha256": "7691363a84342043b701cc9fadcb2ea119105eca905658e16c98fba1768663bd",
+      "destination_sha256": "7691363a84342043b701cc9fadcb2ea119105eca905658e16c98fba1768663bd"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0012.py": {
+      "destination": "python/fpl_galgame/media/storage/migrations/versions/v0012.py",
+      "sha256": "7649757e5c84362d97e74063f6e27f8c92376df672630662a697a5ec78726bec",
+      "destination_sha256": "7649757e5c84362d97e74063f6e27f8c92376df672630662a697a5ec78726bec"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0013.py": {
+      "destination": "python/fpl_galgame/media/storage/migrations/versions/v0013.py",
+      "sha256": "70dc7dea8e9619f876c6ef97d42176389cf0aacf0c6d7600518fbc557d2c75cd",
+      "destination_sha256": "70dc7dea8e9619f876c6ef97d42176389cf0aacf0c6d7600518fbc557d2c75cd"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0014.py": {
+      "destination": "python/fpl_galgame/media/storage/migrations/versions/v0014.py",
+      "sha256": "39f564f47f49784a2e86b85c2c2ee937c2de71be6959cfa6d2af916a5def55cd",
+      "destination_sha256": "39f564f47f49784a2e86b85c2c2ee937c2de71be6959cfa6d2af916a5def55cd"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0015.py": {
+      "destination": "python/fpl_galgame/media/storage/migrations/versions/v0015.py",
+      "sha256": "10ae148499d1688fcc9a0acdc5716ebe0c4d596c9e95c4c616e046a0828f6559",
+      "destination_sha256": "10ae148499d1688fcc9a0acdc5716ebe0c4d596c9e95c4c616e046a0828f6559"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0016.py": {
+      "destination": "python/fpl_galgame/media/storage/migrations/versions/v0016.py",
+      "sha256": "a17e5a52dcad07537cac136976580e74b3cf3b48c8d1e7a07aa2926534385271",
+      "destination_sha256": "a17e5a52dcad07537cac136976580e74b3cf3b48c8d1e7a07aa2926534385271"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0017.py": {
+      "destination": "python/fpl_galgame/media/storage/migrations/versions/v0017.py",
+      "sha256": "3d2f5b181f7fa46804cf9642e4dfe306be24106ca80e2d3ecc5aa4ce1a8f251e",
+      "destination_sha256": "3d2f5b181f7fa46804cf9642e4dfe306be24106ca80e2d3ecc5aa4ce1a8f251e"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0018.py": {
+      "destination": "python/fpl_galgame/media/storage/migrations/versions/v0018.py",
+      "sha256": "eb764b50c661b9e8359e2d3dc67415ba84cdaaf2d303ae5bfcd2ce046b303a72",
+      "destination_sha256": "eb764b50c661b9e8359e2d3dc67415ba84cdaaf2d303ae5bfcd2ce046b303a72"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0019.py": {
+      "destination": "python/fpl_galgame/media/storage/migrations/versions/v0019.py",
+      "sha256": "b4f44f72240e3f450cb2d826f7c4fe92ecda457d225b3ff0651be25f94c2372f",
+      "destination_sha256": "b4f44f72240e3f450cb2d826f7c4fe92ecda457d225b3ff0651be25f94c2372f"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0020.py": {
+      "destination": "python/fpl_galgame/media/storage/migrations/versions/v0020.py",
+      "sha256": "8ba1a86871c214e23111ce32f9fdc134dac599f2de0eb93277bb19e533242db7",
+      "destination_sha256": "8ba1a86871c214e23111ce32f9fdc134dac599f2de0eb93277bb19e533242db7"
+    },
+    "backend/studio/apps/asset_library/storage/migrations/versions/v0021.py": {
+      "destination": "python/fpl_galgame/media/storage/migrations/versions/v0021.py",
+      "sha256": "27a96cc014620ca50fe5625bcf777fe30dcea97d26dafc6d2c225338aa1966fa",
+      "destination_sha256": "27a96cc014620ca50fe5625bcf777fe30dcea97d26dafc6d2c225338aa1966fa"
+    },
+    "backend/studio/apps/asset_library/storage/models.py": {
+      "destination": "python/fpl_galgame/media/storage/models.py",
+      "sha256": "7bced6aa3037a8d02358b818e7bd8bbb0044e497ed6391ddc3f403ba8c3f3e3a",
+      "destination_sha256": "6891556a52792114a4f4e9c43843fcae93e91d68cf0bb8d303a74c7a0c3186bc"
+    },
+    "backend/studio/apps/asset_library/storage/projections.py": {
+      "destination": "python/fpl_galgame/media/storage/projections.py",
+      "sha256": "c9a0f952927f505df6f20162d3a417da0c02ebcab2facfd5040b0fc56d5e461e",
+      "destination_sha256": "19c21cc2ea89f5ff1b5b879644be153a21603193f3fdffe0ea4f4e25fb416e67"
+    },
+    "backend/studio/apps/asset_library/storage/scope.py": {
+      "destination": "python/fpl_galgame/media/storage/scope.py",
+      "sha256": "b7b0853be97d27d029f1b06ae63e22d99c5481166fb110cf6d73a7b10b0c9a06",
+      "destination_sha256": "7f41a0afd678abcdc066a9654f2822711e9facefd670ecd6f79fb67c957f215a"
+    },
+    "backend/studio/apps/asset_library/storage/service_models.py": {
+      "destination": "python/fpl_galgame/media/storage/service_models.py",
+      "sha256": "21bf8004ae1deb0752a748c7c7354e5e96c4b2896f7a07602b681054c09610b7",
+      "destination_sha256": "ccdfe9441765001deff95a443853f223e56e02f498bf79a39cfb74970f556d85"
+    },
+    "backend/studio/apps/asset_library/storage/uploads.py": {
+      "destination": "python/fpl_galgame/media/storage/uploads.py",
+      "sha256": "71ec21e0b36e70227cce08d5a4dee1cde20055435eda560f3922a61fd3041c35",
+      "destination_sha256": "d68387902127dffac51e6d688957a73a0ffcf7b50f3b91718af00da73c0def79"
+    },
+    "backend/studio/apps/asset_library/thought/__init__.py": {
+      "destination": "python/fpl_galgame/media/thought/__init__.py",
+      "sha256": "df1b62ab26a15ce8f77b463a8da881dae605e313abbdf4aeb362d2510dc61eea",
+      "destination_sha256": "26fbf6cb68e512f60be7480099abf42e041d80c8f44641e1cf188c899133bc27"
+    },
+    "backend/studio/apps/asset_library/thought/thought_archives.py": {
+      "destination": "python/fpl_galgame/media/thought/thought_archives.py",
+      "sha256": "691a5485e33d101836b1bc97c5701a7850203bb0169b44448c0e98e76e176963",
+      "destination_sha256": "8bc9116d43d571b016e9ac25f1b0c3dd5070ad0bdbd61a3b5146b36639643ad1"
+    },
+    "backend/studio/apps/asset_library/thought/thought_uploads.py": {
+      "destination": "python/fpl_galgame/media/thought/thought_uploads.py",
+      "sha256": "d6f5ec1b70deaeab5dbc4b1524f22bf9a481d0a24e7a659ac820f66ac11eb4f5",
+      "destination_sha256": "f89d060b0a84f0465fb531ea07e5dd88dbaab618169cd318716d264269663f0f"
+    },
+    "backend/studio/apps/asset_library/transport/__init__.py": {
+      "destination": "python/fpl_galgame/media/transport/__init__.py",
+      "sha256": "661adb2c6dc0acb341ed4716eecddb2b0b04fcd3a928ee3085d758f9df43b053",
+      "destination_sha256": "75d55c42209db602d4c0876ae10fe80f04c283cb46bd8885db78ebb038565eae"
+    },
+    "backend/studio/apps/asset_library/transport/content_http.py": {
+      "destination": "python/fpl_galgame/media/transport/content_http.py",
+      "sha256": "9b35c4da158993a583003624c30da160295b424ac3b47843f51e63ae4a1546f2",
+      "destination_sha256": "36d3957c19931f2cb456337d888a825e4534c7491efc14eea7db18e258336495"
+    },
+    "backend/studio/apps/asset_library/transport/service/__init__.py": {
+      "destination": "python/fpl_galgame/media/transport/service/__init__.py",
+      "sha256": "82cad7398c0e658fd7b94cf80d4aeba5f295ff0af78c882066ac63465609e119",
+      "destination_sha256": "82cad7398c0e658fd7b94cf80d4aeba5f295ff0af78c882066ac63465609e119"
+    },
+    "backend/studio/apps/asset_library/transport/service/annotation_assets.py": {
+      "destination": "python/fpl_galgame/media/transport/service/annotation_assets.py",
+      "sha256": "f98f87642a4a5c3359c696d671bb58648366c5813ec25dda9420265e956db526",
+      "destination_sha256": "b4f2b4d0b72fa9b314f8310a4cd7838603de551163da9e619d85f4989678ba98"
+    },
+    "backend/studio/apps/asset_library/transport/service/archive_http.py": {
+      "destination": "python/fpl_galgame/media/transport/service/archive_http.py",
+      "sha256": "0a21572a783bc30b1443c932ffb01ac76319fdacd7a23c8e755badfc62be7748",
+      "destination_sha256": "2ac9467575952912bca1cb25615b400d405d348e2fb62ab15033f35f6e43543f"
+    },
+    "backend/studio/apps/asset_library/transport/service/community_assets.py": {
+      "destination": "python/fpl_galgame/media/transport/service/community_assets.py",
+      "sha256": "163f9ed54cdf6e0e8114487f6f3eec23ed9ea25a7ce00acb6464dd8212fc7b58",
+      "destination_sha256": "0dff5f985a79598bc0a45bc2fe0f4332fc395aee116d4418ff828df50d26c607"
+    },
+    "backend/studio/apps/asset_library/transport/service/community_uploads.py": {
+      "destination": "python/fpl_galgame/media/transport/service/community_uploads.py",
+      "sha256": "ed86246094cbbd03003a607ef067952f1191d79511567a9a60c806730e394f1c",
+      "destination_sha256": "03a1767bb2fb767b55465b46a1972f9630bdaca4db4dff2e866b44b0ce40393a"
+    },
+    "backend/studio/apps/asset_library/transport/service/context.py": {
+      "destination": "python/fpl_galgame/media/transport/service/context.py",
+      "sha256": "eba34d02bf5afe2fd880b24a6bd4302de1733c79f5cc52b8edbdcf8a69bb4d08",
+      "destination_sha256": "e0f700a60dac85ef75fe1c0b4609945d399b973aab472d6a54e8f272b0cecdfe"
+    },
+    "backend/studio/apps/asset_library/transport/service/files.py": {
+      "destination": "python/fpl_galgame/media/transport/service/files.py",
+      "sha256": "18233b7f16453e15d0c3f2f5543f2de112720fb34b06d513fd0a0c758f757cb8",
+      "destination_sha256": "afcf505a24690719318c4555a4df4016e11458ca82cd995af5be1ac65620784a"
+    },
+    "backend/studio/apps/asset_library/transport/service/galgame_archives.py": {
+      "destination": "python/fpl_galgame/media/transport/service/galgame_archives.py",
+      "sha256": "02a71cde4bf87a2f1b98998b007f01d8b9bb7053efbcd9e2b273198246df92b4",
+      "destination_sha256": "fed344514549400235fed4d0126748d14bebf045510153f0a04fee774df59460"
+    },
+    "backend/studio/apps/asset_library/transport/service/galgame_assets.py": {
+      "destination": "python/fpl_galgame/media/transport/service/galgame_assets.py",
+      "sha256": "5ab8fffc85dc6f722d2f6e77068ee68fd8e7cb97c3559f774d02ce01a1a0349e",
+      "destination_sha256": "80f9901917d8a914cedb6736706038bea0a14a942f15d4402f2e8552e5008cf7"
+    },
+    "backend/studio/apps/asset_library/transport/service/galgame_upload.py": {
+      "destination": "python/fpl_galgame/media/transport/service/galgame_upload.py",
+      "sha256": "ac2bab41c93fcb6e7c3c3549dbe91c48be99a65e5c4d9de4b78439a769154926",
+      "destination_sha256": "1367286ee7f7807dc9a18f7f324561fb1df75b236560feaa5e02e5e8fff1621d"
+    },
+    "backend/studio/apps/asset_library/transport/service/layout.py": {
+      "destination": "python/fpl_galgame/media/transport/service/layout.py",
+      "sha256": "055353e9c0e7c125720d636413a01fa6a8d00228dbed0ff56e38928d85aad71d",
+      "destination_sha256": "6d2c33d142cc4a3df4abac43dc543bf5c05d87340e6c551b524b682e96865520"
+    },
+    "backend/studio/apps/asset_library/transport/service/library_inputs.py": {
+      "destination": "python/fpl_galgame/media/transport/service/library_inputs.py",
+      "sha256": "c9a2cfff23a5d1e7091cd4972c988f2f57ffff47e5789ed9436d911ee37af45f",
+      "destination_sha256": "73cf58685f0ba20158641abb62db4bc0c7e7500918ba207805fb715d122613ae"
+    },
+    "backend/studio/apps/asset_library/transport/service/library_outputs.py": {
+      "destination": "python/fpl_galgame/media/transport/service/library_outputs.py",
+      "sha256": "bece9f606a63aaf073b3a55d5abcc9aa8c87149e58d0163f4c32998764c7b459",
+      "destination_sha256": "67cb426c69c5bba0071157398eaeb12a6f83636ee8ad728a24f7f0d5780180f5"
+    },
+    "backend/studio/apps/asset_library/transport/service/motion_archives.py": {
+      "destination": "python/fpl_galgame/media/transport/service/motion_archives.py",
+      "sha256": "de98c64f7527e34bfdacc0b67131a1cf96f9b048759a25f93f50167748dbff12",
+      "destination_sha256": "e6d6a68a74367bb67e284d44c9aca3eda002487396b9191dc5cd8e39c517fd71"
+    },
+    "backend/studio/apps/asset_library/transport/service/motion_assets.py": {
+      "destination": "python/fpl_galgame/media/transport/service/motion_assets.py",
+      "sha256": "86ab8e30525d0a6c42ecc18bbae49e3b8ea74aee12d5935db13aa50a5042b088",
+      "destination_sha256": "0e3a0c6cfc0e5d18ded7afa752fcd9b069278faca207b0a16538dceecd63936b"
+    },
+    "backend/studio/apps/asset_library/transport/service/motion_preview.py": {
+      "destination": "python/fpl_galgame/media/transport/service/motion_preview.py",
+      "sha256": "ef8d4cc898a32bfd1f2906d2696e42d49955ffbf163e4d4a5a0b150edacd9f61",
+      "destination_sha256": "94a7e1d877795d2380b9ab563b1ac3a4ed0ff65e472a12e441bb7800ea0a0ba4"
+    },
+    "backend/studio/apps/asset_library/transport/service/motion_snapshot.py": {
+      "destination": "python/fpl_galgame/media/transport/service/motion_snapshot.py",
+      "sha256": "b8a9f0bee6cd138ec476632b13da8bf13c2f12ce15df6ae27e559fe53ea51db9",
+      "destination_sha256": "9d986326bf6d0cb538a1995dbcf4f4743b2d8f261d59548c61735b40c3c8e953"
+    },
+    "backend/studio/apps/asset_library/transport/service/presentation_archives.py": {
+      "destination": "python/fpl_galgame/media/transport/service/presentation_archives.py",
+      "sha256": "672969900fb3204ae2b367dbc8a27ae65efa12f5eaafe56f1ac0eb79207cdb84",
+      "destination_sha256": "a2316d3f2734dca846461f9b83507eaa6938ef669bded82ede49d7014ccda9fe"
+    },
+    "backend/studio/apps/asset_library/transport/service/presentation_assets.py": {
+      "destination": "python/fpl_galgame/media/transport/service/presentation_assets.py",
+      "sha256": "a4372b66ece3ddf41279cbfb8c8047d3dbbbaf1e2e48a8de29577f229515cfdc",
+      "destination_sha256": "666f5d294ba22cb7b8f61603235b2b6e17bf3925e374d18f62c2c177580fdab8"
+    },
+    "backend/studio/apps/asset_library/transport/service/project_links.py": {
+      "destination": "python/fpl_galgame/media/transport/service/project_links.py",
+      "sha256": "c6c119c865c968b9310eec9f778c7bbac1e0850704505f26a8c856cd01bb090d",
+      "destination_sha256": "1ef8ce60f7bb54d6da0b81b481dcc09e3e0c71315a9b3063e4b2045a1d2afb2f"
+    },
+    "backend/studio/apps/asset_library/transport/service/project_reveal.py": {
+      "destination": "python/fpl_galgame/media/transport/service/project_reveal.py",
+      "sha256": "a677f949cc503da3d4117e49f2a715317717367d4a6f926bde001bbc3da97091",
+      "destination_sha256": "eafee7da5475d1725afb417c352709814939567c9a7d40a6ab1d90ffd3157d55"
+    },
+    "backend/studio/apps/asset_library/transport/service/thought_archives.py": {
+      "destination": "python/fpl_galgame/media/transport/service/thought_archives.py",
+      "sha256": "80877edac769f7dd236e0ec30e4a58f415ff6028c9f1072c08794ea093c0370e",
+      "destination_sha256": "285ac582aea2af9d058fef2fd22d3a1b5fda5bb72f61336bc9253c7fa193cfeb"
+    },
+    "backend/studio/apps/asset_library/transport/service/thought_library.py": {
+      "destination": "python/fpl_galgame/media/transport/service/thought_library.py",
+      "sha256": "277feec41781605cc8002ca4a720af04c966be7c9d77770d9446158223f97fc9",
+      "destination_sha256": "2a36fcaa91b7ff8e90e23e67f8ccd87d722e1428c2aa689f23576631f09987d7"
+    },
+    "backend/studio/apps/asset_library/transport/service/thought_uploads.py": {
+      "destination": "python/fpl_galgame/media/transport/service/thought_uploads.py",
+      "sha256": "f02a369efe1df3a86434b3864f73764591d049312f52f00695a1f89b938dac85",
+      "destination_sha256": "2d0b4775ad2e71e1f6b6f9e5736cbceb37128b946098e50a5c75761e7991abbb"
+    },
+    "backend/studio/apps/asset_library/transport/service/video_archives.py": {
+      "destination": "python/fpl_galgame/media/transport/service/video_archives.py",
+      "sha256": "276d6ecd2f3b4ffc9b7af5a489eb60629ececbe6a695885342a04aae1b959ada",
+      "destination_sha256": "de565b71b334ebe7493b880254377ec3727ca340df454e320cacdffc0857ba33"
+    },
+    "backend/studio/apps/asset_library/transport/service/video_assets.py": {
+      "destination": "python/fpl_galgame/media/transport/service/video_assets.py",
+      "sha256": "52a968a6306ac11082efb98e255154c456fe84b578aef54ae086bf00593f2bbc",
+      "destination_sha256": "0ab1a234930160fb4423b5cd3043c281ca63460cfb5d6cef156e1ee4bda0467f"
+    },
+    "backend/studio/apps/asset_library/transport/service/video_originals.py": {
+      "destination": "python/fpl_galgame/media/transport/service/video_originals.py",
+      "sha256": "4526490bf706274ee5e8816f4025838a8a5e6afb55bb87ad3f34319158e12912",
+      "destination_sha256": "bd9591b61485af1a92799f870b4ddc54d673a58d1e0a8248a6eee1b2a00a70f6"
+    },
+    "backend/studio/apps/asset_library/transport/service/video_render_outputs.py": {
+      "destination": "python/fpl_galgame/media/transport/service/video_render_outputs.py",
+      "sha256": "37e8a90048aa3c3cd004c2d900687b997222918d722e0393805503fba876e850",
+      "destination_sha256": "d95cff4d2707d279c783bfcf7be7852904b7a3880d3418787ea131e595297717"
+    },
+    "backend/studio/apps/asset_library/transport/service/video_segment_bundles.py": {
+      "destination": "python/fpl_galgame/media/transport/service/video_segment_bundles.py",
+      "sha256": "f7eb69d6ad61b29d71108345cacc49c6f090312fbb20007db3237123299f4f63",
+      "destination_sha256": "25264cc7c402c85b13c9a916f95f1b276c38040f26d8aaca9a32b14effba34f0"
+    },
+    "backend/studio/apps/asset_library/transport/service/video_segment_handoffs.py": {
+      "destination": "python/fpl_galgame/media/transport/service/video_segment_handoffs.py",
+      "sha256": "9060307e747790e35be0256d4756d82ea1e871ea1c86b0b9fa310f8a1ebd63c4",
+      "destination_sha256": "1c3baceb14008101bfa3dfbeec095000335bdc1ea4275e9f02a80c6874c65d67"
+    },
+    "backend/studio/apps/asset_library/transport/service/video_segment_outputs.py": {
+      "destination": "python/fpl_galgame/media/transport/service/video_segment_outputs.py",
+      "sha256": "db53b457c683c96757fdbfce5e69a5f2620b440a0d08e3e9f78c96b1409131d1",
+      "destination_sha256": "0668609cbb87b73444dd574f774759743072d5a337ccb07d7f8a76a27c900c5f"
+    },
+    "backend/studio/apps/asset_library/transport/service/visual_acceptance.py": {
+      "destination": "python/fpl_galgame/media/transport/service/visual_acceptance.py",
+      "sha256": "52becf557448b810097dbe0bb7107c35232b59024e5274976c7fa176b04e456d",
+      "destination_sha256": "01bcf24a90ecc5bcbda56e5b3adc58d173cd62747f777ebf4bd4aa05b868e38a"
+    },
+    "backend/studio/apps/asset_library/transport/service/visual_agent_media.py": {
+      "destination": "python/fpl_galgame/media/transport/service/visual_agent_media.py",
+      "sha256": "e5bef12105a8d9d6a12933768acae13fde80caa302f18386c3936d862c989fee",
+      "destination_sha256": "deb2a58b64953e9cdbe097ea69bb763c5195c9d114efd44e51a9be2ef32721e1"
+    },
+    "backend/studio/apps/asset_library/transport/service/visual_archives.py": {
+      "destination": "python/fpl_galgame/media/transport/service/visual_archives.py",
+      "sha256": "73452c595da95ff37578c66c9cff64c5c46b98a32f80a7b097b98b1758c9b6a5",
+      "destination_sha256": "d742113146e159233bb297e50876f1c5b86c06cb1e87ef1d346d9c9637f39f4f"
+    },
+    "backend/studio/apps/asset_library/transport/service/visual_generation.py": {
+      "destination": "python/fpl_galgame/media/transport/service/visual_generation.py",
+      "sha256": "d5b02e01c83f9d126553f583e1aab0f28fac2c77b57a38bb5991eff31061a3a0",
+      "destination_sha256": "b4b94c40315c8d47c5c147ac9affdea4a480a5d40083eb82165d7212e263596d"
+    },
+    "backend/studio/apps/asset_library/transport/service/visual_grids.py": {
+      "destination": "python/fpl_galgame/media/transport/service/visual_grids.py",
+      "sha256": "f3d0a6a267b9cebaec23997805980d7bb38243e9e22ead9db20986eb19d4f682",
+      "destination_sha256": "8bf47a858dc88433ace0fbfa25a554fbb335002004867eaee956e7aa78e6e960"
+    },
+    "backend/studio/apps/asset_library/transport/service/visual_sample_assets.py": {
+      "destination": "python/fpl_galgame/media/transport/service/visual_sample_assets.py",
+      "sha256": "a00cea89df6b95a5ee18b49b411ecc25910e0fbaef74b0f3aa32070dbdbb860e",
+      "destination_sha256": "1387117de544b15b33f48c43d93b24d6f6d2552d992b6f6dc03b53dc6d5568fb"
+    },
+    "backend/studio/apps/asset_library/transport/service/visual_snapshot.py": {
+      "destination": "python/fpl_galgame/media/transport/service/visual_snapshot.py",
+      "sha256": "b20e6bc0ca40c7d61704f036af0b49e61e9a53cfc2426606319f797f0498c013",
+      "destination_sha256": "43cab706d9030ad1e664f606004470865b2d4f77cd613528c48ddced49c4ba4c"
+    },
+    "backend/studio/apps/asset_library/transport/service/visual_upload.py": {
+      "destination": "python/fpl_galgame/media/transport/service/visual_upload.py",
+      "sha256": "adc3bff873d5f6bc57c1a55b5f511060f21097f6c6dad0e2a76692698daff0f7",
+      "destination_sha256": "53d9f81ca9845cbaa8c34fb6ef938c3163072cb0c8a550b408793f03e5a1d210"
+    },
+    "backend/studio/apps/asset_library/video/__init__.py": {
+      "destination": "python/fpl_galgame/media/video/__init__.py",
+      "sha256": "eb4117f53a23cfefda15d3444c0af48fa487e4bce8a2b9e07180af7444770bd1",
+      "destination_sha256": "2a23bac8a39c34beb206ede74c931374c7dfe28988227f9c2603cd3f5fed030a"
+    },
+    "backend/studio/apps/asset_library/video/video_archives.py": {
+      "destination": "python/fpl_galgame/media/video/video_archives.py",
+      "sha256": "1c17874f37a228b07d80e9c98f07b7fca8f359405670389a052be8436c35bc6a",
+      "destination_sha256": "0f45f6b95dffe12ea774f8f6adc96f66b01031b174db86e2cadd05984e684c3d"
+    },
+    "backend/studio/apps/asset_library/video/video_file_changes.py": {
+      "destination": "python/fpl_galgame/media/video/video_file_changes.py",
+      "sha256": "e56a86e0eed6258726c5141e41260bd6fa84774c797d2f15db4d76bd04ea9d8c",
+      "destination_sha256": "275dff7e744c94b681dc546b49eeeb7c1b05c9d603ea84e6619087faa5300ad9"
+    },
+    "backend/studio/apps/asset_library/video/video_files.py": {
+      "destination": "python/fpl_galgame/media/video/video_files.py",
+      "sha256": "6450ad4f413b81bd653bfc30e19f802fcb21c3d5ca972a51a1dd579fbc2213b0",
+      "destination_sha256": "c4a43219e7cd938b4c57c6b29cec9129471b07764713fae65bc0df13150d8097"
+    },
+    "backend/studio/apps/asset_library/video/video_segment_bundles.py": {
+      "destination": "python/fpl_galgame/media/video/video_segment_bundles.py",
+      "sha256": "fe317dc64ba843f7f82e68e94b45e60cb4b46444dbda6376bcd7e6a321dbed0e",
+      "destination_sha256": "be28a49c86ee1ed7374f5e119f908704a829bd0c37b6e6403d5ddb26a3916eed"
+    },
+    "backend/studio/apps/asset_library/video/video_segment_files.py": {
+      "destination": "python/fpl_galgame/media/video/video_segment_files.py",
+      "sha256": "c70671d49c1928e9690579fdbceda838a717a2deab6f77264f0b164c0a354766",
+      "destination_sha256": "4e99db22fbb636ff66f0a1ac9cc0bdb52297c198190ba2ff1e5fbb795679f5dd"
+    },
+    "backend/studio/apps/asset_library/video/video_segment_handoffs.py": {
+      "destination": "python/fpl_galgame/media/video/video_segment_handoffs.py",
+      "sha256": "3cd7252e906aa7f22c4dac352c942f3f6088e505b685e4a0920a36ea203220e6",
+      "destination_sha256": "0f6273b826aba0dfb693466e0392e5e965ee8d316c28f6a4a67d0edda66075ce"
+    },
+    "backend/studio/apps/asset_library/visual/__init__.py": {
+      "destination": "python/fpl_galgame/media/visual/__init__.py",
+      "sha256": "f231ca996cd56a9dd405899dd8065d9cd24a1e36acb5b54dce585768c9bf6a6c",
+      "destination_sha256": "5fee792bdc89679e0e44a38119c31cda2ffc5d5f1e6cc7881c88180d3789202f"
+    },
+    "backend/studio/apps/asset_library/visual/visual_acceptance_files.py": {
+      "destination": "python/fpl_galgame/media/visual/visual_acceptance_files.py",
+      "sha256": "204e0786b8650e2d2aa0c12ca84b69265bd05f3823abef7e749b0991080d127f",
+      "destination_sha256": "4a71026b8da0982a5dd89e46f679919401013260bb16e70d35b577ff9a2a3ca3"
+    },
+    "backend/studio/apps/asset_library/visual/visual_agent_media.py": {
+      "destination": "python/fpl_galgame/media/visual/visual_agent_media.py",
+      "sha256": "1db80e533ff396bdd34001b043e7c8373b11448d0fc9044d1ff6921e2b255296",
+      "destination_sha256": "6f4d72952ede3ce1184fde5f8ba339a285ba63ad53db46fe2604ab4e5fbbe3dc"
+    },
+    "backend/studio/apps/asset_library/visual/visual_archives.py": {
+      "destination": "python/fpl_galgame/media/visual/visual_archives.py",
+      "sha256": "6aa7caff950e9fb9ea23f886ff2127cccb1a0bac14e81932da99282c2ec89518",
+      "destination_sha256": "597ceb56891f2ed3fa611260db03c3dae306fe768b0a14d5d2c61bfaf76f3cb7"
+    },
+    "backend/studio/apps/asset_library/visual/visual_evidence_upload.py": {
+      "destination": "python/fpl_galgame/media/visual/visual_evidence_upload.py",
+      "sha256": "dbf82131c31b76a8bb241b22abe6cc15b32d9a07e89f5ae8b152d105e8859c28",
+      "destination_sha256": "2ef3ac6e92767bb00042f831c1ed5bd2f196ad4be48755db66a36dddbb6c54f2"
+    },
+    "backend/studio/apps/asset_library/visual/visual_generation_files.py": {
+      "destination": "python/fpl_galgame/media/visual/visual_generation_files.py",
+      "sha256": "77103a8d1325d1cf833ecfb6b9ff57f5fbac1aee4c87da230002326e2fe76b11",
+      "destination_sha256": "86f7e9180b658e6d9245a5c986053a8104e39ccfcc45ce3633afb980ae313552"
+    },
+    "backend/studio/apps/asset_library/visual/visual_grid_files.py": {
+      "destination": "python/fpl_galgame/media/visual/visual_grid_files.py",
+      "sha256": "3805229818ea504ae8a9858251367ad950a9d62655724c64eea318ab759bed75",
+      "destination_sha256": "398cd6129e21e796c7b60bca675a2a987743b8b89840f32ab7d841c61fa63526"
+    },
+    "backend/studio/apps/asset_library/visual/visual_project_removal.py": {
+      "destination": "python/fpl_galgame/media/visual/visual_project_removal.py",
+      "sha256": "15ceba10763068eb2bf1eeec91faa98e1c0e0ab30c7754b5ff788562a26320f0",
+      "destination_sha256": "dad18f1f5585dfa267c2920987b14be419e949cc71e35dc47746b0d9d9118aae"
+    },
+    "backend/studio/apps/asset_library/visual/visual_snapshot_files.py": {
+      "destination": "python/fpl_galgame/media/visual/visual_snapshot_files.py",
+      "sha256": "afc822459cf6fa27a7c70eb3092087c4160f2860456d21d7613ba31d603d5e8d",
+      "destination_sha256": "4a67afe13bd38c9a245b9eef5d857522df2b2f4899c1426b649152efa85096b1"
+    },
+    "backend/studio/apps/asset_library/visual/visual_upload_stages.py": {
+      "destination": "python/fpl_galgame/media/visual/visual_upload_stages.py",
+      "sha256": "eacdb8530430f78d40f547b76623bfdd4665d0e1a09ad984e8d6b35ee8f335a0",
+      "destination_sha256": "78eaba99af4e0edc7e4620eb9dece9fcb1da7fb84f7b8ff2cf82fbe4e0650951"
+    },
+    "backend/studio/apps/galgame_workshop/__init__.py": {
+      "destination": "python/fpl_galgame/business/__init__.py",
+      "sha256": "703c2f6b9121a3fcdea16480fe6b082ee7357d615d85dd33a9a47f9c0dc2d49c",
+      "destination_sha256": "703c2f6b9121a3fcdea16480fe6b082ee7357d615d85dd33a9a47f9c0dc2d49c"
+    },
+    "backend/studio/apps/galgame_workshop/annotation/__init__.py": {
+      "destination": "python/fpl_galgame/business/annotation/__init__.py",
+      "sha256": "10dacfa8f65b51f16336aaf8cd2f121052ed2c155e90a2645a60cbbfe111050d",
+      "destination_sha256": "8ee663a9c807f8e3c81c293fddc6aea7ed2c78082137d543186e938103267045"
+    },
+    "backend/studio/apps/galgame_workshop/annotation/annotation_clips.py": {
+      "destination": "python/fpl_galgame/business/annotation/annotation_clips.py",
+      "sha256": "b955fb04322d367cd4dca0e0d5b322c5942a26e2497e9e3d570c7efda91397c6",
+      "destination_sha256": "51ad1921673d1f25a11d75f6b059247ba649a907313ead9e2bd95339d3b65312"
+    },
+    "backend/studio/apps/galgame_workshop/annotation/annotation_jobs.py": {
+      "destination": "python/fpl_galgame/business/annotation/annotation_jobs.py",
+      "sha256": "7cac1ee9f8cf9c7246623a72cc8e4c09802b0589e709fe0c4f4427a00415b4dd",
+      "destination_sha256": "0efbc59f43d318101ffbe8ff5641a7f800021918a640388bf8a09c6d19d8c72f"
+    },
+    "backend/studio/apps/galgame_workshop/annotation/annotation_original.py": {
+      "destination": "python/fpl_galgame/business/annotation/annotation_original.py",
+      "sha256": "3a52c9229f97f0f3db530c38dad69b6cd4dc86ba19e7ab46e6e8226027aa44b5",
+      "destination_sha256": "467f8363d31a56ded272737070b8c8e44f7282e920452d88a6d9dc6e9d13e5b7"
+    },
+    "backend/studio/apps/galgame_workshop/annotation/annotation_preview.py": {
+      "destination": "python/fpl_galgame/business/annotation/annotation_preview.py",
+      "sha256": "3e9525a4d7e050b2acb963a32630acce82cd7121e7b6ae9b6cbf79a4433b797f",
+      "destination_sha256": "771229bf3b869a4f24d6bcdb3edb9fedc078aba24e6396b5d7daf3d6f377d9b4"
+    },
+    "backend/studio/apps/galgame_workshop/annotation/annotation_publish.py": {
+      "destination": "python/fpl_galgame/business/annotation/annotation_publish.py",
+      "sha256": "d26774fb2edba300a69f05176906f5bae13bee43b542926ec29df3f5e34c7759",
+      "destination_sha256": "23ba40d8f48f93e488bbca14b4be505a57ef320e96fae63219d5b6a3e36da7ab"
+    },
+    "backend/studio/apps/galgame_workshop/annotation/annotation_runner.py": {
+      "destination": "python/fpl_galgame/business/annotation/annotation_runner.py",
+      "sha256": "c8700ed036afb5d5551fc35519f0a1bba5c83b3e0eebb6efc27ba9be084383eb",
+      "destination_sha256": "2df5f86ed3a3c2d3b2c0a0471db59a25d991b4a30373ae4610feb4ce83f85270"
+    },
+    "backend/studio/apps/galgame_workshop/asset_edits.py": {
+      "destination": "python/fpl_galgame/business/asset_edits.py",
+      "sha256": "e74499ecb4b0768ccd56f124c6c91959e1b849f6ff87208321c0242466c9cd4e",
+      "destination_sha256": "a9e57d6c2a54924506f3d63195d5dfcaeeda63c1b7514e327f71042c63ff180a"
+    },
+    "backend/studio/apps/galgame_workshop/asset_repair.py": {
+      "destination": "python/fpl_galgame/business/asset_repair.py",
+      "sha256": "2d91cd0d11697963792b83a92b5b09fecafc8ece8cab3b96bde643ef3e75b67b",
+      "destination_sha256": "6dd6a65eaf79584a7bfa99b50eb0d736340a9f698634b7e11baac5ec5d858ebb"
+    },
+    "backend/studio/apps/galgame_workshop/asset_scan.py": {
+      "destination": "python/fpl_galgame/business/asset_scan.py",
+      "sha256": "1948413a0e109b5a6150fe16de233d821ab437d7393e63b99c4b1b8081367591",
+      "destination_sha256": "229d4c5de4e8e131fe549f9e015157ce53135ad3c6ae6d5808d4203dae4ea665"
+    },
+    "backend/studio/apps/galgame_workshop/assets/__init__.py": {
+      "destination": "python/fpl_galgame/business/assets/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "destination_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "backend/studio/apps/galgame_workshop/assets/annotation_preview.py": {
+      "destination": "python/fpl_galgame/business/assets/annotation_preview.py",
+      "sha256": "faa30ee14dc933d9df3d15df2e4f01e46820a18d5552b4acce6baffcb71e78e3",
+      "destination_sha256": "23b7cead2ccc7343a5e57c542c8b1459836850857f05f91dc95bab1a5d750fb8"
+    },
+    "backend/studio/apps/galgame_workshop/assets/asr_records.py": {
+      "destination": "python/fpl_galgame/business/assets/asr_records.py",
+      "sha256": "a6c47a78aade3d014576bc3abc664908333d45fdb8032ae084a009de926020eb",
+      "destination_sha256": "b3409f6d54a03c794504a8a79a1f00d3f78c09d4d8fbb88924e5f7ff8e7d6323"
+    },
+    "backend/studio/apps/galgame_workshop/assets/asset_analysis.py": {
+      "destination": "python/fpl_galgame/business/assets/asset_analysis.py",
+      "sha256": "1a79501dc7d3e0418924e03d724b2e4a0c04f4b213064fc3aeceadc5ce4f5239",
+      "destination_sha256": "0b0983be741515c965243b1a434eed2862b8228437940cb94d0144104d518c3f"
+    },
+    "backend/studio/apps/galgame_workshop/assets/asset_support.py": {
+      "destination": "python/fpl_galgame/business/assets/asset_support.py",
+      "sha256": "7ce6f003cbb2f1591fde14dd69572dde85e943aa0e96c843e4c1f5ce63063c97",
+      "destination_sha256": "5e0dadf43a3c152907d0c59dcce3daaebeff679590199dba76ccf27e0cfe364f"
+    },
+    "backend/studio/apps/galgame_workshop/assets/transcript_records.py": {
+      "destination": "python/fpl_galgame/business/assets/transcript_records.py",
+      "sha256": "cc691009ed7707d6b138192c9a78018b228567aa82211b84b92354df649af988",
+      "destination_sha256": "e84d1021cd39635dadb8d3efe800abec55079f28507ea83e05e153e5574dde85"
+    },
+    "backend/studio/apps/galgame_workshop/assets/voice_matching.py": {
+      "destination": "python/fpl_galgame/business/assets/voice_matching.py",
+      "sha256": "7aa385eef281a763638679ac8336df72537f494c8258ce7eb8d948957590d00a",
+      "destination_sha256": "baa899b3c26290033777e266a6a42b497fd36febd7c9820b204a750e81f750cd"
+    },
+    "backend/studio/apps/galgame_workshop/assets_read.py": {
+      "destination": "python/fpl_galgame/business/assets_read.py",
+      "sha256": "fd5aa6b35471dd53fcb55e74977e86065e26391d8f7f74de8f8fe6bcc88ae1bb",
+      "destination_sha256": "a129984824a423ae2026fb44652ea678582dd65b0e8ada15fe9e4ee833080dee"
+    },
+    "backend/studio/apps/galgame_workshop/errors.py": {
+      "destination": "python/fpl_galgame/business/errors.py",
+      "sha256": "da9a41051ceedf7a6fcb4bb72c75584e34956f53ce35d9173e47e43060e0106f",
+      "destination_sha256": "a6d3da7524388ac4f5252321c90d9f35d10b55f69cf0f8ea31e8757543d424f8"
+    },
+    "backend/studio/apps/galgame_workshop/exact_frame.py": {
+      "destination": "python/fpl_galgame/business/exact_frame.py",
+      "sha256": "f4b2a2871795f4c09af4c807ab50580358d916473a375cd266859e9552175e89",
+      "destination_sha256": "4a1e6c7690da91e243414ea3df411c993784e784d13cce8377efc38753b0c9d0"
+    },
+    "backend/studio/apps/galgame_workshop/exports/__init__.py": {
+      "destination": "python/fpl_galgame/business/exports/__init__.py",
+      "sha256": "07c07b83468475d79cb2613eceef58cc40952cca246f1d52eb34d5fb58bccd92",
+      "destination_sha256": "e524ce31630ffd09b79fca87a909748fa6044af27eab849278aa0bbc50595e8d"
+    },
+    "backend/studio/apps/galgame_workshop/exports/export_download.py": {
+      "destination": "python/fpl_galgame/business/exports/export_download.py",
+      "sha256": "85b947378763cf8576961dfee7642a3374bd274f7847a19636a96ed84dab6cce",
+      "destination_sha256": "d0906a3af756cf77e078444d6c169334f1aa8ec0cef30bc274f4d082a1fc318f"
+    },
+    "backend/studio/apps/galgame_workshop/exports/export_jobs.py": {
+      "destination": "python/fpl_galgame/business/exports/export_jobs.py",
+      "sha256": "249abd1aa1111070bb69e52e21605ff85e7d76f0d436bf48a40108b2ad84e1bc",
+      "destination_sha256": "eb8c7228e886b2ff3cbf01419775af210b7575e3a345a0990d71e82be26862bd"
+    },
+    "backend/studio/apps/galgame_workshop/exports/export_preflight.py": {
+      "destination": "python/fpl_galgame/business/exports/export_preflight.py",
+      "sha256": "6bfafae1cb55861d6032528011c90ae25af237b6db8df06c450961152cc90c1d",
+      "destination_sha256": "c3d83fe12604e9f0c5f8303c632b1dcc7d5a68c62339423662b9f181d3182971"
+    },
+    "backend/studio/apps/galgame_workshop/exports/export_runner.py": {
+      "destination": "python/fpl_galgame/business/exports/export_runner.py",
+      "sha256": "1c8ffe15a7b149d09fe05c83857e4a631ee1d133a08f13efe44d9f4843bc08f1",
+      "destination_sha256": "2f79dac342c152961118f9f8cb2d7aebab0af2d40b5d034cac24d41e6dd4d5e8"
+    },
+    "backend/studio/apps/galgame_workshop/exports/export_transfer.py": {
+      "destination": "python/fpl_galgame/business/exports/export_transfer.py",
+      "sha256": "b1865efdc042fc05c93c457a5586e53dd4479b2d3e8b6980868ab9f18ebdc2f4",
+      "destination_sha256": "ed0568f84e3d6585f835420c8991cb3d195c1147915a03f8c8affe283fec9ad4"
+    },
+    "backend/studio/apps/galgame_workshop/handoffs/__init__.py": {
+      "destination": "python/fpl_galgame/business/handoffs/__init__.py",
+      "sha256": "b23eefd311d6b8c0c32f0e08f25c672e06c0808be008f7053953967a1b99ddc7",
+      "destination_sha256": "83b506963815721ce97644232024a1d7a4cae2ff6bfb1a29c72f44a261dbda03"
+    },
+    "backend/studio/apps/galgame_workshop/handoffs/handoff_jobs.py": {
+      "destination": "python/fpl_galgame/business/handoffs/handoff_jobs.py",
+      "sha256": "a42b4014fa0ca08afb3354e7038802f15ce0c776c9f43f79deac6d851d3dadee",
+      "destination_sha256": "852b46da5f36b260fff0727e182331863d9f0705dc07c1aab7c0a8164b176fb2"
+    },
+    "backend/studio/apps/galgame_workshop/handoffs/handoff_runner.py": {
+      "destination": "python/fpl_galgame/business/handoffs/handoff_runner.py",
+      "sha256": "17592554dc603ab652c2b76a44d329ac465e46bd6847d6698c67ab9da6c7cc29",
+      "destination_sha256": "6032fcceec4841401e49bcf654dd3a4807dd1f8934548d6d7229709642056384"
+    },
+    "backend/studio/apps/galgame_workshop/handoffs/handoff_transfer.py": {
+      "destination": "python/fpl_galgame/business/handoffs/handoff_transfer.py",
+      "sha256": "8c72d568cad8052422adf3a208dbc72a5ec78cbbe2f3124c0aa6ad3766a78c64",
+      "destination_sha256": "c618b92f0f3a03ee6e4244e658084f777914acf2ed450895d7d1511a4a3cb13d"
+    },
+    "backend/studio/apps/galgame_workshop/migration_jobs.py": {
+      "destination": "python/fpl_galgame/business/migration_jobs.py",
+      "sha256": "8677eaf030653352cf38188748bccfd12aa9c74689b90aedb89c2d64353e0a12",
+      "destination_sha256": "20e51fdb00dc6eeadfb00b34112e855cf992030f1c3248f079ac0104955d6174"
+    },
+    "backend/studio/apps/galgame_workshop/migration_references.py": {
+      "destination": "python/fpl_galgame/business/migration_references.py",
+      "sha256": "43cf3a480365972637985b1776735cb31482318140ad4de9829ef9d6ff494968",
+      "destination_sha256": "5d92b33b7b2346f17b98fcf913a9a8cfd03c728d6f53c8c8d555c0d2e32d1064"
+    },
+    "backend/studio/apps/galgame_workshop/project_deletion.py": {
+      "destination": "python/fpl_galgame/business/project_deletion.py",
+      "sha256": "6b3c5b142c09cbfa4e291a3ed789e4ebbe0078a52b5ea6ad8ad7c50dc234a9da",
+      "destination_sha256": "912ae5132ba6fb558d28ec54598ec020ef72fe78dab7205c482fcb202992e401"
+    },
+    "backend/studio/apps/galgame_workshop/project_previews.py": {
+      "destination": "python/fpl_galgame/business/project_previews.py",
+      "sha256": "390a1fdf3b61af5e7d1f37a6c03a4b1eb3cddfe9b14529336a88ca554f1bb187",
+      "destination_sha256": "887701086c8bc3b1113c8e1159e6a86665af0e4cb5ecec70e9ad65b5ba9e7c61"
+    },
+    "backend/studio/apps/galgame_workshop/project_values.py": {
+      "destination": "python/fpl_galgame/business/project_values.py",
+      "sha256": "011ea5f56ea1a26f00967ebe64654acb33d4ccafb0dbbac908d4687d428c2dcc",
+      "destination_sha256": "50dd92f5a819de7aac24df40b6e4085c67a1858c7e00a244fb6409fc0ea6f035"
+    },
+    "backend/studio/apps/galgame_workshop/projects.py": {
+      "destination": "python/fpl_galgame/business/projects.py",
+      "sha256": "5441947ea803c10dfa41fe26f2700468c2cecd9acbf478132a08d5c12072df66",
+      "destination_sha256": "0693b74175c20b112ff37fd63750b70ca31ca8459179c0a323a3b1e8705a86ca"
+    },
+    "backend/studio/apps/galgame_workshop/schemas/__init__.py": {
+      "destination": "python/fpl_galgame/business/schemas/__init__.py",
+      "sha256": "ac2c5254b1e13a9a4169774e64a95c17b4093d23bef81f07e3e69bdb26beb3ce",
+      "destination_sha256": "97b7b3739cf93dbe32bd6689e9923de224489b8f62f076ce10998411ad5afcf7"
+    },
+    "backend/studio/apps/galgame_workshop/schemas/annotation_import.py": {
+      "destination": "python/fpl_galgame/business/schemas/annotation_import.py",
+      "sha256": "8d81451158629616d3aac56a27d1623dbe74b86eb3f632867f6e01956e158c64",
+      "destination_sha256": "4f554db77ce7eee49958e47abe8f3d59edbf0b2a037de5eaaf591addfaf42971"
+    },
+    "backend/studio/apps/galgame_workshop/schemas/asr.py": {
+      "destination": "python/fpl_galgame/business/schemas/asr.py",
+      "sha256": "86a0909b270726328d2cf2359ae44a5c06139633547940b4a79b4da12c53d03a",
+      "destination_sha256": "00f4f6c18c67f442ef9e03d3fee9cd2477ca43394f9ad48cacc8b67afed8e047"
+    },
+    "backend/studio/apps/galgame_workshop/schemas/assets.py": {
+      "destination": "python/fpl_galgame/business/schemas/assets.py",
+      "sha256": "846d292f07d74a7d806e2de5ad117877b100a2ef236b59f54ed2bfddb9d00b1c",
+      "destination_sha256": "a7acb6ac1bd00b737be62584eb0b16ef667dd6190bafa2a5282715fa90532ec1"
+    },
+    "backend/studio/apps/galgame_workshop/schemas/base.py": {
+      "destination": "python/fpl_galgame/business/schemas/base.py",
+      "sha256": "48d3ec7b1227b03885fe68ca4f5205409b0347fb6dc92e4440fa1038f1cfc85a",
+      "destination_sha256": "09dccd6eb276e26ca8e1c13c75578f0a6a0b64f14a8590a63104d4222068a886"
+    },
+    "backend/studio/apps/galgame_workshop/schemas/base_core.py": {
+      "destination": "python/fpl_galgame/business/schemas/base_core.py",
+      "sha256": "6e0dedf193183d77dfcc480c19ebff88ec35989d9a4fb8df393e0ba8955bf742",
+      "destination_sha256": "6e0dedf193183d77dfcc480c19ebff88ec35989d9a4fb8df393e0ba8955bf742"
+    },
+    "backend/studio/apps/galgame_workshop/schemas/block_core.py": {
+      "destination": "python/fpl_galgame/business/schemas/block_core.py",
+      "sha256": "f492bb8a9531097921203d60b94d834b1c81745e2f849f76de788bbc0d6933c9",
+      "destination_sha256": "ec7d9e7592426126a5b400f540e1515046671c8a952d0f863334564f68fc7ab5"
+    },
+    "backend/studio/apps/galgame_workshop/schemas/blocks.py": {
+      "destination": "python/fpl_galgame/business/schemas/blocks.py",
+      "sha256": "53dd0097810fe0754e94112f7dc5d993987913e6f0ff9071c68b53ce9db7a9ef",
+      "destination_sha256": "e761df194fc542f45e7bc36186ca65de623064a986710fe658fd86954099ac28"
+    },
+    "backend/studio/apps/galgame_workshop/schemas/dialogue_box.py": {
+      "destination": "python/fpl_galgame/business/schemas/dialogue_box.py",
+      "sha256": "2c6aebac86c4936adc8f652529e2d10224ee53d2cb40eca8d3e71367cca8b0a5",
+      "destination_sha256": "47503e18be909c880dcc7db688c9967d5dd55a5e2787efe58a68f138282152ee"
+    },
+    "backend/studio/apps/galgame_workshop/schemas/flow_blocks.py": {
+      "destination": "python/fpl_galgame/business/schemas/flow_blocks.py",
+      "sha256": "2e89fad3e750537e427e75c272b3598d32420e5bfc364186a40d7b8e69ca03c3",
+      "destination_sha256": "d6090f40ac24c2cfe49e3a3be463b85110544584153f966c7b63a83ce2634a25"
+    },
+    "backend/studio/apps/galgame_workshop/schemas/localization.py": {
+      "destination": "python/fpl_galgame/business/schemas/localization.py",
+      "sha256": "2f117372d3814e2aa71b785ac14526a32dad7d8715b910b018298c9edcea87f2",
+      "destination_sha256": "7b3ca5ea7aa64114ac2a2e57ca56d64a752e50a27591d960cb93470ea0c1d050"
+    },
+    "backend/studio/apps/galgame_workshop/schemas/maintenance.py": {
+      "destination": "python/fpl_galgame/business/schemas/maintenance.py",
+      "sha256": "3452905d3781e1511dad02662c5e0d93d22df7cbd8febd801d0c6c5a735de5de",
+      "destination_sha256": "05b5d026d3937e5a26543fb3c57ba1a516aab54b8cbbecd3f5bbe388dbd47865"
+    },
+    "backend/studio/apps/galgame_workshop/schemas/operations.py": {
+      "destination": "python/fpl_galgame/business/schemas/operations.py",
+      "sha256": "00d127ad8a373ccd441c67fbd0f8a82bd373c6434c98e8d1676d7f5d21d4dd40",
+      "destination_sha256": "2a45944323b07e7253d83bbd8efbaca1524b45cf303d56a2a35a82bfac1b5a1d"
+    },
+    "backend/studio/apps/galgame_workshop/schemas/project_content.py": {
+      "destination": "python/fpl_galgame/business/schemas/project_content.py",
+      "sha256": "1b6ad33d124f84e96d402b2071260e2357dbc20d4c6da69110209e75b4c7b58d",
+      "destination_sha256": "d367370cffb95762c1c1be028d3c85ccc535278f894e9b154924d442e77e7581"
+    },
+    "backend/studio/apps/galgame_workshop/schemas/reports.py": {
+      "destination": "python/fpl_galgame/business/schemas/reports.py",
+      "sha256": "3a28f8a77a957a828e21d1dd7c310ef7df761860fc57cce7b176d164ef4478fe",
+      "destination_sha256": "3a28f8a77a957a828e21d1dd7c310ef7df761860fc57cce7b176d164ef4478fe"
+    },
+    "backend/studio/apps/galgame_workshop/schemas/stage_settings.py": {
+      "destination": "python/fpl_galgame/business/schemas/stage_settings.py",
+      "sha256": "3a8747028fc36828209163ee13a51ceaf1bac183937d48eb97b6ec212400f778",
+      "destination_sha256": "6a0d632b24a566481353d4b60357ce3889b064a48eaf8f119050f1f38c1894bc"
+    },
+    "backend/studio/apps/galgame_workshop/schemas/story.py": {
+      "destination": "python/fpl_galgame/business/schemas/story.py",
+      "sha256": "545efadafda68b7c71277cf572d0fb28546dac18961a0c9f595246f912722286",
+      "destination_sha256": "c0d65b1bdf00d82b396d4c56dbeb1f94f0df0090d347f0801d29e8f465cb253f"
+    },
+    "backend/studio/apps/galgame_workshop/schemas/story_edits.py": {
+      "destination": "python/fpl_galgame/business/schemas/story_edits.py",
+      "sha256": "04991b703eca1e4adf6e0f6180c189206f33dee9244dfb3259f8c5cf5a80afc2",
+      "destination_sha256": "2757d2b90421a2602805006c25dd5f9353d1bf9c442b0b2ed0bcd4de28ed6d7a"
+    },
+    "backend/studio/apps/galgame_workshop/schemas/story_legacy.py": {
+      "destination": "python/fpl_galgame/business/schemas/story_legacy.py",
+      "sha256": "308f2487369a456b3b3500765a810f9cd23bb2cfa3adff2791ba767c1beb6bba",
+      "destination_sha256": "0ce2135f251abc477a05df91b14cb7feb5363ade209b642391a99ef954ab9913"
+    },
+    "backend/studio/apps/galgame_workshop/schemas/story_migrations.py": {
+      "destination": "python/fpl_galgame/business/schemas/story_migrations.py",
+      "sha256": "74b2a043f9a80554d0ee5c62439694f4584ad30348a00beef39f668df7bfeca0",
+      "destination_sha256": "3a2ae677aef85f232c32facd5d818131b24e4e8891c578fbc554dea196c4f279"
+    },
+    "backend/studio/apps/galgame_workshop/schemas/story_structure.py": {
+      "destination": "python/fpl_galgame/business/schemas/story_structure.py",
+      "sha256": "d00911bfc8fcaca68123bf2cbdc90e82bd064cee444d1e9d6ab5f12141a015ac",
+      "destination_sha256": "e83f86aec9aa84ad43fc115f5ed5ff905db9417498654556427e957316e46b8c"
+    },
+    "backend/studio/apps/galgame_workshop/schemas/story_validation.py": {
+      "destination": "python/fpl_galgame/business/schemas/story_validation.py",
+      "sha256": "4fa14bc115c5b04872773791fbe29ef3b2a6608b4d437fa07cec30fbd227f831",
+      "destination_sha256": "717f1f0b5f60f6dfbba1d5276039b5b50cb40120ef5438ad381eb94bf71240d1"
+    },
+    "backend/studio/apps/galgame_workshop/schemas/video_export.py": {
+      "destination": "python/fpl_galgame/business/schemas/video_export.py",
+      "sha256": "4fe93e3c7d00351bf0033f9918668d6bc2c6607348ea84572cd8de76d9a74d35",
+      "destination_sha256": "58ce7a369133d3cd377243884623db8057898692bb0419f8eefbf60e6cb10e23"
+    },
+    "backend/studio/apps/galgame_workshop/schemas/video_handoff.py": {
+      "destination": "python/fpl_galgame/business/schemas/video_handoff.py",
+      "sha256": "357a58c6f2d9eda566f5469726d430a72f190916b53e0d405149afed1dbb0409",
+      "destination_sha256": "f74559170775f0676f53173956831e781490a6c704f44e5f9b0480978af3db87"
+    },
+    "backend/studio/apps/galgame_workshop/snapshot_values.py": {
+      "destination": "python/fpl_galgame/business/snapshot_values.py",
+      "sha256": "4fa1ed298df4b2d939d7da3befae81ae561006db9731be75e03b0e290c145470",
+      "destination_sha256": "6038593c4426422c2575dd63f08f61a9f845382aa9dbfbefcf0d2350965267d0"
+    },
+    "backend/studio/apps/galgame_workshop/snapshots/__init__.py": {
+      "destination": "python/fpl_galgame/business/snapshots/__init__.py",
+      "sha256": "8d1b1f6ae362b4e9d1b8d0385cee6d99b392f7f24dfaeea2254d56993e022d10",
+      "destination_sha256": "8d1b1f6ae362b4e9d1b8d0385cee6d99b392f7f24dfaeea2254d56993e022d10"
+    },
+    "backend/studio/apps/galgame_workshop/snapshots/snapshot_exports.py": {
+      "destination": "python/fpl_galgame/business/snapshots/snapshot_exports.py",
+      "sha256": "fc38b646387cca0b08a287522075ec9ee9f0d9f77dfa400755d358e18f39d45f",
+      "destination_sha256": "a271ca2851390d691f1be9924a6bb1117d5f39b1c72dd0135fbfd7ca577abf60"
+    },
+    "backend/studio/apps/galgame_workshop/snapshots/snapshot_imports.py": {
+      "destination": "python/fpl_galgame/business/snapshots/snapshot_imports.py",
+      "sha256": "b2037ff0d47e799965ee8409b932754dd36401a9e9d029faee7e275da4303e0a",
+      "destination_sha256": "4a583651122fa5fe750b932cb171a5c140848e0cbc953a4665af61d04f48d724"
+    },
+    "backend/studio/apps/galgame_workshop/storage/__init__.py": {
+      "destination": "python/fpl_galgame/business/storage/__init__.py",
+      "sha256": "de861d180a11a0b82016a6f711704d4d1721634dec29c7c01e9e240e60f97e3b",
+      "destination_sha256": "d9b7a65664ae003514521defea0dfc7dbc43dafe080b1fd7b78827392c8a6c7f"
+    },
+    "backend/studio/apps/galgame_workshop/storage/migration_records.py": {
+      "destination": "python/fpl_galgame/business/storage/migration_records.py",
+      "sha256": "4c6270baf7ea7019fa438e4792dee87c3266714262b53e8063dacad72ad529bc",
+      "destination_sha256": "83803da4f007bafe7550cbc0afce8ed9b163b923a4821f5601d86d911b3fb084"
+    },
+    "backend/studio/apps/galgame_workshop/storage/migrations/__init__.py": {
+      "destination": "python/fpl_galgame/business/storage/migrations/__init__.py",
+      "sha256": "703c2f6b9121a3fcdea16480fe6b082ee7357d615d85dd33a9a47f9c0dc2d49c",
+      "destination_sha256": "703c2f6b9121a3fcdea16480fe6b082ee7357d615d85dd33a9a47f9c0dc2d49c"
+    },
+    "backend/studio/apps/galgame_workshop/storage/migrations/registry.py": {
+      "destination": "python/fpl_galgame/business/storage/migrations/registry.py",
+      "sha256": "c4655bf1cf2f4d00309b98e1e1ef3f7e22c8cde34988d511428c69b59b27cbbd",
+      "destination_sha256": "9d697bab9df7f3823f482be7095ee0611fd09d9437400726b345b9013fb98b79"
+    },
+    "backend/studio/apps/galgame_workshop/storage/migrations/versions/__init__.py": {
+      "destination": "python/fpl_galgame/business/storage/migrations/versions/__init__.py",
+      "sha256": "703c2f6b9121a3fcdea16480fe6b082ee7357d615d85dd33a9a47f9c0dc2d49c",
+      "destination_sha256": "703c2f6b9121a3fcdea16480fe6b082ee7357d615d85dd33a9a47f9c0dc2d49c"
+    },
+    "backend/studio/apps/galgame_workshop/storage/migrations/versions/v0001.py": {
+      "destination": "python/fpl_galgame/business/storage/migrations/versions/v0001.py",
+      "sha256": "9a674c79f724f344b8c816d3ee06cdaaae61e9f2481002038a277a2ef041be12",
+      "destination_sha256": "9a674c79f724f344b8c816d3ee06cdaaae61e9f2481002038a277a2ef041be12"
+    },
+    "backend/studio/apps/galgame_workshop/storage/migrations/versions/v0002.py": {
+      "destination": "python/fpl_galgame/business/storage/migrations/versions/v0002.py",
+      "sha256": "e40002af0c469e1d4274c42b42d9c3c878f17e9aa7d0f4b4b0e2c91a8ae46f10",
+      "destination_sha256": "e40002af0c469e1d4274c42b42d9c3c878f17e9aa7d0f4b4b0e2c91a8ae46f10"
+    },
+    "backend/studio/apps/galgame_workshop/storage/migrations/versions/v0003.py": {
+      "destination": "python/fpl_galgame/business/storage/migrations/versions/v0003.py",
+      "sha256": "d4ac9e9b852d85f967af48523bc138454dc6cd3148e4da317fbb3bce75227bd7",
+      "destination_sha256": "d4ac9e9b852d85f967af48523bc138454dc6cd3148e4da317fbb3bce75227bd7"
+    },
+    "backend/studio/apps/galgame_workshop/storage/migrations/versions/v0004.py": {
+      "destination": "python/fpl_galgame/business/storage/migrations/versions/v0004.py",
+      "sha256": "9dc6461b8612f913372a4c9785ae49789b53d9420242c2cf73de0ce5fe13601a",
+      "destination_sha256": "9dc6461b8612f913372a4c9785ae49789b53d9420242c2cf73de0ce5fe13601a"
+    },
+    "backend/studio/apps/galgame_workshop/storage/migrations/versions/v0005.py": {
+      "destination": "python/fpl_galgame/business/storage/migrations/versions/v0005.py",
+      "sha256": "449de81df6edf9fa8857c0e58266110aeb72958ae38198af546af58ba3294f93",
+      "destination_sha256": "449de81df6edf9fa8857c0e58266110aeb72958ae38198af546af58ba3294f93"
+    },
+    "backend/studio/apps/galgame_workshop/storage/migrations/versions/v0006.py": {
+      "destination": "python/fpl_galgame/business/storage/migrations/versions/v0006.py",
+      "sha256": "06b423d671efef87828263215d7705097b5351eefc6577893a5116f4af66ca86",
+      "destination_sha256": "06b423d671efef87828263215d7705097b5351eefc6577893a5116f4af66ca86"
+    },
+    "backend/studio/apps/galgame_workshop/storage/migrations/versions/v0007.py": {
+      "destination": "python/fpl_galgame/business/storage/migrations/versions/v0007.py",
+      "sha256": "8ac766acb4b10b7ece532d144672d7d7b2a2b28b96771f725d742afcfd4c161e",
+      "destination_sha256": "8ac766acb4b10b7ece532d144672d7d7b2a2b28b96771f725d742afcfd4c161e"
+    },
+    "backend/studio/apps/galgame_workshop/storage/migrations/versions/v0008.py": {
+      "destination": "python/fpl_galgame/business/storage/migrations/versions/v0008.py",
+      "sha256": "c0ba0d309e7f8c205a03808c4373f0c514bae69a5402a2b1a1eeee224c89faf1",
+      "destination_sha256": "c0ba0d309e7f8c205a03808c4373f0c514bae69a5402a2b1a1eeee224c89faf1"
+    },
+    "backend/studio/apps/galgame_workshop/storage/migrations/versions/v0009.py": {
+      "destination": "python/fpl_galgame/business/storage/migrations/versions/v0009.py",
+      "sha256": "fb3bf6ca9435b2a631fdd3062d1eca5c43c4517c4c3c2d872e0cfe37cdc5fe4f",
+      "destination_sha256": "fb3bf6ca9435b2a631fdd3062d1eca5c43c4517c4c3c2d872e0cfe37cdc5fe4f"
+    },
+    "backend/studio/apps/galgame_workshop/storage/migrations/versions/v0010.py": {
+      "destination": "python/fpl_galgame/business/storage/migrations/versions/v0010.py",
+      "sha256": "38bf5a02ef16715b8011f4d55d370b0d7e51c8ea9e3f6d07556a4e1b62e19707",
+      "destination_sha256": "38bf5a02ef16715b8011f4d55d370b0d7e51c8ea9e3f6d07556a4e1b62e19707"
+    },
+    "backend/studio/apps/galgame_workshop/storage/models.py": {
+      "destination": "python/fpl_galgame/business/storage/models.py",
+      "sha256": "5ada85f9a1a24aaf3df1d1ab2ec8070827dec2b9e27db58f2f09aadddbb2fe20",
+      "destination_sha256": "07fd0a6586ae095b2a8cd54db4bce1ba04721659d0408e5c8611dcaecbd0c30f"
+    },
+    "backend/studio/apps/galgame_workshop/storage/service_models.py": {
+      "destination": "python/fpl_galgame/business/storage/service_models.py",
+      "sha256": "9de7a1bdc81e5c88553cb0e7bf58aeec6be5b39480240e16e1d405b4af190f7c",
+      "destination_sha256": "248ef53a285e7ebb354431f8fc8a1419d2a6c598792734bd4dbfa6d36c94fda8"
+    },
+    "backend/studio/apps/galgame_workshop/storage/task_records.py": {
+      "destination": "python/fpl_galgame/business/storage/task_records.py",
+      "sha256": "4f4e8ee573ec1593edb9d4c37271dc1a27cf80696dc4ba6e0ac49ff6d41d9de6",
+      "destination_sha256": "373dfa06ae57a676883e9533842d5cba7f387b9bbe4d4845953d0a54400d2673"
+    },
+    "backend/studio/apps/galgame_workshop/story/__init__.py": {
+      "destination": "python/fpl_galgame/business/story/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "destination_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "backend/studio/apps/galgame_workshop/story/asset_repair.py": {
+      "destination": "python/fpl_galgame/business/story/asset_repair.py",
+      "sha256": "3d731b934e9be4c7338f34186607d165f750b7b1dd1bda25bb49aabf55880e27",
+      "destination_sha256": "964dedb652c6fa2a6ba77fc16999400be71d23a7afb0a399fdcbe4806dd67402"
+    },
+    "backend/studio/apps/galgame_workshop/story/asset_values.py": {
+      "destination": "python/fpl_galgame/business/story/asset_values.py",
+      "sha256": "ab1a5956489ffe807d46d8f5d0c6e04dfe9f3a4f3bceaf4a40853bcf3d73eebd",
+      "destination_sha256": "37242b126ffecbce1174352c57f4a4270d3af49269be88def202b018a7aa37c8"
+    },
+    "backend/studio/apps/galgame_workshop/story/document_values.py": {
+      "destination": "python/fpl_galgame/business/story/document_values.py",
+      "sha256": "234988d53d9ae0daae7dc86a5a81daf14b6488f32c0165bf67af3bbfca62a5db",
+      "destination_sha256": "707814648d3c1d2fe9de58dcfc392f8726ae276ee889fc6d0c38b732b056e014"
+    },
+    "backend/studio/apps/galgame_workshop/story/edit_values.py": {
+      "destination": "python/fpl_galgame/business/story/edit_values.py",
+      "sha256": "81231be69dd90eedb949865304feded3774610e8eb8c8e2ce47fd1446e5282a9",
+      "destination_sha256": "68b75b2b898289afaf9577673cd53f56859a36210108591aa735ccbed40d3f2e"
+    },
+    "backend/studio/apps/galgame_workshop/story/migration_inventory.py": {
+      "destination": "python/fpl_galgame/business/story/migration_inventory.py",
+      "sha256": "60a4aa560cf63731f1507cd36b8aa82bf733383653e02b8e21f35d073cd8fbc7",
+      "destination_sha256": "ba7156de42f32a2c83000188ff87bea976e24d54a549ea4df91ae7d38666bf52"
+    },
+    "backend/studio/apps/galgame_workshop/story/operation_values.py": {
+      "destination": "python/fpl_galgame/business/story/operation_values.py",
+      "sha256": "f13dcee4c350541ab2d96fcb8bd6a89af11ad40750828e499681de20a8862581",
+      "destination_sha256": "36092184c8fdec31e9cba887b8c2fbb261f888679d7ec8e4d6f6151d9253daeb"
+    },
+    "backend/studio/apps/galgame_workshop/story/operations.py": {
+      "destination": "python/fpl_galgame/business/story/operations.py",
+      "sha256": "6b351d93ddc872f49caf6c320969d09cb1200bb2eccb17378403aa444157e0eb",
+      "destination_sha256": "6eac0ca53bbfb69910e853a8e4a2fabb4fa119defc38e9a44052f6e4a70a8602"
+    },
+    "backend/studio/apps/galgame_workshop/story/portrait_values.py": {
+      "destination": "python/fpl_galgame/business/story/portrait_values.py",
+      "sha256": "1d06441a7fe149b4ce0164e9addf2ddf8d8b4143827c4158886157fe9d0cfee8",
+      "destination_sha256": "0ec629424d2e39a19bb14066e59a0ceb0696de4eb702ca1e9fe68996288d86c6"
+    },
+    "backend/studio/apps/galgame_workshop/story/readiness_values.py": {
+      "destination": "python/fpl_galgame/business/story/readiness_values.py",
+      "sha256": "3de9c1c3c43724bda8a303556c38bed4e37132674f87708266ebb0d98ee8acb0",
+      "destination_sha256": "7e7f212ddf6508e89a12e741d40485a1e2447ddc2b846b31ea417e5fdbed9c2c"
+    },
+    "backend/studio/apps/galgame_workshop/story/reference_index.py": {
+      "destination": "python/fpl_galgame/business/story/reference_index.py",
+      "sha256": "f3e90b962c33434725906600a0fbcfd51fec3305ddbc994135a1db5bb1452721",
+      "destination_sha256": "e63e1b67154941876c9949bf98cdb587d167f651521a09bf4645f20c61f5336b"
+    },
+    "backend/studio/apps/galgame_workshop/story/route_report.py": {
+      "destination": "python/fpl_galgame/business/story/route_report.py",
+      "sha256": "abe3ed46331cbf0e99eb5b167dccc78d35d6dd3cda90ecdb229e87a71fcb2482",
+      "destination_sha256": "166e49eb0b116d9e9a924d4aa200fb362d6d686a59af87865dbb837b1196df67"
+    },
+    "backend/studio/apps/galgame_workshop/story/snapshots.py": {
+      "destination": "python/fpl_galgame/business/story/snapshots.py",
+      "sha256": "ccd68acd8002688f93a5af7b23effa32fe098a884e68ccee4d35a061d2f6aee3",
+      "destination_sha256": "54e7b09d51dc6c8047003562cd8b56ad4a9eb3d44cf2f9414f9b85a34252cc15"
+    },
+    "backend/studio/apps/galgame_workshop/story/story_flow.py": {
+      "destination": "python/fpl_galgame/business/story/story_flow.py",
+      "sha256": "42cee932821091797537d0cbe24f66973490af25e698dffc42fedfd52ed30e96",
+      "destination_sha256": "42cee932821091797537d0cbe24f66973490af25e698dffc42fedfd52ed30e96"
+    },
+    "backend/studio/apps/galgame_workshop/story_migration.py": {
+      "destination": "python/fpl_galgame/business/story_migration.py",
+      "sha256": "2137186427c5fe10677bf47269c01929880b4e32b31794c2d9737ab09a07b42e",
+      "destination_sha256": "6b80b25317b42253ce66adf8cf869de337bec46565e9932f8595cebc0e06df80"
+    },
+    "backend/studio/apps/galgame_workshop/story_writes.py": {
+      "destination": "python/fpl_galgame/business/story_writes.py",
+      "sha256": "b888afc424672bb66ece7f69ca6e5179413ca512c37cacc31010bd741a88d567",
+      "destination_sha256": "8121cad1679f1a316303abe7b4bcc056634becc35dc1694f83ce071668f233b0"
+    },
+    "backend/studio/apps/galgame_workshop/task_views.py": {
+      "destination": "python/fpl_galgame/business/task_views.py",
+      "sha256": "11afbf2ee73310e4c1c4b072371212f5a4f4c56e2493935f811a3a2b0ef02c9a",
+      "destination_sha256": "ed5573a2e981f3732c58a918242414c4786c3f42a92e0aa960d610c686bbda42"
+    },
+    "backend/studio/apps/galgame_workshop/transcription/__init__.py": {
+      "destination": "python/fpl_galgame/business/transcription/__init__.py",
+      "sha256": "8e95ac1f154fa5fdf4c4dad47eeec0e729c130823d302316041b9f4bab8d3f53",
+      "destination_sha256": "5800da14a58793a1aabbf3708480cefa6a533774d7f3ab6c2e1779b5a0ca4d3f"
+    },
+    "backend/studio/apps/galgame_workshop/transcription/asr_dispatch.py": {
+      "destination": "python/fpl_galgame/business/transcription/asr_dispatch.py",
+      "sha256": "aa4f8134f153211ddeae3b29ea782ae871add064e8395d172d4f9b66e4baaa3a",
+      "destination_sha256": "06cc24e83414b4428e0e2d760fa21a1309d44f54601fc0a0700f17f460e241c2"
+    },
+    "backend/studio/apps/galgame_workshop/transcription/asr_jobs.py": {
+      "destination": "python/fpl_galgame/business/transcription/asr_jobs.py",
+      "sha256": "226240ad08a6b16d940873a894ea03d156b6d27dabc0bfd23929537d350113fc",
+      "destination_sha256": "0654e0144a35811550f2f173e89eb339c78cc121ec21fbee5b8adb6ee4ee1ca6"
+    },
+    "backend/studio/apps/galgame_workshop/transcription/asr_runner.py": {
+      "destination": "python/fpl_galgame/business/transcription/asr_runner.py",
+      "sha256": "20f0454a56b2b4c4229c62cc0b61895451a0e26c46877a3a9471e484f96f7600",
+      "destination_sha256": "ce5b1cee76c811d96e6144edb884024966d4c92b69bbce2325ee9b340ec5f88c"
+    },
+    "backend/studio/apps/galgame_workshop/transport/__init__.py": {
+      "destination": "python/fpl_galgame/business/transport/__init__.py",
+      "sha256": "899738f44c559f60dac0e79632a11bbb755aa7c9505fe9738a289de229a1a695",
+      "destination_sha256": "ea6e08f02a536b041eab1d1371bc784fc2e1edb2c1430e4fb6fc0854b6175e97"
+    },
+    "backend/studio/apps/galgame_workshop/transport/asr_routes.py": {
+      "destination": "python/fpl_galgame/business/transport/asr_routes.py",
+      "sha256": "66e9e305061fda9cdf94c30422e335f7481f2f1c8cefc153224f89af9bd48163",
+      "destination_sha256": "b574d174ed839e2583a746e33b9176f16b9a12be6a8e92283bc2c545ade28763"
+    },
+    "backend/studio/apps/galgame_workshop/transport/asset_read_routes.py": {
+      "destination": "python/fpl_galgame/business/transport/asset_read_routes.py",
+      "sha256": "c3730a8c73b86811546a11025471d30198e8834966cc1fd4d4c24566771a8468",
+      "destination_sha256": "d953bda42e72f7d368cc59ed9d0c2452dc8bc369d72198e6ed07f266890d1477"
+    },
+    "backend/studio/apps/galgame_workshop/transport/projects_http.py": {
+      "destination": "python/fpl_galgame/business/transport/projects_http.py",
+      "sha256": "1c4938d7fd64f89776a39642668170888903efd920009aced7abc0b13b0f8b4f",
+      "destination_sha256": "d19c7c0e99890287c36983815bbede1a0779bed2d7712af89c99906f1ac12d78"
+    },
+    "backend/studio/apps/galgame_workshop/transport/snapshot_http.py": {
+      "destination": "python/fpl_galgame/business/transport/snapshot_http.py",
+      "sha256": "fd46c60c17458830ca580557d130bf03821b9ff85fbaa1dcef1ab9d4cf1a74e1",
+      "destination_sha256": "a74f9ab9b3d451b333be2a75abec83c4059dabc232fe1b6c513cba444540446f"
+    },
+    "backend/studio/apps/galgame_workshop/transport/story_migration_http.py": {
+      "destination": "python/fpl_galgame/business/transport/story_migration_http.py",
+      "sha256": "161d9cc97a04a3930f5d811d08b433e866b65b25969437d8a046e2a8be5dfb73",
+      "destination_sha256": "2911445c7a7b5922db76881b38010311f0c1fdd450dc04e1ae0cd3c9b7fce791"
+    },
+    "backend/studio/apps/galgame_workshop/transport/task_http.py": {
+      "destination": "python/fpl_galgame/business/transport/task_http.py",
+      "sha256": "a1ba55c73cfde53bc6496c8174a17c8ec034e37c206ac14742f74c876d1a145d",
+      "destination_sha256": "7cf7505351c9dfca1348a9458748d3ad14afd3285414cd7de8b47e89e3eb6c15"
+    },
+    "backend/studio/apps/galgame_workshop/transport/upload_http.py": {
+      "destination": "python/fpl_galgame/business/transport/upload_http.py",
+      "sha256": "36a1e16c03e2a3fa9e268cf36c23f8c12a57279689ed2c9dcbae1ce42ec03136",
+      "destination_sha256": "e74829ada29f36e83baaf3ad12556096caeb5258344587fbe7fe9a94ac348a08"
+    },
+    "backend/studio/apps/galgame_workshop/upload_intakes.py": {
+      "destination": "python/fpl_galgame/business/upload_intakes.py",
+      "sha256": "a680cabb299e1be774fb24f679bb47794e616308293827b8df441e3c8c70673d",
+      "destination_sha256": "0f9fd8813c6f804bbc053d8ad2afa61e91d187dbd970e3bbe2354876fb868a61"
+    },
+    "backend/studio/apps/galgame_workshop/video/__init__.py": {
+      "destination": "python/fpl_galgame/business/video/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "destination_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "backend/studio/apps/galgame_workshop/video/export_preview.py": {
+      "destination": "python/fpl_galgame/business/video/export_preview.py",
+      "sha256": "a9e065303503c3be8741c505e1f2a86423b4fc8d19413afa6ce87922fea431ef",
+      "destination_sha256": "c8c8e8f4f3662846db46ce8f656a81a71e9208629f1b4055b667fda6cfefc6d8"
+    },
+    "backend/studio/apps/galgame_workshop/video/video_export_planning.py": {
+      "destination": "python/fpl_galgame/business/video/video_export_planning.py",
+      "sha256": "5fcf5f60bf6aaed0c171d5c535114fdb5f8d2e5c6868fc782c826fbe0088b070",
+      "destination_sha256": "68d4fdba62d9e4f9b5d0b679b22b805ddcb6d1a6f5268893adced5d7468a1da9"
+    },
+    "backend/studio/apps/galgame_workshop/voice_matches.py": {
+      "destination": "python/fpl_galgame/business/voice_matches.py",
+      "sha256": "89e656ec6e4ae287b2a6617fba38adaabc8899a87b22d2851b6c2b41e0f4e46e",
+      "destination_sha256": "e0a6a9d8f4a4047a97a9ded19329abd353ba2e676da8be3904b41559a7eea7ad"
+    },
+    "backend/studio/apps/galgame_workshop/website/__init__.py": {
+      "destination": "python/fpl_galgame/business/website/__init__.py",
+      "sha256": "36b4267232754ab886bcfddf8a03972c14871c6fd347ebb9bd5bce719dd32fbb",
+      "destination_sha256": "ecb8353785813a07f2774f2c6fc48154bd2724d9c47b94f426e9ad87ae1b9881"
+    },
+    "backend/studio/apps/identity/clients/__init__.py": {
+      "destination": "python/fpl_galgame/identity_clients/__init__.py",
+      "sha256": "34d36df773af199c73338ac8f6d98e0e09ab419a3671cde69d28e8327ba76294",
+      "destination_sha256": "43e48f798a0c540149840d44f36b36c669750b41e36df2a92111979d1a5da94b"
+    },
+    "backend/studio/apps/identity/clients/authorization.py": {
+      "destination": "python/fpl_galgame/identity_clients/authorization.py",
+      "sha256": "796d1afec52f42f0f75750cd61baddc5350565a96129ae97a7e7e2cef919c347",
+      "destination_sha256": "6b546b5e0b8330c58e6c737245391f000b2f107434fb83837c16838853c8b604"
+    },
+    "backend/studio/apps/identity/clients/certification.py": {
+      "destination": "python/fpl_galgame/identity_clients/certification.py",
+      "sha256": "fcba61c551499e8fd7c7e6ce61a26560b82a838f2d1f5a4676d93ffb4e1bcc90",
+      "destination_sha256": "566cbe2deb55298483df4209f9603512de238272667b08c8cd6feea11eec623f"
+    },
+    "backend/studio/apps/identity/clients/certification_http.py": {
+      "destination": "python/fpl_galgame/identity_clients/certification_http.py",
+      "sha256": "48dec5e17e38ce782735545de4d842f90d846066b0b49c8f5c2b929d7c254660",
+      "destination_sha256": "9ba71c1c2f83b1ec83596d3dc4575f0459e597da4d647bf1ea30cb45a2d539f0"
+    },
+    "backend/studio/apps/identity/clients/certification_records.py": {
+      "destination": "python/fpl_galgame/identity_clients/certification_records.py",
+      "sha256": "a613380fd7543d89fdaa12f04fd5d9bf359761ca6c09d02c4e9c5dbcb57f3aa7",
+      "destination_sha256": "ef207b8bd43c7ded55e3a3a39312f9332b75cf2c73077997ecab403f0ccf3168"
+    },
+    "backend/studio/apps/media_rendering/__init__.py": {
+      "destination": "python/fpl_galgame/rendering/__init__.py",
+      "sha256": "057503cc9e3f27e21c6f2cb297667b03f9725a926153d1d038f7114794e29c50",
+      "destination_sha256": "057503cc9e3f27e21c6f2cb297667b03f9725a926153d1d038f7114794e29c50"
+    },
+    "backend/studio/apps/media_rendering/clients/__init__.py": {
+      "destination": "python/fpl_galgame/rendering/clients/__init__.py",
+      "sha256": "ed7974c4beecfb5d714a3c6541b4ba171fd59ee91f02d11e421a0ff144411772",
+      "destination_sha256": "ed7974c4beecfb5d714a3c6541b4ba171fd59ee91f02d11e421a0ff144411772"
+    },
+    "backend/studio/apps/media_rendering/clients/media_sources.py": {
+      "destination": "python/fpl_galgame/rendering/clients/media_sources.py",
+      "sha256": "c8004a9a04d69cb4fb214850548d7e3039b59ee84316e39d916eadc60c06c7c6",
+      "destination_sha256": "04fefe9fecf3a0e0ac7c923f373972e8b9aa82151276f10265d9e9867879a99d"
+    },
+    "backend/studio/apps/media_rendering/galgame_export_jobs.py": {
+      "destination": "python/fpl_galgame/rendering/galgame_export_jobs.py",
+      "sha256": "46f29456b91e5c5ba5062fce00976c08370e9ab3cb070bf15299841506b4f6cc",
+      "destination_sha256": "85b86209f3d9fedafcad8ae3741359149fbdc9227a778006035bfead87d5438a"
+    },
+    "backend/studio/apps/media_rendering/galgame_frames.py": {
+      "destination": "python/fpl_galgame/rendering/galgame_frames.py",
+      "sha256": "f1deafc859d0883e000ff0673a5c3f20cf8b1a8dac5d7b3a5195f613d01cb74d",
+      "destination_sha256": "7b90e8f1be3b790eb59b539f1d76b59f187752c52ec77695ee3fa97f310201b5"
+    },
+    "backend/studio/apps/media_rendering/galgame_handoff_package.py": {
+      "destination": "python/fpl_galgame/rendering/galgame_handoff_package.py",
+      "sha256": "ed04ac4b81a38096fb470d3ea96e4da5fe5ad1e240c63b810bbb54bc019c8d11",
+      "destination_sha256": "f3b5617d73fc214bb373252225b65cba278605e9179f9932bd2e5263d0cce0e1"
+    },
+    "backend/studio/apps/media_rendering/inputs.py": {
+      "destination": "python/fpl_galgame/rendering/inputs.py",
+      "sha256": "af3f7c89817411fb674ae5be64ec1e080c47caf4256f134335804eeebb6a0423",
+      "destination_sha256": "1df7cc149b3601af88f5266de62f18521c5762abcfeea46766f9d8dd6910ef8c"
+    },
+    "backend/studio/apps/media_rendering/local/__init__.py": {
+      "destination": "python/fpl_galgame/rendering/local/__init__.py",
+      "sha256": "4b07c9bcf09b3b223dc3fc1c8b26ff3dd9c523da8140306dba6e52c7c3f82de2",
+      "destination_sha256": "4b07c9bcf09b3b223dc3fc1c8b26ff3dd9c523da8140306dba6e52c7c3f82de2"
+    },
+    "backend/studio/apps/media_rendering/local/animated_image.py": {
+      "destination": "python/fpl_galgame/rendering/local/animated_image.py",
+      "sha256": "7e36f534656572d9c5f8c0c7ff3d0f3f4772ecf0286a4dbcb9082ce45733aba9",
+      "destination_sha256": "7e36f534656572d9c5f8c0c7ff3d0f3f4772ecf0286a4dbcb9082ce45733aba9"
+    },
+    "backend/studio/apps/media_rendering/local/assets/NotoSansSC-Medium.ttf": {
+      "destination": "python/fpl_galgame/rendering/local/assets/NotoSansSC-Medium.ttf",
+      "sha256": "ca094f6b0001fb048ca39ddd797a0cdb0179e1e55c6561e111c49c3e6a61d7b7",
+      "destination_sha256": "ca094f6b0001fb048ca39ddd797a0cdb0179e1e55c6561e111c49c3e6a61d7b7"
+    },
+    "backend/studio/apps/media_rendering/local/assets/NotoSansSC-Regular.ttf": {
+      "destination": "python/fpl_galgame/rendering/local/assets/NotoSansSC-Regular.ttf",
+      "sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b",
+      "destination_sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b"
+    },
+    "backend/studio/apps/media_rendering/local/assets/OFL.txt": {
+      "destination": "python/fpl_galgame/rendering/local/assets/OFL.txt",
+      "sha256": "0dab92d0544f7b233403f14b84a663bdbfa746982eda629e7f4f9ffe1b036feb",
+      "destination_sha256": "0dab92d0544f7b233403f14b84a663bdbfa746982eda629e7f4f9ffe1b036feb"
+    },
+    "backend/studio/apps/media_rendering/local/audio_matching.py": {
+      "destination": "python/fpl_galgame/rendering/local/audio_matching.py",
+      "sha256": "10f2ec9a6f476847c73a9b2ed4f299ac34700e69aa3ae5ecd7e9de62315a079c",
+      "destination_sha256": "e1d2e46842065f3816b0fb92534d9d53360eb35705d7bf6838e75eb093f1bfa6"
+    },
+    "backend/studio/apps/media_rendering/local/audio_transitions.py": {
+      "destination": "python/fpl_galgame/rendering/local/audio_transitions.py",
+      "sha256": "d17ba08bf0e120fbb695cf408614d325f0321be50e789d3282a528f4d372c3b5",
+      "destination_sha256": "d17ba08bf0e120fbb695cf408614d325f0321be50e789d3282a528f4d372c3b5"
+    },
+    "backend/studio/apps/media_rendering/local/chroma_key.py": {
+      "destination": "python/fpl_galgame/rendering/local/chroma_key.py",
+      "sha256": "fe55188da97ae674119a79839907fb9ca7db205179fd831488dfa55069d98a2f",
+      "destination_sha256": "51b83b7b50c4377e20c127adfbaf030209a0d564c17a116e5d813425fb3cb4de"
+    },
+    "backend/studio/apps/media_rendering/local/directional_transitions.py": {
+      "destination": "python/fpl_galgame/rendering/local/directional_transitions.py",
+      "sha256": "4a6c2b05f4009ae9e554dee1f2770c0e3b426000a1323e3e88ab5af5eb6c1188",
+      "destination_sha256": "4a6c2b05f4009ae9e554dee1f2770c0e3b426000a1323e3e88ab5af5eb6c1188"
+    },
+    "backend/studio/apps/media_rendering/local/evaluator.py": {
+      "destination": "python/fpl_galgame/rendering/local/evaluator.py",
+      "sha256": "94f1843db013a3c9fbc40d65386501227b034a490357209a4607007d601ea96f",
+      "destination_sha256": "bbf06687460c7fe448194ff6b12670d894d7f39466c9eac68615657d855c85bd"
+    },
+    "backend/studio/apps/media_rendering/local/file_previews.py": {
+      "destination": "python/fpl_galgame/rendering/local/file_previews.py",
+      "sha256": "396debf3fabcd04c305db1a7a454049a75fc6e4663cbe3bddc44b8de0547f701",
+      "destination_sha256": "396debf3fabcd04c305db1a7a454049a75fc6e4663cbe3bddc44b8de0547f701"
+    },
+    "backend/studio/apps/media_rendering/local/frame_renderer.py": {
+      "destination": "python/fpl_galgame/rendering/local/frame_renderer.py",
+      "sha256": "d784cba7a10a56676a27c8927014266456261f5f03a532435450989fe7d80f68",
+      "destination_sha256": "310715de6b460880f3ea80cce823e7f235d31782d1e5f7a7c2745ec4c6bdb7c6"
+    },
+    "backend/studio/apps/media_rendering/local/galgame/__init__.py": {
+      "destination": "python/fpl_galgame/rendering/local/galgame/__init__.py",
+      "sha256": "fccbf43999b05193f04dc824946fb720186c6f05404405e48aa8d291845fa00b",
+      "destination_sha256": "fccbf43999b05193f04dc824946fb720186c6f05404405e48aa8d291845fa00b"
+    },
+    "backend/studio/apps/media_rendering/local/galgame/actors.py": {
+      "destination": "python/fpl_galgame/rendering/local/galgame/actors.py",
+      "sha256": "99c1891b458c03fef5f893678ac2df10cce78d332eedbffe4307ce761c58a5dd",
+      "destination_sha256": "83d30be8cd53035ae250a31e99950d9d64b2e9033a2b683beef2a1667423124e"
+    },
+    "backend/studio/apps/media_rendering/local/galgame/compiler.py": {
+      "destination": "python/fpl_galgame/rendering/local/galgame/compiler.py",
+      "sha256": "562857c4a62ddf8272fe7566f13fe1299e712198c8d452266f2d0cbc261fd3d1",
+      "destination_sha256": "2940f40438fb7758f93e230385d068fd6cdb07cd4e8ff2fdd73a220076eb6ad9"
+    },
+    "backend/studio/apps/media_rendering/local/galgame/dialogue.py": {
+      "destination": "python/fpl_galgame/rendering/local/galgame/dialogue.py",
+      "sha256": "0ad539c780a4ab0f53f2f00f237945892d31aafa91e9ce193ad321e7c6e8e849",
+      "destination_sha256": "130b92aa821d29a6cef821035193372630ef5fe45ae0f694796dcf7c469ea79c"
+    },
+    "backend/studio/apps/media_rendering/local/galgame/events.py": {
+      "destination": "python/fpl_galgame/rendering/local/galgame/events.py",
+      "sha256": "840fa0c8e5a8128b05c995fb9c616de812ec24fc8907a94bb9f6ef0054c3d675",
+      "destination_sha256": "58a922972b84073f2f9922cfc0073be7eed6569ddf880fe67ec9e4f67747bf1a"
+    },
+    "backend/studio/apps/media_rendering/local/galgame/export_output.py": {
+      "destination": "python/fpl_galgame/rendering/local/galgame/export_output.py",
+      "sha256": "098dba1889dad0bf44d23110ab0d78ef907c1a052af58e3d898ea3e342bb4a80",
+      "destination_sha256": "fba03bd80db99b45c646fec320fbe9f94f99c72c617af8beba6e71b101a420a1"
+    },
+    "backend/studio/apps/media_rendering/local/galgame/lip_sync.py": {
+      "destination": "python/fpl_galgame/rendering/local/galgame/lip_sync.py",
+      "sha256": "7b2951cd092492f3d36d9e953e6ef85e562e11ae92dee29488e174613cc1ffc9",
+      "destination_sha256": "7b2951cd092492f3d36d9e953e6ef85e562e11ae92dee29488e174613cc1ffc9"
+    },
+    "backend/studio/apps/media_rendering/local/galgame/timing.py": {
+      "destination": "python/fpl_galgame/rendering/local/galgame/timing.py",
+      "sha256": "eca8f57685769399f1de6183ecdcb124f8c4d7c0d229a24852566692e8b685a3",
+      "destination_sha256": "eca8f57685769399f1de6183ecdcb124f8c4d7c0d229a24852566692e8b685a3"
+    },
+    "backend/studio/apps/media_rendering/local/galgame/values.py": {
+      "destination": "python/fpl_galgame/rendering/local/galgame/values.py",
+      "sha256": "bbda8e7406c565e241fd786f4dfd5565060d433a5aad52e06fbe4fc2ef1a2989",
+      "destination_sha256": "55c1689a47204981b8121d49f26098c83b1e05ecd79227c2b80917365ad7d402"
+    },
+    "backend/studio/apps/media_rendering/local/gif_upload.py": {
+      "destination": "python/fpl_galgame/rendering/local/gif_upload.py",
+      "sha256": "015287164f3de40fa5da65189836775ad323ffcff518a5482914db41982b4869",
+      "destination_sha256": "bfa584ee3b4c032830740d60fc9988b82a2fd0de29efa71d9af291cae4cba3de"
+    },
+    "backend/studio/apps/media_rendering/local/image_grid.py": {
+      "destination": "python/fpl_galgame/rendering/local/image_grid.py",
+      "sha256": "57cb0822a7787e36cda9abc6f628bdd443fc2cdbeff89dad59d2b3b612808879",
+      "destination_sha256": "57cb0822a7787e36cda9abc6f628bdd443fc2cdbeff89dad59d2b3b612808879"
+    },
+    "backend/studio/apps/media_rendering/local/inputs.py": {
+      "destination": "python/fpl_galgame/rendering/local/inputs.py",
+      "sha256": "77db83dbccf9aad53f529953554526f97817a8d36fad99fbb92080a833bdc18a",
+      "destination_sha256": "c00e11508cdc105a4c7cc44dc5449c005b016202a5a764ec090ebb10cd4e4be1"
+    },
+    "backend/studio/apps/media_rendering/local/inspection.py": {
+      "destination": "python/fpl_galgame/rendering/local/inspection.py",
+      "sha256": "65bb73295dd2269cb7f108b49a4a2b2f7f979e0257a5f716f15af44968bfb5b5",
+      "destination_sha256": "65bb73295dd2269cb7f108b49a4a2b2f7f979e0257a5f716f15af44968bfb5b5"
+    },
+    "backend/studio/apps/media_rendering/local/media_info.py": {
+      "destination": "python/fpl_galgame/rendering/local/media_info.py",
+      "sha256": "2c4c9653dd42a6f6b78f179e8eb853c6c34c467ac2fc3dd8b2ee86692c47a4ed",
+      "destination_sha256": "2c4c9653dd42a6f6b78f179e8eb853c6c34c467ac2fc3dd8b2ee86692c47a4ed"
+    },
+    "backend/studio/apps/media_rendering/local/motion_frames.py": {
+      "destination": "python/fpl_galgame/rendering/local/motion_frames.py",
+      "sha256": "72741d7cefaf95b8aa974599315eba574be72fabd7019aef2c8d736ed439da53",
+      "destination_sha256": "0164fa7b8bcb09ee86c85b379f347fb5e420776cc973f9000689f665a361172f"
+    },
+    "backend/studio/apps/media_rendering/local/motion_outputs.py": {
+      "destination": "python/fpl_galgame/rendering/local/motion_outputs.py",
+      "sha256": "a94190b141d3e557ee6571ca54956a399152d46dffa50ef797637e1c82cb9c51",
+      "destination_sha256": "288433f7e8cf90aff2d7420a0e11d61fb58b99e47e2fc8084ec3b48022b941cb"
+    },
+    "backend/studio/apps/media_rendering/local/page_curl.py": {
+      "destination": "python/fpl_galgame/rendering/local/page_curl.py",
+      "sha256": "70161ff49ff7e0fb5b562e375079b98f11caac4b4a2642c85b94e1263a02d101",
+      "destination_sha256": "70161ff49ff7e0fb5b562e375079b98f11caac4b4a2642c85b94e1263a02d101"
+    },
+    "backend/studio/apps/media_rendering/local/presets.py": {
+      "destination": "python/fpl_galgame/rendering/local/presets.py",
+      "sha256": "72a860bd33c674f04ffe74b1dc6d28fdb3dd6be72e3a07f6c427594d4580f2ee",
+      "destination_sha256": "72a860bd33c674f04ffe74b1dc6d28fdb3dd6be72e3a07f6c427594d4580f2ee"
+    },
+    "backend/studio/apps/media_rendering/local/preview_metadata.py": {
+      "destination": "python/fpl_galgame/rendering/local/preview_metadata.py",
+      "sha256": "520272a497949712577f5473ee6e516a6e4b77bac0086f252eac3b53b598178d",
+      "destination_sha256": "544220b30ef21e87c861c31cd3ac24250598f1907bb075bf7bcf9a59063e75de"
+    },
+    "backend/studio/apps/media_rendering/local/render_capacity.py": {
+      "destination": "python/fpl_galgame/rendering/local/render_capacity.py",
+      "sha256": "d82d04d608da0556cd3c276a8031405d29b4342bd12c4190957c6651ee7cac33",
+      "destination_sha256": "bf5fd46f1dcdd2b1bcdf25f50f6784082b02fc4e55f03e9d74e170ca1e7e9d0d"
+    },
+    "backend/studio/apps/media_rendering/local/render_engine.py": {
+      "destination": "python/fpl_galgame/rendering/local/render_engine.py",
+      "sha256": "b1bf62f1760672f232a2f4b71298e5610c6d34149661c1abc7d08e3e0395537f",
+      "destination_sha256": "f655af2208ff952a95ec8526e7ff5b9ae5ce62f795044a6ad4777eda50eb5fb4"
+    },
+    "backend/studio/apps/media_rendering/local/render_errors.py": {
+      "destination": "python/fpl_galgame/rendering/local/render_errors.py",
+      "sha256": "e6d49e656f1495e83ee9a572a1d5374981b0abe5739d6b4e37af0755d96199d3",
+      "destination_sha256": "e6d49e656f1495e83ee9a572a1d5374981b0abe5739d6b4e37af0755d96199d3"
+    },
+    "backend/studio/apps/media_rendering/local/review_images.py": {
+      "destination": "python/fpl_galgame/rendering/local/review_images.py",
+      "sha256": "eb141f53e9cea1926c12946a0fc24afe21e1b997e835c323d4d29abbf2c497f0",
+      "destination_sha256": "eb141f53e9cea1926c12946a0fc24afe21e1b997e835c323d4d29abbf2c497f0"
+    },
+    "backend/studio/apps/media_rendering/local/sample_positions.py": {
+      "destination": "python/fpl_galgame/rendering/local/sample_positions.py",
+      "sha256": "ab3abfeb446fbe2757ac0eb28974883644cef9fb61bbebcbfc0a90844687436e",
+      "destination_sha256": "ab3abfeb446fbe2757ac0eb28974883644cef9fb61bbebcbfc0a90844687436e"
+    },
+    "backend/studio/apps/media_rendering/local/speed.py": {
+      "destination": "python/fpl_galgame/rendering/local/speed.py",
+      "sha256": "2532eece1c300432bb228f74cab071943af476fa1b902248deae245d5ca1bd30",
+      "destination_sha256": "90960848bb4daf64e50e99880ad7a457f857b233298aa8f32ee6bc66a2b97dd9"
+    },
+    "backend/studio/apps/media_rendering/local/spin_blur.py": {
+      "destination": "python/fpl_galgame/rendering/local/spin_blur.py",
+      "sha256": "b018018ffadbda495005630e97694d8ca988eeb89124dd26ada0fa3c7138299b",
+      "destination_sha256": "b018018ffadbda495005630e97694d8ca988eeb89124dd26ada0fa3c7138299b"
+    },
+    "backend/studio/apps/media_rendering/local/text_layer.py": {
+      "destination": "python/fpl_galgame/rendering/local/text_layer.py",
+      "sha256": "7600b5a45e67cd911e95a498f4b4599f76cf41f7169e9e243d88e1da20c8d66e",
+      "destination_sha256": "35a1ead2921d1bee5d116c1ad0bc7920f49b0e0cb47efee407329856d868049a"
+    },
+    "backend/studio/apps/media_rendering/local/timed_effects.py": {
+      "destination": "python/fpl_galgame/rendering/local/timed_effects.py",
+      "sha256": "77c03387e150d0eb3a3c2e926ec1ff9b343dbc4f0da4a41a21ea7b7fdb708556",
+      "destination_sha256": "865283d5053084850bdf6282c9db3dc22d8b5fef66ce2b1225689bc71e281298"
+    },
+    "backend/studio/apps/media_rendering/local/timeline_ranges.py": {
+      "destination": "python/fpl_galgame/rendering/local/timeline_ranges.py",
+      "sha256": "6bb2ad8427caa578550d2378d3d749158a76124c7be27f0511a151cf3f350a7d",
+      "destination_sha256": "28834986ee4b07bee123c8d4e1b6c7024d132968f72aa4c8cb766b1bb2362f0c"
+    },
+    "backend/studio/apps/media_rendering/local/video_derivatives.py": {
+      "destination": "python/fpl_galgame/rendering/local/video_derivatives.py",
+      "sha256": "d9faa2dad57498dd1c7ac0d44804133f29067d1a803aa9ac967a811a6e317567",
+      "destination_sha256": "195fa9b2101bace72defc506f7d1baf44baa5ca79c1b2deb248001df44856e98"
+    },
+    "backend/studio/apps/media_rendering/local/video_frames.py": {
+      "destination": "python/fpl_galgame/rendering/local/video_frames.py",
+      "sha256": "3f46444df6fa804d051a61b83e52d53ae6804cb0ad1b82948fe715f9359a38fc",
+      "destination_sha256": "3f46444df6fa804d051a61b83e52d53ae6804cb0ad1b82948fe715f9359a38fc"
+    },
+    "backend/studio/apps/media_rendering/local/video_output.py": {
+      "destination": "python/fpl_galgame/rendering/local/video_output.py",
+      "sha256": "baa97a83991a496518331d4ce38900ae7c276d182b64c4a9c841b87783994b5b",
+      "destination_sha256": "365ec0595b898a6122eb733f3023679935ed326634013b3cc8d5d96e0f1e5a00"
+    },
+    "backend/studio/apps/media_rendering/local/video_sampling.py": {
+      "destination": "python/fpl_galgame/rendering/local/video_sampling.py",
+      "sha256": "04f12333054a9098f35e261cadfed5c108b9ac7dff14dbc5ee67c6ee3072083d",
+      "destination_sha256": "04f12333054a9098f35e261cadfed5c108b9ac7dff14dbc5ee67c6ee3072083d"
+    },
+    "backend/studio/apps/media_rendering/local/video_segment_encode.py": {
+      "destination": "python/fpl_galgame/rendering/local/video_segment_encode.py",
+      "sha256": "2e23533a7073cc5322169ed82867a6a8a5a79e73d7b24b3467b7c80e57fea523",
+      "destination_sha256": "89cf45dad894a0914493d5d77b1a0caa520a2704b69ea460fb09b3a6f87b1bff"
+    },
+    "backend/studio/apps/media_rendering/local/voice_clips.py": {
+      "destination": "python/fpl_galgame/rendering/local/voice_clips.py",
+      "sha256": "f830629ce8ea67c95376cb8967616ca52536c320b5914762661a1733d79c4e7c",
+      "destination_sha256": "58a8c365233bb7f4170cae7181d0a0ee5354aeb39406671bac4f334fd8c3f6cc"
+    },
+    "backend/studio/apps/media_rendering/motion_jobs.py": {
+      "destination": "python/fpl_galgame/rendering/motion_jobs.py",
+      "sha256": "de9195ab92e7e164cbe5678aeb6f6a9d898f6fa05bace6c90d24025da7a81da6",
+      "destination_sha256": "afbd6a636c7356b414636c7a9429d6c5d96f573eb53f3987986271c26c021b0d"
+    },
+    "backend/studio/apps/media_rendering/motion_preview.py": {
+      "destination": "python/fpl_galgame/rendering/motion_preview.py",
+      "sha256": "19a2c34ecdbd9a880046b8eb7ad52c6a9af9e0bbd6338877c76df62d2da50cb8",
+      "destination_sha256": "7a46e0c412a696649e1f63d473ea4b8188b1d521d79f75f616c60135a01b7c22"
+    },
+    "backend/studio/apps/media_rendering/motion_transfer.py": {
+      "destination": "python/fpl_galgame/rendering/motion_transfer.py",
+      "sha256": "c4bff3fc6288c131bd6bda896e2d5747d377f93a7f108d9b8035278a5054c11c",
+      "destination_sha256": "43ccd761ff237cb927e83477944b04097b17105420e74c04c1c067f2f143d609"
+    },
+    "backend/studio/apps/media_rendering/ports.py": {
+      "destination": "python/fpl_galgame/rendering/ports.py",
+      "sha256": "c3651c87f41957f870e9b8b101bcaf1bb6c9b14ce19fb85347c88ab937f4a315",
+      "destination_sha256": "397035d1a549be048bac631f3e84d973c9ac7ed0250e97c93f91836219b63508"
+    },
+    "backend/studio/apps/media_rendering/previews.py": {
+      "destination": "python/fpl_galgame/rendering/previews.py",
+      "sha256": "ba0d7ee046c388436a04e272517966562eb81483e669f0e237056aa47759cf3f",
+      "destination_sha256": "8e48678e64dce86197c45a7b52ad8b02bb69aee145408db722087000f124e445"
+    },
+    "backend/studio/apps/media_rendering/processing.py": {
+      "destination": "python/fpl_galgame/rendering/processing.py",
+      "sha256": "1aea9a5618ffa541f8ed1e805ce033c19b249c7abe088f3e70dba03cda42a082",
+      "destination_sha256": "f3f34916f87c973bd112433308b5f8ec046f8eb72e8d0f6ebd896c2186598eb8"
+    },
+    "backend/studio/apps/media_rendering/scoped_originals.py": {
+      "destination": "python/fpl_galgame/rendering/scoped_originals.py",
+      "sha256": "8aee65b390ef04a023ee0fb41808214a4853364aadbe238854dfb80872acf39c",
+      "destination_sha256": "fab2654cd18db7a7e14d8066457fbeccd72c0e36c9819163b6eaa6d186d3d6b5"
+    },
+    "backend/studio/apps/media_rendering/storage/__init__.py": {
+      "destination": "python/fpl_galgame/rendering/storage/__init__.py",
+      "sha256": "d33e1a2be11ae62c45c2b831ce3b48371b59fc06dbd46efba02b3c8aa38d0cfc",
+      "destination_sha256": "5dd845a6559b6eb2b94f685bb63601b008c302441419e00a2b23bfe54b4866ec"
+    },
+    "backend/studio/apps/media_rendering/storage/file_paths.py": {
+      "destination": "python/fpl_galgame/rendering/storage/file_paths.py",
+      "sha256": "4df14b2877163e769166bf1b4efa3bc599aaa070ebd56a9d5dd4f7e1fff7a377",
+      "destination_sha256": "4df14b2877163e769166bf1b4efa3bc599aaa070ebd56a9d5dd4f7e1fff7a377"
+    },
+    "backend/studio/apps/media_rendering/storage/migrations/__init__.py": {
+      "destination": "python/fpl_galgame/rendering/storage/migrations/__init__.py",
+      "sha256": "92a89722c042f905e858ac83ac1eddb642a5a752bcf644b9d25bc33062ae04b0",
+      "destination_sha256": "92a89722c042f905e858ac83ac1eddb642a5a752bcf644b9d25bc33062ae04b0"
+    },
+    "backend/studio/apps/media_rendering/storage/migrations/registry.py": {
+      "destination": "python/fpl_galgame/rendering/storage/migrations/registry.py",
+      "sha256": "503b429ea84b44be5dc5cd06d2dff93af9334147079152f09319e30151bea19e",
+      "destination_sha256": "071f73eb3d76ed82658e77a341ffb14d7de39c7d8fd2e0b2a0281bf571cd92ed"
+    },
+    "backend/studio/apps/media_rendering/storage/migrations/versions/__init__.py": {
+      "destination": "python/fpl_galgame/rendering/storage/migrations/versions/__init__.py",
+      "sha256": "5e38b41b1d678d6e5a4a21f81f471422cd4dc36bd77622afe856f4d45d31d0f4",
+      "destination_sha256": "5e38b41b1d678d6e5a4a21f81f471422cd4dc36bd77622afe856f4d45d31d0f4"
+    },
+    "backend/studio/apps/media_rendering/storage/migrations/versions/v0001.py": {
+      "destination": "python/fpl_galgame/rendering/storage/migrations/versions/v0001.py",
+      "sha256": "74d762e73da228c9d6c8e603cb3d17182c5e36b0f4e9fe0fcdefaa5df5b33e23",
+      "destination_sha256": "74d762e73da228c9d6c8e603cb3d17182c5e36b0f4e9fe0fcdefaa5df5b33e23"
+    },
+    "backend/studio/apps/media_rendering/storage/migrations/versions/v0002.py": {
+      "destination": "python/fpl_galgame/rendering/storage/migrations/versions/v0002.py",
+      "sha256": "8d62c9c7b57aa14edb20abfa49f5b9903f671c819043b9cf2f08797c568d65d5",
+      "destination_sha256": "8d62c9c7b57aa14edb20abfa49f5b9903f671c819043b9cf2f08797c568d65d5"
+    },
+    "backend/studio/apps/media_rendering/storage/migrations/versions/v0003.py": {
+      "destination": "python/fpl_galgame/rendering/storage/migrations/versions/v0003.py",
+      "sha256": "104c6c7add234a756be31795d499e6c3bcfc5397e3dac66fca18c6cd5b7dace6",
+      "destination_sha256": "104c6c7add234a756be31795d499e6c3bcfc5397e3dac66fca18c6cd5b7dace6"
+    },
+    "backend/studio/apps/media_rendering/storage/migrations/versions/v0004.py": {
+      "destination": "python/fpl_galgame/rendering/storage/migrations/versions/v0004.py",
+      "sha256": "2e8e59ebdd95f60ef1a382cbc8df56e44dd5ad102bf49a2f9107df76312fcf20",
+      "destination_sha256": "2e8e59ebdd95f60ef1a382cbc8df56e44dd5ad102bf49a2f9107df76312fcf20"
+    },
+    "backend/studio/apps/media_rendering/storage/migrations/versions/v0005.py": {
+      "destination": "python/fpl_galgame/rendering/storage/migrations/versions/v0005.py",
+      "sha256": "7b54e0f07c1998125d2dc0a3242c9e6172dc24c94b400174316f7514d9c612da",
+      "destination_sha256": "7b54e0f07c1998125d2dc0a3242c9e6172dc24c94b400174316f7514d9c612da"
+    },
+    "backend/studio/apps/media_rendering/storage/migrations/versions/v0006.py": {
+      "destination": "python/fpl_galgame/rendering/storage/migrations/versions/v0006.py",
+      "sha256": "ebadbeabc0394198d374b858154b961059aaf718ea5c674b0d1ddd767b51e4b1",
+      "destination_sha256": "ebadbeabc0394198d374b858154b961059aaf718ea5c674b0d1ddd767b51e4b1"
+    },
+    "backend/studio/apps/media_rendering/storage/service_models.py": {
+      "destination": "python/fpl_galgame/rendering/storage/service_models.py",
+      "sha256": "81dd2442262da1069f27fcb0af108db460656843b4008b956832babc7c529d91",
+      "destination_sha256": "8a64b46a9a508ba802455ac331516dc93bf65c46bfa04f7b286ca68f6effedd4"
+    },
+    "backend/studio/apps/media_rendering/transport/__init__.py": {
+      "destination": "python/fpl_galgame/rendering/transport/__init__.py",
+      "sha256": "c3c515c15f08b0194614e92f81f4faf0458deea00322f938d07399247e00694b",
+      "destination_sha256": "29ac03aeeacc2d331a601a1246d319e5f29776929182c44f1f1350475d853e4b"
+    },
+    "backend/studio/apps/media_rendering/transport/galgame_capacity_http.py": {
+      "destination": "python/fpl_galgame/rendering/transport/galgame_capacity_http.py",
+      "sha256": "40236bdf7589b0c1d771bc10e121a383b979ebc6aec75783b212ebe2a365475d",
+      "destination_sha256": "8cae811c2a7ef309d25881f7b5536cd1db3f7466df3797f30533b9398d24cc89"
+    },
+    "backend/studio/apps/media_rendering/transport/galgame_export_routes.py": {
+      "destination": "python/fpl_galgame/rendering/transport/galgame_export_routes.py",
+      "sha256": "0fd1eeff08d34b441753381be31a0bb9130f900f88adcbac3488951c53cfb4f8",
+      "destination_sha256": "db8b5ef10ebabdf06c75e1a4b9cc0a6244ec69fb9a57f0bf6030119809906c8e"
+    },
+    "backend/studio/apps/media_rendering/transport/motion_export_routes.py": {
+      "destination": "python/fpl_galgame/rendering/transport/motion_export_routes.py",
+      "sha256": "4fb244eb0bbd03d19baf3af73ffff52bcb4d7d146abe401136dec4a118c4fdd9",
+      "destination_sha256": "25abf159c2cb3d27a46b00425d4bea8def269154d35b5fbbc486577274ffc1d6"
+    },
+    "backend/studio/apps/media_rendering/transport/service.py": {
+      "destination": "python/fpl_galgame/rendering/transport/service.py",
+      "sha256": "36878a56b0c911e2637981dfd89a8a96d3145ad284c2ee3dbdafa7fe17ce187e",
+      "destination_sha256": "61037773c9b2dcd9a836fe4e9ca7f72a8478faf849c781d4eefeb7edee5f76b3"
+    },
+    "backend/studio/apps/media_rendering/transport/video_export_routes.py": {
+      "destination": "python/fpl_galgame/rendering/transport/video_export_routes.py",
+      "sha256": "452ae2f3d636101ea0753ff47c7fa7fe33b7a3153032e00f49899a437700ad97",
+      "destination_sha256": "c952567cbd2b573338278e20bcd7ef04ef6da0cf8fea0477a09df960f0a5f294"
+    },
+    "backend/studio/apps/media_rendering/transport/video_media_routes.py": {
+      "destination": "python/fpl_galgame/rendering/transport/video_media_routes.py",
+      "sha256": "00a1c7eaf6704a8fb4527de618e61e05dbc82eb45e7f0a49b31feadbb3bef9a1",
+      "destination_sha256": "8441f9b6ca6087a438b170b90ee034e3f6cb53ccc97fa7c56133057d515867ab"
+    },
+    "backend/studio/apps/media_rendering/use_cases/__init__.py": {
+      "destination": "python/fpl_galgame/rendering/use_cases/__init__.py",
+      "sha256": "50e34a29bf4656df686502a83092b6820d94b55f7c24001cacd864335a73a9e9",
+      "destination_sha256": "50e34a29bf4656df686502a83092b6820d94b55f7c24001cacd864335a73a9e9"
+    },
+    "backend/studio/apps/media_rendering/use_cases/read_media.py": {
+      "destination": "python/fpl_galgame/rendering/use_cases/read_media.py",
+      "sha256": "327f704c3c5bdb75bb3819befa431638e7cf32292500e519f6c6ddccb036b585",
+      "destination_sha256": "3ba5d5aa5e472580c9fe5d37c85c0c7c17b10cdc7324bbd3eeb71a4eff97c9c2"
+    },
+    "backend/studio/apps/media_rendering/video_audio.py": {
+      "destination": "python/fpl_galgame/rendering/video_audio.py",
+      "sha256": "67bbb6ec92d393f97b076b76db3d117a663724f6660fc30e6ec8d802975fbd75",
+      "destination_sha256": "88251d64ae7cdab2b6bc2e2ab094e4d2beff5f3a65f3fce32feea9edb7e7fa4b"
+    },
+    "backend/studio/apps/media_rendering/video_export_jobs.py": {
+      "destination": "python/fpl_galgame/rendering/video_export_jobs.py",
+      "sha256": "205428f88058f8d63bafc3a85644bec0fd67de7a82025c84c8826fd1ee32e17c",
+      "destination_sha256": "3e43210896d6c44f7a640ad6cbf3c9b2942cc250b9b994f0050bb9f35b6dc4b8"
+    },
+    "backend/studio/apps/media_rendering/video_export_variants.py": {
+      "destination": "python/fpl_galgame/rendering/video_export_variants.py",
+      "sha256": "4a0d27c2719b3894f7c07650d74d29f88427ec3753942c4844fec7ddfe9caa58",
+      "destination_sha256": "53f9d71055a36fafb12258ee614e0caa9ea9a56ac8f0ba1b97362211d1b636f0"
+    },
+    "backend/studio/apps/media_rendering/video_frames.py": {
+      "destination": "python/fpl_galgame/rendering/video_frames.py",
+      "sha256": "56e69279c69da17d80851ce2732643876cd223f02996956753b94bbc411819b1",
+      "destination_sha256": "6a5eb5bc16a2ec58119eb956f93d355a5d899d4c36ec39687a448ee67f1b4b0f"
+    },
+    "backend/studio/apps/media_rendering/video_media_jobs.py": {
+      "destination": "python/fpl_galgame/rendering/video_media_jobs.py",
+      "sha256": "1eff12dd04387c5a24afa71e0c0424c126ffe675b97f7afe7b5eb59ecb98d30d",
+      "destination_sha256": "59557fab5e44726cf677d8c1c112231e4fa558d51f774d2abfae831985e0e716"
+    },
+    "backend/studio/apps/media_rendering/video_originals.py": {
+      "destination": "python/fpl_galgame/rendering/video_originals.py",
+      "sha256": "624198949c6d41cf2620a1c6fc00aa98bf1af63f25cff6b98dfeaf4baec58727",
+      "destination_sha256": "fcb9c5286b97489bae174101ea8a9fdb5c16b59e5d3962cd5d942146ca29173e"
+    },
+    "backend/studio/apps/media_rendering/video_outputs.py": {
+      "destination": "python/fpl_galgame/rendering/video_outputs.py",
+      "sha256": "468b0cc81491b7ffd2881594ac7dec55a3987d15a7a21e2ef47f8f348c6751af",
+      "destination_sha256": "9d5276f2225d436d51b479e62fa9d8f621522bac870b6361570df64a10618210"
+    },
+    "backend/studio/apps/media_rendering/video_segment_work.py": {
+      "destination": "python/fpl_galgame/rendering/video_segment_work.py",
+      "sha256": "042bd0098d94e360409b7fc15b056e6a15720d3846bc65a040649ebe9aad5634",
+      "destination_sha256": "adb4640f5b6fe65ebef849ef0311a34f2d4c9fb68fc53715662b751721c1f3ed"
+    },
+    "backend/studio/apps/media_rendering/visual_grids.py": {
+      "destination": "python/fpl_galgame/rendering/visual_grids.py",
+      "sha256": "dbed84e9528337464d7923a1c002868df21a51af6da4737e88860925f6ed793c",
+      "destination_sha256": "41c3a56e2655b18190a91373acf5069a78c785d414ab99955350930c911bd4c5"
+    },
+    "backend/studio/apps/media_rendering/visual_samples.py": {
+      "destination": "python/fpl_galgame/rendering/visual_samples.py",
+      "sha256": "8515aa6991daf8cff55aa8e24e8f99c97b1e803cc1117ef193e8440fa3cef8d5",
+      "destination_sha256": "7bc685fae7be0a970aff7670ee99655d5980ca1d371ac8737e7c0d88089ee0c1"
+    },
+    "backend/studio/assembly/independent/asset_library/__init__.py": {
+      "destination": "python/fpl_galgame/assembly/media/__init__.py",
+      "sha256": "db358b8278a495033928c3aa326f4170f24e74c37bc20a0b61b7b9de54288d21",
+      "destination_sha256": "df0427b326f0cd5305946e2c026ab5dec542df2658e91b112eacd54b7a0a85b8"
+    },
+    "backend/studio/assembly/independent/asset_library/application.py": {
+      "destination": "python/fpl_galgame/assembly/media/application.py",
+      "sha256": "e7a52b4edc1c57ebc86c0463784d90d0dd3f8218359283d7f39803de6c1e08f8",
+      "destination_sha256": "82d952bae1b30eaee5d0416e51d12dbf56e476fa4e5744524836bba815182b15"
+    },
+    "backend/studio/assembly/independent/asset_references.py": {
+      "destination": "python/fpl_galgame/assembly/asset_references.py",
+      "sha256": "02d0a92f61e5f30c4033be7833cdc30714c17b0c4cffe5cb123ad2a816077e12",
+      "destination_sha256": "8027d837aa78b36be3685f061c4ced50544e2846a9b5f015d47bd601fe9ea5f5"
+    },
+    "backend/studio/assembly/independent/certified_project.py": {
+      "destination": "python/fpl_galgame/assembly/certified_project.py",
+      "sha256": "7e2be02779e8d6ebe7515d8a987061ae5f7416af613b8fa7f71a7e50500c2f56",
+      "destination_sha256": "e4b2bb151d71d46567a1732502773bb27a21daeca94686c8dfd04fa262653b94"
+    },
+    "backend/studio/assembly/independent/galgame_workshop/__init__.py": {
+      "destination": "python/fpl_galgame/assembly/application/__init__.py",
+      "sha256": "5427bd2e7bb6a75634fda13c537a156ea8cfd8efcb0906ae90bde1756bf12d1a",
+      "destination_sha256": "a2c951682a0a73579d70f29bb1a15b0022800f19058889667109f143afbeba03"
+    },
+    "backend/studio/assembly/independent/galgame_workshop/application.py": {
+      "destination": "python/fpl_galgame/assembly/application/application.py",
+      "sha256": "e3bbb06e2829b71c2a7629ddd4bc4927b9e6e06d07ee8e8742995e59a28035a0",
+      "destination_sha256": "ad9e60e82f3ed57b009c836ae38e7b48870af16ba2d219c10adb35c9a4c27eed"
+    },
+    "backend/studio/assembly/independent/media_rendering/__init__.py": {
+      "destination": "python/fpl_galgame/assembly/rendering/__init__.py",
+      "sha256": "fab4957d408bff401050ce0166493d256a52df7b540c9e5ab9e4da8376167f65",
+      "destination_sha256": "1334278072ae82dcead7ef4090127193db45a44d786d651a5225cfd4e79ebf0f"
+    },
+    "backend/studio/assembly/independent/media_rendering/application.py": {
+      "destination": "python/fpl_galgame/assembly/rendering/application.py",
+      "sha256": "adccc9f194be914873ff08707507a9329ac40b6574419a656e269b40544fc329",
+      "destination_sha256": "2af92fce082fcf8ed2805b3b1b4d0d0076be36874fd4a03b27ab26bdc3e803ad"
+    },
+    "backend/studio/assembly/independent/media_rendering/reads.py": {
+      "destination": "python/fpl_galgame/assembly/rendering/reads.py",
+      "sha256": "b92c2cc5195107ba3837497e65ed1a55a2f2a9c928321f0a6db7af29823ba75f",
+      "destination_sha256": "f731307ca75a100e034747bb3edca8bf9e129c9ca4ad2e14542f370b51638593"
+    },
+    "backend/studio/contracts/__init__.py": {
+      "destination": "python/fpl_galgame/contracts/__init__.py",
+      "sha256": "383d9dd9e24afe5a81eb90ff1539c780ff8dbe4894274af8a05e197659f69748",
+      "destination_sha256": "383d9dd9e24afe5a81eb90ff1539c780ff8dbe4894274af8a05e197659f69748"
+    },
+    "backend/studio/contracts/agent_runtime/__init__.py": {
+      "destination": "python/fpl_galgame/contracts/agent_runtime/__init__.py",
+      "sha256": "e007ff7364650938c86a3910c5f353a03325e5850bed39661e9fecae065bf331",
+      "destination_sha256": "d41000c0919a089ba1b09c7ca1b2b54b588a06dba23348646c531861f9515c4a"
+    },
+    "backend/studio/contracts/agent_runtime/catalog.py": {
+      "destination": "python/fpl_galgame/contracts/agent_runtime/catalog.py",
+      "sha256": "b347ce16652f25f690125a3fe37781a82d06f51ee9513cc0d2c3202986c6959a",
+      "destination_sha256": "d0ad0e64187eb131e1a3b0c2d9fc7d5501acd25e9d0e9ed9dfea9a153a646bd4"
+    },
+    "backend/studio/contracts/agent_runtime/definitions.py": {
+      "destination": "python/fpl_galgame/contracts/agent_runtime/definitions.py",
+      "sha256": "5f16d8b176b260cabe737d0aee3ef4daf37feae4b54f0a687d87f205b3edb640",
+      "destination_sha256": "8e038b81590e3904e6b3d1975e8d311f0d51c244e2d882e37e2657aaabc992c7"
+    },
+    "backend/studio/contracts/agent_runtime/identifiers.py": {
+      "destination": "python/fpl_galgame/contracts/agent_runtime/identifiers.py",
+      "sha256": "575db9ec440739bfab0c780bc88c3da8b16e2159b4b32e0c20680349224368b0",
+      "destination_sha256": "575db9ec440739bfab0c780bc88c3da8b16e2159b4b32e0c20680349224368b0"
+    },
+    "backend/studio/contracts/amadeus/__init__.py": {
+      "destination": "python/fpl_galgame/contracts/amadeus/__init__.py",
+      "sha256": "102c8c51eb1399203c0b544e1798ed21eb1efa7ee252ff5968a06c0a23c273e5",
+      "destination_sha256": "58b1cb9a26a5343413c21024563fd9ad30cc92f1d47962f621f58c99a6ecdb5d"
+    },
+    "backend/studio/contracts/amadeus/amadeus_native.py": {
+      "destination": "python/fpl_galgame/contracts/amadeus/amadeus_native.py",
+      "sha256": "371785231272e1b58ffd00347e5746e1c0cee46b5c8480b8e8a3992e5c12aaf7",
+      "destination_sha256": "36b519f884b332ae1f66317336454172f2f43f404ff1473616f97f172f1ad168"
+    },
+    "backend/studio/contracts/amadeus/amadeus_skills.py": {
+      "destination": "python/fpl_galgame/contracts/amadeus/amadeus_skills.py",
+      "sha256": "6b4ac2ca328f6cd3831ebdfc9ebfb892ee35cb0b455bf3f006456272cb4b73dc",
+      "destination_sha256": "b9f88d93dcb2926c5dc1b84de552014b09cdfc8f1ad444bc6c6105fb709b5743"
+    },
+    "backend/studio/contracts/amadeus/message_forks.py": {
+      "destination": "python/fpl_galgame/contracts/amadeus/message_forks.py",
+      "sha256": "51275394db49974b75dcaad4546f22f8011e53d43aeb0b4c0c5a08ffb90b76e2",
+      "destination_sha256": "51275394db49974b75dcaad4546f22f8011e53d43aeb0b4c0c5a08ffb90b76e2"
+    },
+    "backend/studio/contracts/asset_library/__init__.py": {
+      "destination": "python/fpl_galgame/contracts/asset_library/__init__.py",
+      "sha256": "383d9dd9e24afe5a81eb90ff1539c780ff8dbe4894274af8a05e197659f69748",
+      "destination_sha256": "383d9dd9e24afe5a81eb90ff1539c780ff8dbe4894274af8a05e197659f69748"
+    },
+    "backend/studio/contracts/asset_library/annotation.py": {
+      "destination": "python/fpl_galgame/contracts/asset_library/annotation.py",
+      "sha256": "eac86f77c4badf18133003abd7083103989261cb6785a70c470693ea34c22212",
+      "destination_sha256": "aa5c0ff3a660aaec74bb448ad16be5760f804f2ce80795fe43f87826eaa174fe"
+    },
+    "backend/studio/contracts/asset_library/content_identity.py": {
+      "destination": "python/fpl_galgame/contracts/asset_library/content_identity.py",
+      "sha256": "6b7f168059205229fa8ad2ffe8c1fcbbfec9c77cb45ea9cf4bb0d57e3c59675f",
+      "destination_sha256": "6b7f168059205229fa8ad2ffe8c1fcbbfec9c77cb45ea9cf4bb0d57e3c59675f"
+    },
+    "backend/studio/contracts/asset_library/descriptions.py": {
+      "destination": "python/fpl_galgame/contracts/asset_library/descriptions.py",
+      "sha256": "4126a9f7d745ddcbbabee89c9c07178e32d388622b6ee2721e64e4f59590489d",
+      "destination_sha256": "4126a9f7d745ddcbbabee89c9c07178e32d388622b6ee2721e64e4f59590489d"
+    },
+    "backend/studio/contracts/asset_library/errors.py": {
+      "destination": "python/fpl_galgame/contracts/asset_library/errors.py",
+      "sha256": "a93144394133fa93d17682a8d587cba590b8367977982d3ebf708b5c12d0dd74",
+      "destination_sha256": "a93144394133fa93d17682a8d587cba590b8367977982d3ebf708b5c12d0dd74"
+    },
+    "backend/studio/contracts/asset_library/file_types.py": {
+      "destination": "python/fpl_galgame/contracts/asset_library/file_types.py",
+      "sha256": "213c4c267794ec6220eaa1f484df55ef4d8901873d346495d69b4212f4f94656",
+      "destination_sha256": "213c4c267794ec6220eaa1f484df55ef4d8901873d346495d69b4212f4f94656"
+    },
+    "backend/studio/contracts/asset_library/files.py": {
+      "destination": "python/fpl_galgame/contracts/asset_library/files.py",
+      "sha256": "629121c80a83ea13055d9fb75614d0a80a6e9b16afb3d60a8d1ad5c59204f149",
+      "destination_sha256": "629121c80a83ea13055d9fb75614d0a80a6e9b16afb3d60a8d1ad5c59204f149"
+    },
+    "backend/studio/contracts/asset_library/incoming.py": {
+      "destination": "python/fpl_galgame/contracts/asset_library/incoming.py",
+      "sha256": "a5afcccb7de95066a5496d1a287cad53c05920ba9ea008b71bc032028e59c57c",
+      "destination_sha256": "a5afcccb7de95066a5496d1a287cad53c05920ba9ea008b71bc032028e59c57c"
+    },
+    "backend/studio/contracts/asset_library/media_content.py": {
+      "destination": "python/fpl_galgame/contracts/asset_library/media_content.py",
+      "sha256": "61b24938e3fdef256864dd6a4988a7b3768922b2fce48e4610224f84a1af08cc",
+      "destination_sha256": "61b24938e3fdef256864dd6a4988a7b3768922b2fce48e4610224f84a1af08cc"
+    },
+    "backend/studio/contracts/asset_library/project_snapshots.py": {
+      "destination": "python/fpl_galgame/contracts/asset_library/project_snapshots.py",
+      "sha256": "19a6216618c467f57aaa5c3bad0c5a54d1ff03f55c2063c253040c09afd86860",
+      "destination_sha256": "19a6216618c467f57aaa5c3bad0c5a54d1ff03f55c2063c253040c09afd86860"
+    },
+    "backend/studio/contracts/asset_library/references.py": {
+      "destination": "python/fpl_galgame/contracts/asset_library/references.py",
+      "sha256": "7ea628708044ff849b4230b39565ab3dcd79c1139f89e0064ffa1803448533dd",
+      "destination_sha256": "1abfaec451702a1d440dcb296992b01610533c53c3735e80e3bcbfe2059d6686"
+    },
+    "backend/studio/contracts/asset_library/retention_authority.py": {
+      "destination": "python/fpl_galgame/contracts/asset_library/retention_authority.py",
+      "sha256": "c7e2cd894322b2a731c022aecd641098d537c330d52ee39e6247176b541d70c6",
+      "destination_sha256": "102a37294bf535d5366a0a5711e26edf771bf643748d316b066dd46193619760"
+    },
+    "backend/studio/contracts/asset_library/reveal.py": {
+      "destination": "python/fpl_galgame/contracts/asset_library/reveal.py",
+      "sha256": "c1134e32003920af43c27a54d827acfc46269a52261a5051948ce7ce1cead2fb",
+      "destination_sha256": "c1134e32003920af43c27a54d827acfc46269a52261a5051948ce7ce1cead2fb"
+    },
+    "backend/studio/contracts/audio_annotation/__init__.py": {
+      "destination": "python/fpl_galgame/contracts/audio_annotation/__init__.py",
+      "sha256": "2b8504e066289cb3298f6c24e9a70dc5d9caaa1ee2d5a8a3550d24754a07645b",
+      "destination_sha256": "2b8504e066289cb3298f6c24e9a70dc5d9caaa1ee2d5a8a3550d24754a07645b"
+    },
+    "backend/studio/contracts/audio_annotation/identifiers.py": {
+      "destination": "python/fpl_galgame/contracts/audio_annotation/identifiers.py",
+      "sha256": "62293f64822b804ca9d47a2ffb3c024c1d3e6e358b49269f39b1c81549398858",
+      "destination_sha256": "62293f64822b804ca9d47a2ffb3c024c1d3e6e358b49269f39b1c81549398858"
+    },
+    "backend/studio/contracts/audio_annotation/task_sources.py": {
+      "destination": "python/fpl_galgame/contracts/audio_annotation/task_sources.py",
+      "sha256": "504a189530755995e8adf6ddc7373dee1b47be7d6009128dedf2e28cc57612f4",
+      "destination_sha256": "b70d35a86c2f10959bd860afcc765c9fb9400c4d5493ec155fde62e8e205fa86"
+    },
+    "backend/studio/contracts/creative_workshop/__init__.py": {
+      "destination": "python/fpl_galgame/contracts/creative_workshop/__init__.py",
+      "sha256": "e05cd81a4079acf6ece8298792246e554ba3cd5a60f9227d9d27887d0343f7b9",
+      "destination_sha256": "78b655deea9f9aadf1ccef04adaa94666c2bed1717320499884ef5bf8bc68bc0"
+    },
+    "backend/studio/contracts/creative_workshop/creative_preview.py": {
+      "destination": "python/fpl_galgame/contracts/creative_workshop/creative_preview.py",
+      "sha256": "8ff286eb32d2f67f6b451b4cc4ddb46228ba0c4d44d0888419d528f06fa9871c",
+      "destination_sha256": "1be8a267455ac902dd3eb9ec8f9a7e18d5326719a8b1c54cdf2dbdfb114e0d25"
+    },
+    "backend/studio/contracts/creative_workshop/creative_source_evidence.py": {
+      "destination": "python/fpl_galgame/contracts/creative_workshop/creative_source_evidence.py",
+      "sha256": "b090c35a17137da42cb8ae4e603c7333a0550e196a134ad0028ffe93e717d4cd",
+      "destination_sha256": "54787bb6d731f4cdcba0d4131f5d9f9505fa470813351417e3d94108d79353a8"
+    },
+    "backend/studio/contracts/creative_workshop/creative_stdio.py": {
+      "destination": "python/fpl_galgame/contracts/creative_workshop/creative_stdio.py",
+      "sha256": "b889ed2da5aed0ba76c5648523f244ad6ac07b4ae62c8e459301517e2419c6b2",
+      "destination_sha256": "b889ed2da5aed0ba76c5648523f244ad6ac07b4ae62c8e459301517e2419c6b2"
+    },
+    "backend/studio/contracts/galgame_workshop/__init__.py": {
+      "destination": "python/fpl_galgame/contracts/galgame_workshop/__init__.py",
+      "sha256": "5b5028d01bdfc896b8f1b0d115bf99693bec1f5db128afe8ae03ed91991dc547",
+      "destination_sha256": "b7dbde2214d0aecc6e7d7c28f9a0f47ccb45472afdb1f7e1077b483942b89ac1"
+    },
+    "backend/studio/contracts/galgame_workshop/galgame_annotation_source.py": {
+      "destination": "python/fpl_galgame/contracts/galgame_workshop/galgame_annotation_source.py",
+      "sha256": "ad6c64ed8c5aefbbaf8c05843e8223d1524343dc112e426776db853701e6776d",
+      "destination_sha256": "42d7873e9cc6b443d025a7bbbf4d78d175e275454abc7125f27b50ce46215d4d"
+    },
+    "backend/studio/contracts/galgame_workshop/galgame_asr.py": {
+      "destination": "python/fpl_galgame/contracts/galgame_workshop/galgame_asr.py",
+      "sha256": "3c277ddfaac7c9a4b939127abdf151699803f5f381aac116f379acfc7c39b235",
+      "destination_sha256": "cca22345ae215c7e96de0b2b4d61ff79901346ba6d136472ee707b30de7a0f9d"
+    },
+    "backend/studio/contracts/galgame_workshop/galgame_asr_execution.py": {
+      "destination": "python/fpl_galgame/contracts/galgame_workshop/galgame_asr_execution.py",
+      "sha256": "1f761fadded1808038827949c0ceaa2f7aab9348ebd37045674efb28ddc71c27",
+      "destination_sha256": "5fe3c9bcc676fc2ccf61f3f22095d30c10717faa1020781dd07ae06c6826e431"
+    },
+    "backend/studio/contracts/galgame_workshop/galgame_assets.py": {
+      "destination": "python/fpl_galgame/contracts/galgame_workshop/galgame_assets.py",
+      "sha256": "ddaad00e62d73caf74c69f62a3fc5fa9d587632d4ff080efc0376ac964651a5d",
+      "destination_sha256": "862fa9447d32d344cb9b039d837fdfbdbd9f6351fa5862b194eb44647a4ea9c0"
+    },
+    "backend/studio/contracts/galgame_workshop/galgame_exports.py": {
+      "destination": "python/fpl_galgame/contracts/galgame_workshop/galgame_exports.py",
+      "sha256": "51e46a102b4f7818d080805ef6fda49110595127968936a2f97f118f30dcd465",
+      "destination_sha256": "af7d630a9ed74b41cb13d376bd40464cea11b8f3b6eac13db74b10872359672d"
+    },
+    "backend/studio/contracts/galgame_workshop/galgame_frames.py": {
+      "destination": "python/fpl_galgame/contracts/galgame_workshop/galgame_frames.py",
+      "sha256": "b4d9628d5f60e57b894f2788a61a4dfb2e7718abee0fa903748ec9cf15a5271f",
+      "destination_sha256": "a637c151f1414f921d723c558d82023f21ddfa5834e8f1ce68b3051165b436f2"
+    },
+    "backend/studio/contracts/galgame_workshop/galgame_handoff.py": {
+      "destination": "python/fpl_galgame/contracts/galgame_workshop/galgame_handoff.py",
+      "sha256": "136bd262ae20ecbbf9007cab29769bd880726f9cf7dbe89cc8ed4eb6496ab9eb",
+      "destination_sha256": "64a428682a4e4e2e6454938f0e6ca7c6fed96f6a368cff6602a4bf82e49be3eb"
+    },
+    "backend/studio/contracts/galgame_workshop/galgame_migration.py": {
+      "destination": "python/fpl_galgame/contracts/galgame_workshop/galgame_migration.py",
+      "sha256": "18e95d45bdab92d4e2a10374eca615cf857e3994c69aedb031ca57f29115eef7",
+      "destination_sha256": "bf60a9d4549e8030e356e12c7c7afeb09c2512cd75879d52da7c7b414b463244"
+    },
+    "backend/studio/contracts/galgame_workshop/galgame_render.py": {
+      "destination": "python/fpl_galgame/contracts/galgame_workshop/galgame_render.py",
+      "sha256": "6e7ef1781f11496fc291b4a5c2ed52ad2e446184b3fb9c3afb8a68515f0c4f7c",
+      "destination_sha256": "8b3afb15f09181b7c6840a3386da8933f677e44f00b0e2f96d8194a3e8e09a87"
+    },
+    "backend/studio/contracts/galgame_workshop/galgame_snapshot.py": {
+      "destination": "python/fpl_galgame/contracts/galgame_workshop/galgame_snapshot.py",
+      "sha256": "ae09e26d52cf420adfdb8cc4f44d13078863a3ee998f49a733b19b6416c47ae4",
+      "destination_sha256": "6175340039e011650306d84db81b8645eea6ed4e5ece30237aeb7db042f2b775"
+    },
+    "backend/studio/contracts/galgame_workshop/galgame_upload.py": {
+      "destination": "python/fpl_galgame/contracts/galgame_workshop/galgame_upload.py",
+      "sha256": "2f2814a5c4d05f3c33dfa4cfde6ce8899ee397f012c0484fd398fd143046d9b1",
+      "destination_sha256": "8b1505954c55701782d7a5698054823a9c40093df15a6ee90c45dbb264204107"
+    },
+    "backend/studio/contracts/gateway/__init__.py": {
+      "destination": "python/fpl_galgame/contracts/gateway/__init__.py",
+      "sha256": "89e2be8aa29da0a63370727a6ed3c4c0385127b8c5e6663558daa8ff554074e2",
+      "destination_sha256": "2a004b6620a7fc1b269e2df1a39381dd003df01859382c4d97190040d39f7e08"
+    },
+    "backend/studio/contracts/gateway/automation_manifest.py": {
+      "destination": "python/fpl_galgame/contracts/gateway/automation_manifest.py",
+      "sha256": "8645f74a3582b183848de7463ef2e71710893d1f641b78a345de4e6ebfdcde41",
+      "destination_sha256": "8645f74a3582b183848de7463ef2e71710893d1f641b78a345de4e6ebfdcde41"
+    },
+    "backend/studio/contracts/gateway/catalog.py": {
+      "destination": "python/fpl_galgame/contracts/gateway/catalog.py",
+      "sha256": "fd167a1d35c2a1123de5d6ca46330a7d13bcb8d4d287cec20bd4d3029b8cfba6",
+      "destination_sha256": "fd167a1d35c2a1123de5d6ca46330a7d13bcb8d4d287cec20bd4d3029b8cfba6"
+    },
+    "backend/studio/contracts/gateway/protocol_hash.py": {
+      "destination": "python/fpl_galgame/contracts/gateway/protocol_hash.py",
+      "sha256": "ed523e818f8f2cf9d5e1338f13f66ce6ac7c4171df34f284691415b7bdf025f8",
+      "destination_sha256": "ed523e818f8f2cf9d5e1338f13f66ce6ac7c4171df34f284691415b7bdf025f8"
+    },
+    "backend/studio/contracts/gateway/resource_routes.py": {
+      "destination": "python/fpl_galgame/contracts/gateway/resource_routes.py",
+      "sha256": "2659555c71538806761007201bf26da4dd874bdd711fe98a1e4f70d63e80e3b5",
+      "destination_sha256": "2659555c71538806761007201bf26da4dd874bdd711fe98a1e4f70d63e80e3b5"
+    },
+    "backend/studio/contracts/gateway/service_status.py": {
+      "destination": "python/fpl_galgame/contracts/gateway/service_status.py",
+      "sha256": "37f054ffc28646a126f8c4b01523971856a56d47984105fc4c8384534520c564",
+      "destination_sha256": "7d0352a3f44ce02f058e3cce55bfa08874005c32771697a55f1f4eb4739c748c"
+    },
+    "backend/studio/contracts/identity/__init__.py": {
+      "destination": "python/fpl_galgame/contracts/identity/__init__.py",
+      "sha256": "3a1896611ddb9508ffed1d2920c7b5e6b762104aa913debf4f759330863412a9",
+      "destination_sha256": "712859ba250babaa4a8789d33e0ab1c6ff075222e70c10c831b90d72f991b055"
+    },
+    "backend/studio/contracts/identity/account_directory.py": {
+      "destination": "python/fpl_galgame/contracts/identity/account_directory.py",
+      "sha256": "a86516f871c5b2e4bf33e0a479c1a6795b09527d47bce36bd211ea70f9c543e6",
+      "destination_sha256": "a86516f871c5b2e4bf33e0a479c1a6795b09527d47bce36bd211ea70f9c543e6"
+    },
+    "backend/studio/contracts/identity/approved_operations.py": {
+      "destination": "python/fpl_galgame/contracts/identity/approved_operations.py",
+      "sha256": "7244e59864787322fd71d644f3ac205670957c73072347b21921f85876cc88df",
+      "destination_sha256": "7244e59864787322fd71d644f3ac205670957c73072347b21921f85876cc88df"
+    },
+    "backend/studio/contracts/identity/certification.py": {
+      "destination": "python/fpl_galgame/contracts/identity/certification.py",
+      "sha256": "9bc9a148667589802bb0230a9b683772622c11711e56b3f478aca18bfe4ccd9e",
+      "destination_sha256": "90f6cfbacef5909de09406028a31f59001687c2059159c3e618b4ff86a4e33b7"
+    },
+    "backend/studio/contracts/identity/claims.py": {
+      "destination": "python/fpl_galgame/contracts/identity/claims.py",
+      "sha256": "057b934b18cf907cee8b1e70364895ce6017d65e50af2ca81d735d321867c2f8",
+      "destination_sha256": "113b40cdb4f5d2e0322652e2a0de1be6fc9cf9fe4d5b547401ee1286e29e9a37"
+    },
+    "backend/studio/contracts/identity/cloud_authority.py": {
+      "destination": "python/fpl_galgame/contracts/identity/cloud_authority.py",
+      "sha256": "7c93722ba3c9f496552b9740ff1c570085221825cc7cf7b112368fdbaee860c7",
+      "destination_sha256": "09707536cace05a75225cce4ecb1ab9502f752a75fdc57245c34bbb4583b6876"
+    },
+    "backend/studio/contracts/identity/delegation.py": {
+      "destination": "python/fpl_galgame/contracts/identity/delegation.py",
+      "sha256": "d28b3a1a5ccf491cabeca139d3d4f5e8a7eadf4d30915acab7589e5a3aeedc18",
+      "destination_sha256": "9c3b5bea792e1e863a586071057d252f6c3e31b01711fcbb720521162a04508e"
+    },
+    "backend/studio/contracts/identity/errors.py": {
+      "destination": "python/fpl_galgame/contracts/identity/errors.py",
+      "sha256": "dc6ce27a1f0022ec4a5810837933bea8fcdcbaf65982e8b8f1585e685ed5a883",
+      "destination_sha256": "dc6ce27a1f0022ec4a5810837933bea8fcdcbaf65982e8b8f1585e685ed5a883"
+    },
+    "backend/studio/contracts/identity/happier.py": {
+      "destination": "python/fpl_galgame/contracts/identity/happier.py",
+      "sha256": "2088516513550c994f19ce01ad6f6e70376be233e95a834c5796f859c7258824",
+      "destination_sha256": "2088516513550c994f19ce01ad6f6e70376be233e95a834c5796f859c7258824"
+    },
+    "backend/studio/contracts/identity/permissions.py": {
+      "destination": "python/fpl_galgame/contracts/identity/permissions.py",
+      "sha256": "56864b08aa4c1d7ed83a5261347896323631e9397c5f603e24109d791c3725fa",
+      "destination_sha256": "56864b08aa4c1d7ed83a5261347896323631e9397c5f603e24109d791c3725fa"
+    },
+    "backend/studio/contracts/identity/principal.py": {
+      "destination": "python/fpl_galgame/contracts/identity/principal.py",
+      "sha256": "94c0512cfd8cb9fa0671a1f8c45dbf1d79ddcfb810293d3e7d9a1ec7a24430e3",
+      "destination_sha256": "96a7cd7aab0f4fe83be528f4d5c471455c8e05f8275c96172c3209825c3a8819"
+    },
+    "backend/studio/contracts/integrations/__init__.py": {
+      "destination": "python/fpl_galgame/contracts/integrations/__init__.py",
+      "sha256": "0ab302f1fcd8f304ba12b29c7a33799269c4af96d5d613b317dc3dab847fc5a8",
+      "destination_sha256": "477a92dec5248e83c2fa71982ce90c5a653571ab2e6d8cb7a918303cfae89efe"
+    },
+    "backend/studio/contracts/integrations/external_sync.py": {
+      "destination": "python/fpl_galgame/contracts/integrations/external_sync.py",
+      "sha256": "fac5f3c7260ee789d0f5782cbf9a5cd16d245838e08d05fe6d22642b9a20355b",
+      "destination_sha256": "583af306a4f09a46e33c6a6fb93f025e4ccae3bb63f1b3fd56089f4e52a44397"
+    },
+    "backend/studio/contracts/integrations/integration_intents.py": {
+      "destination": "python/fpl_galgame/contracts/integrations/integration_intents.py",
+      "sha256": "15d20c8186dd9187f562618200a55b07168b62ca387fede29e9955200d9f8d73",
+      "destination_sha256": "55c974788da8ff685b93c472a28d61451ea092c3c50c4ed8282a49e1dafbd986"
+    },
+    "backend/studio/contracts/management/__init__.py": {
+      "destination": "python/fpl_galgame/contracts/management/__init__.py",
+      "sha256": "e30e62729d871f251e8354975aa97c255d8a97b518cda5a51192852806783e2e",
+      "destination_sha256": "fcf71eb267dbbb91aa4dd0731f016d8cf869d2cf9c5bf59f900c3c0f1f537016"
+    },
+    "backend/studio/contracts/management/migration_batches.py": {
+      "destination": "python/fpl_galgame/contracts/management/migration_batches.py",
+      "sha256": "52e5790307e9681b0e38aa8ff887db11dd28768a9b91334bbb8249a443a3878d",
+      "destination_sha256": "52e5790307e9681b0e38aa8ff887db11dd28768a9b91334bbb8249a443a3878d"
+    },
+    "backend/studio/contracts/management/project_history.py": {
+      "destination": "python/fpl_galgame/contracts/management/project_history.py",
+      "sha256": "e22bea6cb567fcad34623a3d3ac2541805da31e94453a3b48d43ba8958e0fab2",
+      "destination_sha256": "16b1198d1cb54af074955f55bbcfd1c59e14f89e6447b97fa9e36b3748e51b40"
+    },
+    "backend/studio/contracts/media_rendering/__init__.py": {
+      "destination": "python/fpl_galgame/contracts/media_rendering/__init__.py",
+      "sha256": "92112fbc78eab82e1ea12f3e48f5db8bb98503e1303692de7ac38d65116f9a54",
+      "destination_sha256": "4c36506033f45ea3a3377636ee76a43e6534e32dc3769354b62aef1c6e283b19"
+    },
+    "backend/studio/contracts/media_rendering/image_crop.py": {
+      "destination": "python/fpl_galgame/contracts/media_rendering/image_crop.py",
+      "sha256": "e1a81a5a8ed9366f3c64b6f248cea89241ed6890928362a68c73e205b62688cd",
+      "destination_sha256": "e1a81a5a8ed9366f3c64b6f248cea89241ed6890928362a68c73e205b62688cd"
+    },
+    "backend/studio/contracts/media_rendering/media_info.py": {
+      "destination": "python/fpl_galgame/contracts/media_rendering/media_info.py",
+      "sha256": "afebb891c150b22b246c82f58100d1035b5ae6a9f9b32600e1b200c5dc415a3a",
+      "destination_sha256": "afebb891c150b22b246c82f58100d1035b5ae6a9f9b32600e1b200c5dc415a3a"
+    },
+    "backend/studio/contracts/media_rendering/output.py": {
+      "destination": "python/fpl_galgame/contracts/media_rendering/output.py",
+      "sha256": "dbcdbd75bb2047ca1417fd61f77d14c79c46b774975fadf535a90025bb7ed7c7",
+      "destination_sha256": "dbcdbd75bb2047ca1417fd61f77d14c79c46b774975fadf535a90025bb7ed7c7"
+    },
+    "backend/studio/contracts/media_rendering/output_formats.py": {
+      "destination": "python/fpl_galgame/contracts/media_rendering/output_formats.py",
+      "sha256": "d3c0ee6a8cb70ab049ab7953a0972cb9e0ca9e1271c13e4cc10647d7cddd49d8",
+      "destination_sha256": "d3c0ee6a8cb70ab049ab7953a0972cb9e0ca9e1271c13e4cc10647d7cddd49d8"
+    },
+    "backend/studio/contracts/media_rendering/video_frames.py": {
+      "destination": "python/fpl_galgame/contracts/media_rendering/video_frames.py",
+      "sha256": "33370a4e5dd6e1720e161f642f4106cbb50e99f00ade41e200be7ebce728d463",
+      "destination_sha256": "33370a4e5dd6e1720e161f642f4106cbb50e99f00ade41e200be7ebce728d463"
+    },
+    "backend/studio/contracts/model_service/__init__.py": {
+      "destination": "python/fpl_galgame/contracts/model_service/__init__.py",
+      "sha256": "383d9dd9e24afe5a81eb90ff1539c780ff8dbe4894274af8a05e197659f69748",
+      "destination_sha256": "383d9dd9e24afe5a81eb90ff1539c780ff8dbe4894274af8a05e197659f69748"
+    },
+    "backend/studio/contracts/model_service/annotation.py": {
+      "destination": "python/fpl_galgame/contracts/model_service/annotation.py",
+      "sha256": "33a836f7ad6be0b850d3acf07f5f6b65a341d214a4ab0f9ad354dea02114568d",
+      "destination_sha256": "73611fe0201da5180a00428878a98965ba9ddcd04706c6d595aaf9459e42194d"
+    },
+    "backend/studio/contracts/motion_compositor/__init__.py": {
+      "destination": "python/fpl_galgame/contracts/motion_compositor/__init__.py",
+      "sha256": "2fee8716a73e1d3f8408de0360654eef3d0e452258b742862dc2c60dcc1fe6a3",
+      "destination_sha256": "ac2225f46bcab200cdab8138c78c832aeb278278e93f63438c465d945b6e23bf"
+    },
+    "backend/studio/contracts/motion_compositor/document.py": {
+      "destination": "python/fpl_galgame/contracts/motion_compositor/document.py",
+      "sha256": "739bfdcc00f0661495320b7cd69769ea21b136f79fcefd353ff92f84927abc89",
+      "destination_sha256": "739bfdcc00f0661495320b7cd69769ea21b136f79fcefd353ff92f84927abc89"
+    },
+    "backend/studio/contracts/motion_compositor/motion_assets.py": {
+      "destination": "python/fpl_galgame/contracts/motion_compositor/motion_assets.py",
+      "sha256": "96df75efe0138f1552c4b035089ef71a551cb4d9adbb36a5066e5490051dfe6a",
+      "destination_sha256": "d2a8a0580b0269266faf177c7cd631d98f16529de1d794d17d385bfa1c8866f2"
+    },
+    "backend/studio/contracts/motion_compositor/motion_exports.py": {
+      "destination": "python/fpl_galgame/contracts/motion_compositor/motion_exports.py",
+      "sha256": "63b229778cb49e274f9f734a959ce8f92d5109b4a50ea11127f096b0d3397b3d",
+      "destination_sha256": "a21df03874fff04757abd575885bd8eebf720b00406239c40a948e6c95fa0241"
+    },
+    "backend/studio/contracts/motion_compositor/motion_preview.py": {
+      "destination": "python/fpl_galgame/contracts/motion_compositor/motion_preview.py",
+      "sha256": "22c82f3db2df195fe6f071156cd376598ad499927092995821774b557b3943b9",
+      "destination_sha256": "9316b3833f6ba2ed1695a5735165b2251f02673acbe29e25a86182a670ed3b67"
+    },
+    "backend/studio/contracts/motion_compositor/motion_snapshot.py": {
+      "destination": "python/fpl_galgame/contracts/motion_compositor/motion_snapshot.py",
+      "sha256": "d6308b220ff0ee38cfaa0a8a79f66e4c825842e546088131ff1151f50a9387d0",
+      "destination_sha256": "67dec6b78b004a3872efdfe7582742d95a2c048cb4427f59c2699102d7029dad"
+    },
+    "backend/studio/contracts/presentation_workshop/__init__.py": {
+      "destination": "python/fpl_galgame/contracts/presentation_workshop/__init__.py",
+      "sha256": "7c50580475040c8c74e91cc0016490a22d45199b22586a183570068175868210",
+      "destination_sha256": "d297d05f2ed8506e4957ac644bb5312edd6a5339078bdeee5f14e279ffa24a88"
+    },
+    "backend/studio/contracts/presentation_workshop/presentation_archives.py": {
+      "destination": "python/fpl_galgame/contracts/presentation_workshop/presentation_archives.py",
+      "sha256": "a443f5d52fc86038a173017e7c808bb6175364092a4ee59a7b6892225d89701c",
+      "destination_sha256": "9f60c637a11b285a237f87f8fe9021823d4549e1ab9361ab3bb676c1994d2cd6"
+    },
+    "backend/studio/contracts/presentation_workshop/presentation_assets.py": {
+      "destination": "python/fpl_galgame/contracts/presentation_workshop/presentation_assets.py",
+      "sha256": "bde5dd69c416340b8771efcb574c0d09b587bf4770eee8e6a0756379773067ac",
+      "destination_sha256": "2d6fa84c808823ed1129111f4e6bf1444043b96615b2eb348d098c6907bec315"
+    },
+    "backend/studio/contracts/remote_desktop/__init__.py": {
+      "destination": "python/fpl_galgame/contracts/remote_desktop/__init__.py",
+      "sha256": "903ca3ab47c451bd8558d37de85af317ae1ac456df421457b07b5a565a1de731",
+      "destination_sha256": "2652be7413e92fa22d8d3223a9449cd44beae8e404f3edb852d8bc157b017a23"
+    },
+    "backend/studio/contracts/remote_desktop/apps.py": {
+      "destination": "python/fpl_galgame/contracts/remote_desktop/apps.py",
+      "sha256": "990754dd6696f1b613fcab226465f242e7f776d89c259cbac412afcd1829a2b2",
+      "destination_sha256": "990754dd6696f1b613fcab226465f242e7f776d89c259cbac412afcd1829a2b2"
+    },
+    "backend/studio/contracts/remote_desktop/setup.py": {
+      "destination": "python/fpl_galgame/contracts/remote_desktop/setup.py",
+      "sha256": "f05577c8d34125969b76d8bf6a9aec6144918a992408290a65bdd17722688306",
+      "destination_sha256": "f05577c8d34125969b76d8bf6a9aec6144918a992408290a65bdd17722688306"
+    },
+    "backend/studio/contracts/thought_workshop/__init__.py": {
+      "destination": "python/fpl_galgame/contracts/thought_workshop/__init__.py",
+      "sha256": "ffff29f0953df9f4eba22a0202063271d37d3ca664d2c31cca752f27b157e5e3",
+      "destination_sha256": "2ca5d6cc0bdaab43b803eb48b8d27fbd71cdc5b2265326dd69280fec0cf25717"
+    },
+    "backend/studio/contracts/thought_workshop/community_assets.py": {
+      "destination": "python/fpl_galgame/contracts/thought_workshop/community_assets.py",
+      "sha256": "29bee71274d7fe819a85f6b0608ba2cc5dcdcc68c3b7650f1ac7b08acc0b8c39",
+      "destination_sha256": "17548962db3491d1fd983f3e0282329ba195ef94120370bffa34ab2a74149e5f"
+    },
+    "backend/studio/contracts/thought_workshop/community_uploads.py": {
+      "destination": "python/fpl_galgame/contracts/thought_workshop/community_uploads.py",
+      "sha256": "a5273be7a2aa3020a6eda5e2bf1d2aab81b8d0b965f363ae5b1124a739ceffad",
+      "destination_sha256": "f3f99be6665f50d9c885a1a4514e5fb59d2a674f2ee0069a987b39d098c12bae"
+    },
+    "backend/studio/contracts/thought_workshop/thought_archives.py": {
+      "destination": "python/fpl_galgame/contracts/thought_workshop/thought_archives.py",
+      "sha256": "aea02174bd8422c4919d95bb3c7b905ebaecb8c021a89cfea41847edb550fc1a",
+      "destination_sha256": "ea310e2f5cd6c450df82e83347b9fd6dfa9abbcd8a33f6adbf3689d819be53ed"
+    },
+    "backend/studio/contracts/thought_workshop/thought_assets.py": {
+      "destination": "python/fpl_galgame/contracts/thought_workshop/thought_assets.py",
+      "sha256": "82e182a6d45d8ff8242e6f11c1c9581c768e029d2818b19e010379bd66ad3e33",
+      "destination_sha256": "a25c33eda051d2146d8a1600e24d1faf3d27ed116fcb26c73bcc55360dd961e6"
+    },
+    "backend/studio/contracts/thought_workshop/thought_uploads.py": {
+      "destination": "python/fpl_galgame/contracts/thought_workshop/thought_uploads.py",
+      "sha256": "d0b6d37a034ce8225c70fc7e7fa86d9a7727ddf5f481c1e10f80cffdd4e976c6",
+      "destination_sha256": "d0b6d37a034ce8225c70fc7e7fa86d9a7727ddf5f481c1e10f80cffdd4e976c6"
+    },
+    "backend/studio/contracts/thought_workshop/writing.py": {
+      "destination": "python/fpl_galgame/contracts/thought_workshop/writing.py",
+      "sha256": "8db827adc029baea8ce7203cfb24656f05ee5b3381f1b63f42adf90d6b1967e8",
+      "destination_sha256": "8db827adc029baea8ce7203cfb24656f05ee5b3381f1b63f42adf90d6b1967e8"
+    },
+    "backend/studio/contracts/tools/__init__.py": {
+      "destination": "python/fpl_galgame/contracts/tools/__init__.py",
+      "sha256": "fa36693fc770e89ee174d1af7d2b6a699cc9c1d19fc4691ab9ae40604ff2470b",
+      "destination_sha256": "a8b333c1ff480668a65c75cdef26fa89bac75b4e551b6db201597a827f89de4d"
+    },
+    "backend/studio/contracts/tools/tools_video.py": {
+      "destination": "python/fpl_galgame/contracts/tools/tools_video.py",
+      "sha256": "262eaae696fb3b1e600b14f5bb3f769ac4c35b507bdd19778ee407f94d442f3f",
+      "destination_sha256": "49c8df0eeab4999011fc8ca94295a12cb924a33602d845a011e19cfcba8cf1af"
+    },
+    "backend/studio/contracts/tools/tools_video_library.py": {
+      "destination": "python/fpl_galgame/contracts/tools/tools_video_library.py",
+      "sha256": "6530b646be2e79295918a0c7bd0cd46398993b909a73effdc7f9ef59d1925abe",
+      "destination_sha256": "aff0e4c3e378503331b07a31d4257b8bb0266cfddde0aa20b9d49178463608c3"
+    },
+    "backend/studio/contracts/video_editor/__init__.py": {
+      "destination": "python/fpl_galgame/contracts/video_editor/__init__.py",
+      "sha256": "738cc2f2dd34c133de6e89ad23554651af8da91078cbb8b6a46c1b510951174b",
+      "destination_sha256": "3ad7bb6653f9f71823a114a89e2245279cc3f4b0b4c27b9f2044d8fe23540946"
+    },
+    "backend/studio/contracts/video_editor/audio_seam_results.py": {
+      "destination": "python/fpl_galgame/contracts/video_editor/audio_seam_results.py",
+      "sha256": "3fddd0af7bc3ce9993559542debbcdb27dc3f83e064fb1d7750ea9d30460743b",
+      "destination_sha256": "3fddd0af7bc3ce9993559542debbcdb27dc3f83e064fb1d7750ea9d30460743b"
+    },
+    "backend/studio/contracts/video_editor/timeline_document.py": {
+      "destination": "python/fpl_galgame/contracts/video_editor/timeline_document.py",
+      "sha256": "0d31ebdcf21cbc2f5b3ff4b61fa000b4f852c16c6ad2c5d1a694bd3dcca8f6fb",
+      "destination_sha256": "0d31ebdcf21cbc2f5b3ff4b61fa000b4f852c16c6ad2c5d1a694bd3dcca8f6fb"
+    },
+    "backend/studio/contracts/video_editor/video_assets.py": {
+      "destination": "python/fpl_galgame/contracts/video_editor/video_assets.py",
+      "sha256": "3de342d0527d13730e3c6a0ba7adcde01b8b2a0e5f1f22b7f03015529bdd150e",
+      "destination_sha256": "3f8c0527e83e8193dc38f672d6a5defca71e42d8a39d5ff4bce510f9b0da9a5d"
+    },
+    "backend/studio/contracts/video_editor/video_audio.py": {
+      "destination": "python/fpl_galgame/contracts/video_editor/video_audio.py",
+      "sha256": "4f9da9ff6fa87c6f6054a563daa6e3b9fe66528822cc81c7b25f85749afc2711",
+      "destination_sha256": "8a24cddf7b238b1a9b9311f95201493842615c001ced654b8aa922a051cc7bab"
+    },
+    "backend/studio/contracts/video_editor/video_exports.py": {
+      "destination": "python/fpl_galgame/contracts/video_editor/video_exports.py",
+      "sha256": "031016edcc69d8ff219bdac2d5f07b30c1d0362ceb5c5294cd121effb739942f",
+      "destination_sha256": "b2bdb3a0aafe4091096d63c0430ca88ad80b8303e2a95e2e69d14b552b882685"
+    },
+    "backend/studio/contracts/video_editor/video_frames.py": {
+      "destination": "python/fpl_galgame/contracts/video_editor/video_frames.py",
+      "sha256": "93ff9ebc31030d7a499abd611ca7acb6bc0b92e6e2ab28f8f382c70692749673",
+      "destination_sha256": "76cfda9dd3c94ca314f918c0310b59e37be96eac934f16844d1f83e7f8153d88"
+    },
+    "backend/studio/contracts/video_editor/video_handoff.py": {
+      "destination": "python/fpl_galgame/contracts/video_editor/video_handoff.py",
+      "sha256": "f630073fda313ea28735e2ceac23387e97bb336bde7621a1e7ed49bd2d64a066",
+      "destination_sha256": "c59245e01210e04cc61c5767fffafc8b06b5c4fea152e65fe938c2a26aee7b50"
+    },
+    "backend/studio/contracts/video_editor/video_processing.py": {
+      "destination": "python/fpl_galgame/contracts/video_editor/video_processing.py",
+      "sha256": "5390db1da3acdf6efabb507c7e4e58576f8124bf4c32905a743f1b37e14b9e2a",
+      "destination_sha256": "be416e0d168772656e3e091b8cf5221c614df718db554a6e40a5dc8153cc5864"
+    },
+    "backend/studio/contracts/video_editor/video_segment_handoff.py": {
+      "destination": "python/fpl_galgame/contracts/video_editor/video_segment_handoff.py",
+      "sha256": "0ee06bb72b05282ebd084a8d5b8eb56a33d18af6d07e5855932ce07c2b2aeb38",
+      "destination_sha256": "e4e2aaee68e602dbb1674f002698d5f328055c2c1672259b5297479f0a50e283"
+    },
+    "backend/studio/contracts/video_editor/video_segments.py": {
+      "destination": "python/fpl_galgame/contracts/video_editor/video_segments.py",
+      "sha256": "6eeaf521fbc03cd1edf70a8ebd3bf59dadcb912f1f13202a7ae4069461c0119b",
+      "destination_sha256": "1f376c7e81813131b762001ff0c5c87d8674aacee0cd4b25fe188ba7a65dc7b2"
+    },
+    "backend/studio/contracts/video_editor/video_snapshot.py": {
+      "destination": "python/fpl_galgame/contracts/video_editor/video_snapshot.py",
+      "sha256": "4eb220b70367f7c812eb475a780a17b140d726ee351cf2fd0dc110a90b18b690",
+      "destination_sha256": "49763adc53f5d0bab8543d7bcf887664a4a812fb290ec17ce0947e4a89c67caa"
+    },
+    "backend/studio/contracts/visual_workshop/__init__.py": {
+      "destination": "python/fpl_galgame/contracts/visual_workshop/__init__.py",
+      "sha256": "8717c769b96d3b2b0eaa72d1381849358d073636d1abed9040cab462fdde797e",
+      "destination_sha256": "6743da19f49ab3c73c35ac3d77b42d2778597b27a27de5ef89ef37b0074c783b"
+    },
+    "backend/studio/contracts/visual_workshop/visual_acceptance_assets.py": {
+      "destination": "python/fpl_galgame/contracts/visual_workshop/visual_acceptance_assets.py",
+      "sha256": "472f3ee255359c413f29ca4a660be70d0051bda1a3e32930646a93d8c4e36864",
+      "destination_sha256": "29405c2c64fdea42fbe6c9c35dc1755e65eb5565e79d39fe0cec1f326e6b6a14"
+    },
+    "backend/studio/contracts/visual_workshop/visual_agent_report.py": {
+      "destination": "python/fpl_galgame/contracts/visual_workshop/visual_agent_report.py",
+      "sha256": "ac49c92d80930f34147a72ae0e6df12c336ffa195d8006960cc7bc26a1f134f9",
+      "destination_sha256": "ac49c92d80930f34147a72ae0e6df12c336ffa195d8006960cc7bc26a1f134f9"
+    },
+    "backend/studio/contracts/visual_workshop/visual_agent_review.py": {
+      "destination": "python/fpl_galgame/contracts/visual_workshop/visual_agent_review.py",
+      "sha256": "7d27a2ee8fd4f538755597f05a0dd905ae77be9cd83c515d2eb03f8d468dce99",
+      "destination_sha256": "61e32aa3384d9a60c7f5c3163bf1e4481ad0733f957e8037b04e4ce39bec4191"
+    },
+    "backend/studio/contracts/visual_workshop/visual_catalog.py": {
+      "destination": "python/fpl_galgame/contracts/visual_workshop/visual_catalog.py",
+      "sha256": "e1f9193ac7497d7ad314b4b0fc45f8c458a8d98dccb947c7b4af151f5d12e646",
+      "destination_sha256": "3098f24794ef7d4fcb4d750a14b9ba755776f28e5a23a8f29c423316f19b2f85"
+    },
+    "backend/studio/contracts/visual_workshop/visual_composition.py": {
+      "destination": "python/fpl_galgame/contracts/visual_workshop/visual_composition.py",
+      "sha256": "076941f79b9a38b15e1e6762aaaf5e97cf10f077b83b755917c460b4e1c4d117",
+      "destination_sha256": "e4d1a75c7214f83e26947f5d83b937706d92865bc882d507ca1b95d36c6df454"
+    },
+    "backend/studio/contracts/visual_workshop/visual_generation.py": {
+      "destination": "python/fpl_galgame/contracts/visual_workshop/visual_generation.py",
+      "sha256": "1c80219ab11e64431ecc98a106509a4c03572877c9937b19e519e3c68e0dce3b",
+      "destination_sha256": "a32534acd7b46e8b963c7500a99683480604e94b4dee00d7324beff65efed622"
+    },
+    "backend/studio/contracts/visual_workshop/visual_generation_approval.py": {
+      "destination": "python/fpl_galgame/contracts/visual_workshop/visual_generation_approval.py",
+      "sha256": "2a295b7b1ca0113b8ad456868ca5f8f91eae9a547b359b9904dc2bec24eac06f",
+      "destination_sha256": "4f64127eab4b4d0eedec47ba8502722049cc2d9d2be43c843eef46bc3b499380"
+    },
+    "backend/studio/contracts/visual_workshop/visual_paths.py": {
+      "destination": "python/fpl_galgame/contracts/visual_workshop/visual_paths.py",
+      "sha256": "2fd7d8da84a8520dd2fc30fb135644cb4eddf6f41fd2395bad5ea518e53ef6be",
+      "destination_sha256": "1c3e1801671ae51dc4d1da293de1e19f4ef9caf15d44b5dd035b357488f3f20a"
+    },
+    "backend/studio/contracts/visual_workshop/visual_review.py": {
+      "destination": "python/fpl_galgame/contracts/visual_workshop/visual_review.py",
+      "sha256": "568b0a9737e07107b3675f33aa77bf9579511a7229e84b195ff8241bd695facf",
+      "destination_sha256": "a8681e36630463761f187737ccdf226da915a92c43f37cf2f26290eeb4c28ba1"
+    },
+    "backend/studio/contracts/visual_workshop/visual_samples.py": {
+      "destination": "python/fpl_galgame/contracts/visual_workshop/visual_samples.py",
+      "sha256": "ff1ddf82fd558305c1824d8a2c57672e37687e666e65b42ef4996db96a649668",
+      "destination_sha256": "1bf4b13d395be38cedb310059d864881dfba66edc5b3196deff5065375013666"
+    },
+    "backend/studio/contracts/visual_workshop/visual_snapshot.py": {
+      "destination": "python/fpl_galgame/contracts/visual_workshop/visual_snapshot.py",
+      "sha256": "6db1e34a3b9823823518b5e26c50c2547f8bef70505ac18c46ec3b4b02058131",
+      "destination_sha256": "28287ecb0a57d10f0971b9367605026ea3f0e3e3beec9c8ceeecc58cbf1f3b39"
+    },
+    "backend/studio/contracts/visual_workshop/visual_upload.py": {
+      "destination": "python/fpl_galgame/contracts/visual_workshop/visual_upload.py",
+      "sha256": "f8af369299b5813e1e19f07c1e05508b3330884fb743155cba5f0614229feba4",
+      "destination_sha256": "1f475d3905c31c44388d5ba1ee0c267d207f3d78ae2a270d69c9befaf4f36057"
+    },
+    "backend/studio/runtime/__init__.py": {
+      "destination": "python/fpl_galgame/runtime/__init__.py",
+      "sha256": "bd03cc7972a91586ec583399cdf43c4bf9e50c3ba1c67bb6f203244f60b4d18a",
+      "destination_sha256": "bd03cc7972a91586ec583399cdf43c4bf9e50c3ba1c67bb6f203244f60b4d18a"
+    },
+    "backend/studio/runtime/database/__init__.py": {
+      "destination": "python/fpl_galgame/runtime/database/__init__.py",
+      "sha256": "0aa41f99b54ac81d4265478eac1cb7f175e8aa25951a7f892e10bdb095851102",
+      "destination_sha256": "2d4bc7540b59f720c8f4a51167d08a1db3ea916069fc62ae3324a8fb7e62b8c1"
+    },
+    "backend/studio/runtime/database/edit_receipt_migration.py": {
+      "destination": "python/fpl_galgame/runtime/database/edit_receipt_migration.py",
+      "sha256": "3dfae7e2d4e3eb11543ddf96d900a3084a2a421d406262032e023365c95c66ae",
+      "destination_sha256": "7ee210e329463546b8e2aa14d48f3415890e8377b0667bdc427a533ae8516f68"
+    },
+    "backend/studio/runtime/database/migration_apps.py": {
+      "destination": "python/fpl_galgame/runtime/database/migration_apps.py",
+      "sha256": "3f2430dc29288f944b3d1636b2841140686832d16d6a2e7257ee47333023068d",
+      "destination_sha256": "483648259bf75de3c16af8b59d04638262352094f688d293a57e62909d6f9f27"
+    },
+    "backend/studio/runtime/database/migration_receipts.py": {
+      "destination": "python/fpl_galgame/runtime/database/migration_receipts.py",
+      "sha256": "c0eb9c8920471b163fd9ee59871d70f1616d581bfe095a1597ce32abc35609e1",
+      "destination_sha256": "01461e3798e5f0b1d3bc5b35e0226420d02e9f1643eaeab5b4ca4a73e80101a6"
+    },
+    "backend/studio/runtime/database/migrations.py": {
+      "destination": "python/fpl_galgame/runtime/database/migrations.py",
+      "sha256": "18fecf8f737ded9504ae2cecfc71fdf212ff91d06bd845de36ac45cea9bb4c66",
+      "destination_sha256": "18fecf8f737ded9504ae2cecfc71fdf212ff91d06bd845de36ac45cea9bb4c66"
+    },
+    "backend/studio/runtime/database/operation_receipts.py": {
+      "destination": "python/fpl_galgame/runtime/database/operation_receipts.py",
+      "sha256": "7499eeb218c694139a8d593a0a107f5bf996b3542435931a9e1f0817f2cbe9e9",
+      "destination_sha256": "96b1927b568b53a16596862b19f9f7a5c9ed7b9ea276c656e446445abb9bc155"
+    },
+    "backend/studio/runtime/database/orm_base.py": {
+      "destination": "python/fpl_galgame/runtime/database/orm_base.py",
+      "sha256": "3f96db38f573be9ac05af98452c81f75339b92193cb9aeb5fa8ad132e8d8fc4f",
+      "destination_sha256": "3f96db38f573be9ac05af98452c81f75339b92193cb9aeb5fa8ad132e8d8fc4f"
+    },
+    "backend/studio/runtime/database/project_history_migration.py": {
+      "destination": "python/fpl_galgame/runtime/database/project_history_migration.py",
+      "sha256": "57a015527e7a7100cf6d0721b514f3e4126b6b67157eced097de1681d69879cc",
+      "destination_sha256": "456afc50acd0555e3b18d3367fbef7c4b00ee8e79b49ece7496199c198125929"
+    },
+    "backend/studio/runtime/database/project_operations.py": {
+      "destination": "python/fpl_galgame/runtime/database/project_operations.py",
+      "sha256": "fd8f701ab6fb4b0f00fc6aac17540495a0d5fa859b3972fbd4a376f5b0dd0f4b",
+      "destination_sha256": "7dc5d71700e4452dfdf0d78821632ee7dfa669f97b7f8065f74c5c64ddaeaa74"
+    },
+    "backend/studio/runtime/database/project_records.py": {
+      "destination": "python/fpl_galgame/runtime/database/project_records.py",
+      "sha256": "95af8c34c2fe7ac084a96f2af875fdd2c5e4acb81f0e803e699282fb2e33e2c8",
+      "destination_sha256": "a62fe1df43d60d9ae6a94a5f4ba0b6dbb0c8b70ee96bcc39dc519ed74a38a80e"
+    },
+    "backend/studio/runtime/database/sessions.py": {
+      "destination": "python/fpl_galgame/runtime/database/sessions.py",
+      "sha256": "d4727d40d7ff7594a180db52432f2aa2daafef0e7a1497d60330ccdde2a687be",
+      "destination_sha256": "a01105fd135f88e292cc1b0b325b6f99708716a145204280b66c6008a1a87e8c"
+    },
+    "backend/studio/runtime/entity_edits.py": {
+      "destination": "python/fpl_galgame/runtime/entity_edits.py",
+      "sha256": "ff8269c5f89ed3d205cfff7a7f0c5cb4b6b12c15c1b18b19102ae49b18221e55",
+      "destination_sha256": "3d3c5ca29ded3cb5a53dc6032c821d9c1e18bd39bcb0a24219fd94acbc4b3e1d"
+    },
+    "backend/studio/runtime/files/__init__.py": {
+      "destination": "python/fpl_galgame/runtime/files/__init__.py",
+      "sha256": "b40290c82695f588e6e10e0bd62b3926a2207423cd2c64ee28844ceeeeb908c2",
+      "destination_sha256": "1d9184d28355ec1d9f7c9b37d83bb4e666ffa25ee15cb5256d72b42c2bd3ab55"
+    },
+    "backend/studio/runtime/files/borrowed_media.py": {
+      "destination": "python/fpl_galgame/runtime/files/borrowed_media.py",
+      "sha256": "a132d52ffb870c8340bbcaed37259df5de40aa91aa15f47dd6d8e3f2ca8daae1",
+      "destination_sha256": "c352224dc3c1c3e70f7dbb7e60d62807760f9e9e2db1d69429b99bb61f7f76f7"
+    },
+    "backend/studio/runtime/files/content_types.py": {
+      "destination": "python/fpl_galgame/runtime/files/content_types.py",
+      "sha256": "92c32ed680c12ac40e35066a53502235a251bd4bc3f53e3aeacb686b1ec9c972",
+      "destination_sha256": "92c32ed680c12ac40e35066a53502235a251bd4bc3f53e3aeacb686b1ec9c972"
+    },
+    "backend/studio/runtime/files/digests.py": {
+      "destination": "python/fpl_galgame/runtime/files/digests.py",
+      "sha256": "806122563cb6a07f74891dd1b23ded793c268d32a669128fd7da5cc62a053253",
+      "destination_sha256": "806122563cb6a07f74891dd1b23ded793c268d32a669128fd7da5cc62a053253"
+    },
+    "backend/studio/runtime/files/directory_staging.py": {
+      "destination": "python/fpl_galgame/runtime/files/directory_staging.py",
+      "sha256": "ca36486ca1a93319a5ee9f845921d35c0b4c0a3accf5502095e6d72ec11cfa94",
+      "destination_sha256": "ca36486ca1a93319a5ee9f845921d35c0b4c0a3accf5502095e6d72ec11cfa94"
+    },
+    "backend/studio/runtime/files/glb.py": {
+      "destination": "python/fpl_galgame/runtime/files/glb.py",
+      "sha256": "4465bc388ee815ac89d1f221b2bd9800973d0bc1b5da5af763db4ee61c3c024f",
+      "destination_sha256": "4465bc388ee815ac89d1f221b2bd9800973d0bc1b5da5af763db4ee61c3c024f"
+    },
+    "backend/studio/runtime/files/image_sizes.py": {
+      "destination": "python/fpl_galgame/runtime/files/image_sizes.py",
+      "sha256": "3afface574358f42129bc39c334e93c471ac5fe3e5ca5ca91bb2565951a92ad6",
+      "destination_sha256": "3afface574358f42129bc39c334e93c471ac5fe3e5ca5ca91bb2565951a92ad6"
+    },
+    "backend/studio/runtime/files/incoming.py": {
+      "destination": "python/fpl_galgame/runtime/files/incoming.py",
+      "sha256": "9bea87abc22238f63846b21ee4967df1d68fe0e55e526525c4e8031c29fde7f3",
+      "destination_sha256": "9bea87abc22238f63846b21ee4967df1d68fe0e55e526525c4e8031c29fde7f3"
+    },
+    "backend/studio/runtime/files/inspection.py": {
+      "destination": "python/fpl_galgame/runtime/files/inspection.py",
+      "sha256": "1be319d552692351fe91f5d575ce542166e3ac132078621fa255c4bc57fabaed",
+      "destination_sha256": "44d4620ab6750ab7668e0297fe8698b8a480904f52c8986950e9a770f802e90f"
+    },
+    "backend/studio/runtime/files/media_metadata.py": {
+      "destination": "python/fpl_galgame/runtime/files/media_metadata.py",
+      "sha256": "99db4859c55df83bb948cc1ca6ddcda441fdbad7c54bf02174057756b2722d5d",
+      "destination_sha256": "99db4859c55df83bb948cc1ca6ddcda441fdbad7c54bf02174057756b2722d5d"
+    },
+    "backend/studio/runtime/files/media_output.py": {
+      "destination": "python/fpl_galgame/runtime/files/media_output.py",
+      "sha256": "8c43078d16889ae3a4144fb987eb3f8915d3f30e83bf12224c61cca1d6128589",
+      "destination_sha256": "8c43078d16889ae3a4144fb987eb3f8915d3f30e83bf12224c61cca1d6128589"
+    },
+    "backend/studio/runtime/files/names.py": {
+      "destination": "python/fpl_galgame/runtime/files/names.py",
+      "sha256": "ebf257db6878fbd56a01c4a215ab1c4a2351f66b8717c08a86192ebd78905049",
+      "destination_sha256": "ebf257db6878fbd56a01c4a215ab1c4a2351f66b8717c08a86192ebd78905049"
+    },
+    "backend/studio/runtime/files/project_archives.py": {
+      "destination": "python/fpl_galgame/runtime/files/project_archives.py",
+      "sha256": "9bab4c2dda9e384cd30a0010ff766cb066c1685add2ff577a25a6173050da5f5",
+      "destination_sha256": "5a9e095c3abbe1bfea4de1afe4d83e4112e4ad1ea90b3b047874f44fdc47733b"
+    },
+    "backend/studio/runtime/files/raster.py": {
+      "destination": "python/fpl_galgame/runtime/files/raster.py",
+      "sha256": "c5f931a26f743da3db6aa58888f5bdd8855aca16b2cfd9cc643a687560d5b61d",
+      "destination_sha256": "99e97b67a349a7a098a8ae69a7992668ae0fa03139c6f7e1ac77a18c38a0ff8a"
+    },
+    "backend/studio/runtime/files/signed_payloads.py": {
+      "destination": "python/fpl_galgame/runtime/files/signed_payloads.py",
+      "sha256": "fdd14f197f4a4d4d9fb3bdf1f3aff603467f26d3b993598e2a08a62accdb55b6",
+      "destination_sha256": "fdd14f197f4a4d4d9fb3bdf1f3aff603467f26d3b993598e2a08a62accdb55b6"
+    },
+    "backend/studio/runtime/files/svg.py": {
+      "destination": "python/fpl_galgame/runtime/files/svg.py",
+      "sha256": "23bd2f5626c3ebb364ac688e0161b275cda0294373be006c613cca77618d718d",
+      "destination_sha256": "23bd2f5626c3ebb364ac688e0161b275cda0294373be006c613cca77618d718d"
+    },
+    "backend/studio/runtime/files/zip_members.py": {
+      "destination": "python/fpl_galgame/runtime/files/zip_members.py",
+      "sha256": "8cb11d7fe8948b1bcdbd425255caa6e60d0b1435da53d9cf3935bb6ef6444752",
+      "destination_sha256": "8cb11d7fe8948b1bcdbd425255caa6e60d0b1435da53d9cf3935bb6ef6444752"
+    },
+    "backend/studio/runtime/http/__init__.py": {
+      "destination": "python/fpl_galgame/runtime/http/__init__.py",
+      "sha256": "a1052e75c9e27af69c39e5d778d5819aa6fff6abdc877abd2c0e58a99811d409",
+      "destination_sha256": "d567f89a2dc266f599afa815132448b012115f948b1a32674814393f10607458"
+    },
+    "backend/studio/runtime/http/account_errors.py": {
+      "destination": "python/fpl_galgame/runtime/http/account_errors.py",
+      "sha256": "765e602d1e52953271e0e480b5fc4699ebfa87ff9123f5d4cf34bebf070b3db6",
+      "destination_sha256": "cadf013fb8b8081a741024dab93820627894182d735e9a104fe7160989e5f4f9"
+    },
+    "backend/studio/runtime/http/approved_request_body.py": {
+      "destination": "python/fpl_galgame/runtime/http/approved_request_body.py",
+      "sha256": "b0b36b88510f5005ec280eb4c1e134c319925bf43a16f91d744c031045bba408",
+      "destination_sha256": "579f5bbe3e4e23f877517a5f659957cab5cf0f6bf0f46e82bdde51661f803a13"
+    },
+    "backend/studio/runtime/http/authentication.py": {
+      "destination": "python/fpl_galgame/runtime/http/authentication.py",
+      "sha256": "2448cfaaea5e026b935b32b08e721b6785ae999bcf0a087f54ad5170c85b0af3",
+      "destination_sha256": "bdd6440c411854f7773a62b92ce09e63264651cdff21518fb0798cd5c2338b9c"
+    },
+    "backend/studio/runtime/http/capability_client.py": {
+      "destination": "python/fpl_galgame/runtime/http/capability_client.py",
+      "sha256": "1fdf63fb1313700f7af1ab900134fe010655266f6ff905c18df433347b82f0ad",
+      "destination_sha256": "f8e22b3acfc134b62b48f7de7ad47d48cde66f77fb02e4a0af278791755884f6"
+    },
+    "backend/studio/runtime/http/framed_media.py": {
+      "destination": "python/fpl_galgame/runtime/http/framed_media.py",
+      "sha256": "3e13d55555c53a10f66a140422d5016ec5e102f555600fca70ca55105a4cab79",
+      "destination_sha256": "bcf1d000816bff128579caaf94fb53ca3828e946c297a26da53f3269418faaf6"
+    },
+    "backend/studio/runtime/http/media_response.py": {
+      "destination": "python/fpl_galgame/runtime/http/media_response.py",
+      "sha256": "bc2c3fb6c8b205156c714e550f22318a0cf4d1bc56511a7fb4ff2b59e3d3f1fc",
+      "destination_sha256": "404283dbc81612ceefd3f5b65aceea2af5257f35504cc9ddd26295c05cb8df88"
+    },
+    "backend/studio/runtime/http/migration_admission.py": {
+      "destination": "python/fpl_galgame/runtime/http/migration_admission.py",
+      "sha256": "7347b5252ff7c877f70c84a05b3f9b18d9d17c0f70a5ca98fd2deadcbe18b5b3",
+      "destination_sha256": "7347b5252ff7c877f70c84a05b3f9b18d9d17c0f70a5ca98fd2deadcbe18b5b3"
+    },
+    "backend/studio/runtime/http/problem_details.py": {
+      "destination": "python/fpl_galgame/runtime/http/problem_details.py",
+      "sha256": "13f40bfc96bbca8d0c9215664460b261fd2c1177b4a51756e1491a6e485abdc9",
+      "destination_sha256": "3fc29471554dbb40035a9fa3fe994ed89865f9f28436f35b95613fcda3f3a3cf"
+    },
+    "backend/studio/runtime/http/request_limit.py": {
+      "destination": "python/fpl_galgame/runtime/http/request_limit.py",
+      "sha256": "21f5d25b85011084055468ff129190e238b0a1b560ce2bcb4a89121c2bfca988",
+      "destination_sha256": "21f5d25b85011084055468ff129190e238b0a1b560ce2bcb4a89121c2bfca988"
+    },
+    "backend/studio/runtime/http/web.py": {
+      "destination": "python/fpl_galgame/runtime/http/web.py",
+      "sha256": "597ae79a091cd91259a8af7bac74a618157d77e0413dac5446d0e158ea9dd6b0",
+      "destination_sha256": "e11adc87bde5e5a9a883577053f1acd6dccf179ace66291116e8141c7546412d"
+    },
+    "backend/studio/runtime/ids.py": {
+      "destination": "python/fpl_galgame/runtime/ids.py",
+      "sha256": "a79428ffe7ca5662cc53cd5da670eed235d657fb18763f93193fd954f74959cf",
+      "destination_sha256": "a79428ffe7ca5662cc53cd5da670eed235d657fb18763f93193fd954f74959cf"
+    },
+    "backend/studio/runtime/lifecycle/__init__.py": {
+      "destination": "python/fpl_galgame/runtime/lifecycle/__init__.py",
+      "sha256": "a0014890daedb46ea3bb568898b0b9a46a357c03b299cf47024f54ff903c2816",
+      "destination_sha256": "446c4ceb263f6254c4f3699eaf54cee19db110728bca17583e132fb31704cb56"
+    },
+    "backend/studio/runtime/lifecycle/locking.py": {
+      "destination": "python/fpl_galgame/runtime/lifecycle/locking.py",
+      "sha256": "0add3fdce2521f264c1315fa2aaa3fd5b00e8d08f8d69f82007f5b92650e75be",
+      "destination_sha256": "0add3fdce2521f264c1315fa2aaa3fd5b00e8d08f8d69f82007f5b92650e75be"
+    },
+    "backend/studio/runtime/messaging/__init__.py": {
+      "destination": "python/fpl_galgame/runtime/messaging/__init__.py",
+      "sha256": "fa8e0d1a1c171d4bebd65e2e379521943d1181f2a0b787d8cdf97151e6aba503",
+      "destination_sha256": "5b07f7ef431e26f118f89fe6519b1cd2f7e1c4e6ef90d6475b544bfbc7745124"
+    },
+    "backend/studio/runtime/messaging/timed_peer.py": {
+      "destination": "python/fpl_galgame/runtime/messaging/timed_peer.py",
+      "sha256": "4fae9eb0d85ba73ab2e89eee9f5ecde590f91599595e9ac99fb928d2313b9d1e",
+      "destination_sha256": "0e30ae1cc2d8b4fcdb2a9b1f7b656bad3780d24b606e9f6353660dd6f8d847db"
+    },
+    "backend/studio/runtime/operation_batches.py": {
+      "destination": "python/fpl_galgame/runtime/operation_batches.py",
+      "sha256": "ec95babfe4e94913ea03445fae1ef481cd161ee98a6b83cae721dbd223fa84ee",
+      "destination_sha256": "ec95babfe4e94913ea03445fae1ef481cd161ee98a6b83cae721dbd223fa84ee"
+    },
+    "backend/studio/runtime/operation_errors.py": {
+      "destination": "python/fpl_galgame/runtime/operation_errors.py",
+      "sha256": "92e2a98b2860309628ce7a16aa4c223bacdb1b25b6796733bea60c386e268296",
+      "destination_sha256": "92e2a98b2860309628ce7a16aa4c223bacdb1b25b6796733bea60c386e268296"
+    },
+    "backend/studio/runtime/project_errors.py": {
+      "destination": "python/fpl_galgame/runtime/project_errors.py",
+      "sha256": "b15353770202a015ab189acef276acf5324b0e37a12c02d3c3ca19bb7f84fd77",
+      "destination_sha256": "b15353770202a015ab189acef276acf5324b0e37a12c02d3c3ca19bb7f84fd77"
+    },
+    "backend/studio/runtime/project_preview.py": {
+      "destination": "python/fpl_galgame/runtime/project_preview.py",
+      "sha256": "8db9def3615343dc591800d42c067d347d0333d2d224808ac62bde05b1682ea9",
+      "destination_sha256": "8db9def3615343dc591800d42c067d347d0333d2d224808ac62bde05b1682ea9"
+    },
+    "backend/studio/runtime/revisioned_commands.py": {
+      "destination": "python/fpl_galgame/runtime/revisioned_commands.py",
+      "sha256": "ab42c4c9ae641af48d3ea9a896222203ce53146422db8613e74f961181193961",
+      "destination_sha256": "9af752fcbe1dfef5d98c287b649d0b0f923731043f51abc13dad89e250733731"
+    },
+    "backend/studio/runtime/revisions.py": {
+      "destination": "python/fpl_galgame/runtime/revisions.py",
+      "sha256": "292f2806546bc351460caf76a2be66a4e48c0ef5378b8993ff79f97ae6718e06",
+      "destination_sha256": "292f2806546bc351460caf76a2be66a4e48c0ef5378b8993ff79f97ae6718e06"
+    },
+    "backend/studio/runtime/tasks/__init__.py": {
+      "destination": "python/fpl_galgame/runtime/tasks/__init__.py",
+      "sha256": "5eb6b81da7d6e5b90aed85bd569ee26d4a3b8dce94e35dc40907f995314a5ceb",
+      "destination_sha256": "7f353504cf6caf2a43b7c6e2b98306305324204fb9063c899bb108b50a8cbe59"
+    },
+    "backend/studio/runtime/tasks/blocking_io.py": {
+      "destination": "python/fpl_galgame/runtime/tasks/blocking_io.py",
+      "sha256": "df1c23aeddbd394160dcdbe41f946845d1ea556ec110ca27a4c65479b786f3c4",
+      "destination_sha256": "df1c23aeddbd394160dcdbe41f946845d1ea556ec110ca27a4c65479b786f3c4"
+    },
+    "backend/studio/runtime/tasks/polling.py": {
+      "destination": "python/fpl_galgame/runtime/tasks/polling.py",
+      "sha256": "2a1443ac528457ce0b9be3a710928b7a0ff82b142d112dc8ca4507d4d4e741e1",
+      "destination_sha256": "2a1443ac528457ce0b9be3a710928b7a0ff82b142d112dc8ca4507d4d4e741e1"
+    },
+    "backend/studio/runtime/time.py": {
+      "destination": "python/fpl_galgame/runtime/time.py",
+      "sha256": "1c8ae9aafab7e107ec602b9d6df1c2e7603f60914dc1da4c5730ffd9290e6af3",
+      "destination_sha256": "1c8ae9aafab7e107ec602b9d6df1c2e7603f60914dc1da4c5730ffd9290e6af3"
+    }
+  },
+  "adaptation": "Owned import namespace; explicit app assembly, Core identity/model/integration/peer adapters; registered upstream migrations unchanged."
+}
