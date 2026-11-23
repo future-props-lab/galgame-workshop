@@ -256,6 +256,12 @@ def create_models(root, access, pool):
             "log_id": task["id"],
         }
 
+    @app.get("/_internal/v1/galgame-asr-models/{model}")
+    async def asr_model_status(request: Request, model: str):
+        rows = await catalog(actor(request))
+        row = rows.get(model)
+        return {"ready": bool(row and "speech_recognition" in row["capabilities"])}
+
     @app.get("/_internal/v1/galgame-asr-catalog/{model}")
     async def asr_catalog(request: Request, model: str):
         row = await selected(actor(request), model, "speech_recognition")

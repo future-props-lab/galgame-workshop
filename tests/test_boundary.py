@@ -26,3 +26,27 @@ async def test_old_tickets_cannot_bypass_core_and_state_is_required(application)
         .headers["content-type"]
         .startswith("image/svg+xml")
     )
+
+
+async def test_selected_asr_model_uses_live_core_readiness(paired_application):
+    from uuid import uuid4
+
+    app, clients, _root, _authority = paired_application
+    client = clients[0]
+    identity = str(uuid4())
+    models = [{"id": identity, "capabilities": ["speech_recognition"]}]
+
+    async def catalog(actor, method, params, **options):
+        assert method == "model.options"
+        return {"models": models}
+
+    app.state.core.call = catalog
+    response = await client.post("/v1/galgame-workshop/projects", json={"title": "ASR readiness"})
+    assert response.status_code == 200, response.text
+    path = "/v1/galgame-workshop/projects/" + response.json()["id"] + "/assets/asr/settings"
+    response = await client.patch(path, json={"expectedRevision": 0, "modelId": identity})
+    assert response.status_code == 200, response.text
+    assert response.json()["modelReady"] is True
+    models.clear()
+    response = await client.get(path)
+    assert response.status_code == 200 and response.json()["modelReady"] is False
