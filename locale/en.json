@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Galgame Workshop",
+    "title": "dsh-fpl-galgame-workshop",
     "description": "Galgame 工坊独立服务连接器：项目、编辑、任务与 Core 应用入口。",
     "detail": "docs/PLUGIN.md"
   }
