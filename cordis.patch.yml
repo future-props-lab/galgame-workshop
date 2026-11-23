@@ -1,0 +1,5 @@
+- insert:
+    - id: dsh-galgame-workshop
+      name: "@dsh-plugin-fpl/dsh-galgame-workshop"
+      config:
+        endpoint: http://127.0.0.1:9364
