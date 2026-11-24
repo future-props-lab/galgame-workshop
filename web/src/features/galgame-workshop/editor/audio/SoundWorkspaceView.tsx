@@ -461,8 +461,7 @@ export function SoundWorkspaceView({
                         </ol>
                       ) : (
                         <small>
-                          暂无说话人分段；使用 SenseAudio ASR Pro
-                          重新识别后可生成。
+                          暂无说话人分段；当前识别结果仅包含整段文本。
                         </small>
                       )}
                     </section>

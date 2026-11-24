@@ -1,0 +1,6 @@
+{
+  "id": "dsh-galgame-workshop",
+  "name": "Galgame 工坊",
+  "module": "fpl_galgame",
+  "port": 9364
+}

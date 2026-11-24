@@ -87,7 +87,7 @@ class AsrRecords:
         ready = bool(model_id and await self.model_ready(model_id))
         if body.model_id is not None and not ready:
             raise AssetError(
-                "只能选择已启用的 OpenAI 兼容或 SenseAudio 语音识别模型",
+                "只能选择已启用的 OpenAI 兼容语音识别模型",
                 code="asr_model_unavailable",
             )
         values: dict[str, object] = {

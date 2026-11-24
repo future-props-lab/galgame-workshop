@@ -1,0 +1,78 @@
+[
+  {
+    "name": "fpl_galgame_list_projects",
+    "title": "列出 Galgame 项目",
+    "method": "GET",
+    "path": "/v1/galgame-workshop/projects",
+    "requiresFfmpeg": false
+  },
+  {
+    "name": "fpl_galgame_create_project",
+    "title": "创建 Galgame 项目",
+    "method": "POST",
+    "path": "/v1/galgame-workshop/projects",
+    "requiresFfmpeg": false
+  },
+  {
+    "name": "fpl_galgame_get_project",
+    "title": "读取 Galgame 项目",
+    "method": "GET",
+    "path": "/v1/galgame-workshop/projects/{project_id}",
+    "requiresFfmpeg": false
+  },
+  {
+    "name": "fpl_galgame_get_story",
+    "title": "读取剧情",
+    "method": "GET",
+    "path": "/v1/galgame-workshop/projects/{project_id}/story",
+    "requiresFfmpeg": false
+  },
+  {
+    "name": "fpl_galgame_edit_story",
+    "title": "提交剧情编辑",
+    "method": "POST",
+    "path": "/v1/galgame-workshop/projects/{project_id}/story/operations",
+    "requiresFfmpeg": false
+  },
+  {
+    "name": "fpl_galgame_export_video",
+    "title": "提交剧情视频导出",
+    "method": "POST",
+    "path": "/v1/galgame-workshop/projects/{project_id}/video-exports",
+    "requiresFfmpeg": true
+  },
+  {
+    "name": "fpl_galgame_export_status",
+    "title": "查询剧情导出",
+    "method": "GET",
+    "path": "/v1/galgame-workshop/projects/{project_id}/video-exports/{export_id}",
+    "requiresFfmpeg": false
+  },
+  {
+    "name": "fpl_galgame_cancel_export",
+    "title": "取消剧情导出",
+    "method": "POST",
+    "path": "/v1/galgame-workshop/projects/{project_id}/video-exports/{export_id}/cancel",
+    "requiresFfmpeg": false
+  },
+  {
+    "name": "fpl_galgame_download_export",
+    "title": "获取剧情视频产物",
+    "method": "GET",
+    "path": "/v1/galgame-workshop/projects/{project_id}/video-exports/{export_id}/download",
+    "requiresFfmpeg": false
+  },
+  {
+    "name": "fpl_galgame_upload_asset",
+    "title": "上传剧情素材",
+    "method": "POST",
+    "path": "/v1/galgame-workshop/projects/{project_id}/assets"
+  },
+  {
+    "name": "fpl_galgame_export_preview",
+    "title": "检查剧情导出参数",
+    "method": "POST",
+    "path": "/v1/galgame-workshop/projects/{project_id}/video-exports/preview",
+    "requiresFfmpeg": true
+  }
+]
