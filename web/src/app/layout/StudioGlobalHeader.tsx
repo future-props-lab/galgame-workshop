@@ -51,7 +51,7 @@ function StudioHeaderActions({
       </a>
       <a
         className="studio-docs-link"
-        href="https://github.com/dsh-plugin-fpl/dsh-galgame-workshop#readme"
+        href="https://github.com/future-props-lab/galgame-workshop#readme"
         target="_blank"
         rel="noreferrer"
       >

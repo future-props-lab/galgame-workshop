@@ -50,10 +50,10 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/dsh-plugin-fpl/dsh-galgame-workshop.git"
+    "url": "https://github.com/future-props-lab/galgame-workshop.git"
   },
   "bugs": {
-    "url": "https://github.com/dsh-plugin-fpl/dsh-galgame-workshop/issues"
+    "url": "https://github.com/future-props-lab/galgame-workshop/issues"
   },
   "keywords": [
     "dsh-plugin",
