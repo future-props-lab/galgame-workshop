@@ -9,7 +9,7 @@ const galgameWorkshopModule = {
   shellConfig: {
     className: "galgame-workshop-shell",
     subtitle: "Galgame Workshop",
-    backSubtitle: "浏览全部应用",
+    backSubtitle: "Galgame 工坊",
     navigation: [
       {
         page: "galgame-workshop-projects",
