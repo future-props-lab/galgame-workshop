@@ -50,7 +50,7 @@ function GalgameWorkspace() {
       module={galgame}
       page={page}
       navigate={navigate}
-      onBack={() => go("/apps")}
+      onBack={() => go("/v1/app/core?target=home")}
     >
       {!writable ? (
         <ReadOnly
