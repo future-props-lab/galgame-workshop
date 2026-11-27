@@ -1,4 +1,3 @@
-import {ProjectFilesLink} from '@shared/ui/ProjectFilesLink';
 import {
   assistantElementSource,
   useAssistantElements,
@@ -287,7 +286,6 @@ export function GalgameWorkshopEditorView({
           saveState={saveState}
         />
         <header className="galgame-editor-header">
-        <ProjectFilesLink />
           <div className="galgame-editor-project">
             <button
               type="button"
