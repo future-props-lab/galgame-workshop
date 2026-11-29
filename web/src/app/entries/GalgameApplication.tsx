@@ -55,12 +55,7 @@ function GalgameWorkspace() {
       {!writable ? (
         <ReadOnly
           key={projectId}
-          utilities={
-            <WorkshopUtilities
-              application={galgame.definition.name}
-              projectId={projectId}
-            />
-          }
+          utilities={<WorkshopUtilities />}
           projectId={projectId}
           onOpen={openOverview}
           onBack={openProjects}
@@ -74,9 +69,7 @@ function GalgameWorkspace() {
         />
       ) : (
         <Projects
-          utilities={
-            <WorkshopUtilities application={galgame.definition.name} />
-          }
+          utilities={<WorkshopUtilities />}
           onOpenProject={openOverview}
         />
       )}
