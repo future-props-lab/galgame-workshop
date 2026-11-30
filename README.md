@@ -13,7 +13,10 @@
   <a href="#ecosystem">更多工坊</a>
 </p>
 
-<img src="docs/images/readme/cover.webp" alt="Galgame 工坊产品封面" width="100%" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/readme/cover-dark.webp" />
+  <img src="docs/images/readme/cover.webp" alt="Galgame 工坊首页：标题、操作入口与演示项目（已脱敏）" width="100%" />
+</picture>
 
 </div>
 
@@ -61,7 +64,7 @@
 
 <a href="docs/images/readme/preview.webp"><img src="docs/images/readme/preview.webp" alt="Galgame 工坊：走进故事，看看演出是否成立" width="100%" /></a>
 
-配图来自公开演示项目「海风书屋」。封面为产品插画，功能图为实际界面；模型能力需配置对应服务。
+配图来自公开演示项目「海风书屋」。封面为已脱敏的实际首页，功能图为实际界面；模型能力需配置对应服务。
 
 <a id="quick-start"></a>
 
