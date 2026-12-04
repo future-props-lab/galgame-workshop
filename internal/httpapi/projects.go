@@ -11,6 +11,7 @@ import (
 	"github.com/future-props-lab/fpl-core/apphost/mediatools"
 	"github.com/future-props-lab/fpl-kit/fault"
 	"github.com/future-props-lab/fpl-kit/jsonio"
+	"github.com/future-props-lab/galgame-workshop/internal/annotation"
 	"github.com/future-props-lab/galgame-workshop/internal/document"
 	"github.com/future-props-lab/galgame-workshop/internal/storage"
 	"github.com/future-props-lab/galgame-workshop/internal/video"
@@ -24,6 +25,7 @@ type Projects struct {
 	Models         ModelCatalog
 	Renderer       *video.Renderer
 	Reveal         func(context.Context, string) error
+	Annotation     *annotation.Client
 }
 
 func handle(next func(http.ResponseWriter, *http.Request) error) http.HandlerFunc {
@@ -79,6 +81,7 @@ func (a Projects) Install(mux *http.ServeMux) {
 	a.installVideoPreviews(mux)
 	a.installStoryMigrations(mux)
 	a.installProjectDirectory(mux)
+	a.installAnnotation(mux)
 	const base = "/v1/galgame-workshop/projects"
 	mux.HandleFunc("GET "+base+"/{project}/story/portrait-upgrade", handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, false)

@@ -9,6 +9,7 @@ import (
 	"github.com/future-props-lab/fpl-core/apphost/assets"
 	"github.com/future-props-lab/fpl-core/apphost/dispatch"
 	"github.com/future-props-lab/fpl-core/apphost/mediatools"
+	"github.com/future-props-lab/galgame-workshop/internal/annotation"
 	"github.com/future-props-lab/galgame-workshop/internal/exporting"
 	"github.com/future-props-lab/galgame-workshop/internal/httpapi"
 	"github.com/future-props-lab/galgame-workshop/internal/schema"
@@ -112,7 +113,7 @@ func definition() apphost.Definition {
 			renderer := video.NewRenderer(os.Getenv("FPL_GALGAME_ENGINE_PYTHON"), os.Getenv("FPL_GALGAME_ENGINE_SCRIPT"), staging, tools.FFmpeg, tools.FFprobe)
 			exports := exporting.Runner{Business: store, Jobs: jobs, Renderer: renderer, Authority: runtime.Core, Tools: tools}
 			group.Go(func() { exports.Run(workers) })
-			(httpapi.Projects{Store: store, Staging: staging, Tools: tools, Models: runtime.Core, Renderer: renderer, Reveal: mediatools.RevealFolder}).Install(mux)
+			(httpapi.Projects{Store: store, Staging: staging, Tools: tools, Models: runtime.Core, Renderer: renderer, Reveal: mediatools.RevealFolder, Annotation: &annotation.Client{Core: runtime.Core}}).Install(mux)
 			(assetapi.Library{Store: files}).Install(mux)
 			(assetapi.Content{Store: files}).Install(mux)
 			return mux, closeApplication, nil

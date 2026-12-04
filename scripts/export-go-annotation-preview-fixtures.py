@@ -15,7 +15,7 @@ def main():
     story=importlib.import_module('fpl_galgame.business.schemas.story')
     source_path=ROOT/'python/fpl_galgame/contracts/galgame_workshop/galgame_annotation_source.py'
     tree=ast.parse(source_path.read_bytes());tree.body=[n for n in tree.body if isinstance(n,ast.ClassDef)]
-    declarations={'BaseModel':BaseModel,'ConfigDict':ConfigDict,'Field':Field,'ID':r'[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}'}
+    declarations={'BaseModel':BaseModel,'ConfigDict':ConfigDict,'Field':Field,'ID':r'[A-Za-z0-9_-]{1,128}'}
     exec(compile(tree,str(source_path),'exec'),declarations)
     for name in ('Speaker','LocalizedText','Segment','AnnotationSource','AudioDigest'):declarations[name].model_rebuild(_types_namespace=declarations)
     preview_path=ROOT/'python/fpl_galgame/business/assets/annotation_preview.py'
