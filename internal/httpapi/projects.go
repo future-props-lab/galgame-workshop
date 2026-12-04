@@ -1,0 +1,338 @@
+package httpapi
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"net/http"
+	"slices"
+
+	"github.com/future-props-lab/fpl-core/apphost"
+	"github.com/future-props-lab/fpl-core/apphost/mediatools"
+	"github.com/future-props-lab/fpl-kit/fault"
+	"github.com/future-props-lab/fpl-kit/jsonio"
+	"github.com/future-props-lab/galgame-workshop/internal/document"
+	"github.com/future-props-lab/galgame-workshop/internal/storage"
+	"github.com/future-props-lab/galgame-workshop/internal/video"
+)
+
+type Projects struct {
+	Store          *storage.Store
+	Staging        string
+	Tools          mediatools.Tools
+	MaxUploadBytes int64
+	Models         ModelCatalog
+	Renderer       *video.Renderer
+	Reveal         func(context.Context, string) error
+}
+
+func handle(next func(http.ResponseWriter, *http.Request) error) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		if err := next(w, r); err != nil {
+			var inUse *storage.AssetUseError
+			if errors.As(err, &inUse) {
+				jsonio.Write(w, 409, map[string]any{"detail": map[string]any{"code": "asset_in_use", "message": inUse.Message, "references": inUse.References}})
+				return
+			}
+			var notReady *storage.NotReady
+			if errors.As(err, &notReady) {
+				jsonio.Write(w, 422, map[string]any{"detail": map[string]any{"code": "story_not_ready", "message": notReady.Error(), "report": notReady.Report}})
+				return
+			}
+			fault.WriteProblem(w, r, err)
+		}
+	}
+}
+func principal(r *http.Request, writing bool) (apphost.Principal, error) {
+	p, err := apphost.Current(r.Context())
+	if err != nil {
+		return p, err
+	}
+	if !slices.Contains(p.Actor.Scopes, "studio:private_read") || (writing && !slices.Contains(p.Actor.Scopes, "studio:write")) {
+		return p, fault.New(403, "forbidden", "当前授权不能操作此剧情")
+	}
+	return p, nil
+}
+func input(w http.ResponseWriter, r *http.Request, name string, out any) error {
+	raw, err := jsonio.Decode[json.RawMessage](w, r, 17<<20)
+	if err != nil {
+		return err
+	}
+	normalized, err := document.NormalizeInput(name, raw)
+	if err != nil {
+		return err
+	}
+	if err := json.Unmarshal(normalized, out); err != nil {
+		return fault.New(422, "validation_error", "请求数值或字段超出有效范围")
+	}
+	return nil
+}
+func (a Projects) Install(mux *http.ServeMux) {
+	a.installImport(mux)
+	a.installAssetCatalog(mux)
+	a.installUploads(mux)
+	a.installTranscripts(mux)
+	a.installAssetEdits(mux)
+	a.installASRSettings(mux)
+	a.installSnapshotExport(mux)
+	a.installSnapshotImport(mux)
+	a.installVideoPreviews(mux)
+	a.installStoryMigrations(mux)
+	a.installProjectDirectory(mux)
+	const base = "/v1/galgame-workshop/projects"
+	mux.HandleFunc("GET "+base+"/{project}/story/portrait-upgrade", handle(func(w http.ResponseWriter, r *http.Request) error {
+		p, err := principal(r, false)
+		if err != nil {
+			return err
+		}
+		out, err := a.Store.PortraitPreview(r.Context(), p.OwnerID, r.PathValue("project"))
+		if err != nil {
+			return err
+		}
+		jsonio.Write(w, 200, out)
+		return nil
+	}))
+	mux.HandleFunc("POST "+base+"/{project}/story/portrait-upgrade", handle(func(w http.ResponseWriter, r *http.Request) error {
+		p, err := principal(r, true)
+		if err != nil {
+			return err
+		}
+		var body struct {
+			Expected jsonio.Integer64 `json:"expectedStoryRevision"`
+		}
+		if err := input(w, r, "GalgamePortraitUpgradeApplyIn", &body); err != nil {
+			return err
+		}
+		if err := p.Refresh(r.Context()); err != nil {
+			return err
+		}
+		out, err := a.Store.UpgradePortraits(r.Context(), p.OwnerID, r.PathValue("project"), int64(body.Expected))
+		if err != nil {
+			return err
+		}
+		jsonio.Write(w, 200, out)
+		return nil
+	}))
+	mux.HandleFunc("GET "+base, handle(func(w http.ResponseWriter, r *http.Request) error {
+		p, err := principal(r, false)
+		if err != nil {
+			return err
+		}
+		items, err := a.Store.List(r.Context(), p.OwnerID)
+		if err != nil {
+			return err
+		}
+		jsonio.Write(w, 200, map[string]any{"items": items})
+		return nil
+	}))
+	mux.HandleFunc("POST "+base, handle(func(w http.ResponseWriter, r *http.Request) error {
+		p, err := principal(r, true)
+		if err != nil {
+			return err
+		}
+		var body struct {
+			Title string `json:"title"`
+		}
+		if err := input(w, r, "GalgameWorkshopProjectCreateIn", &body); err != nil {
+			return err
+		}
+		if err := p.Refresh(r.Context()); err != nil {
+			return err
+		}
+		out, err := a.Store.Create(r.Context(), p.OwnerID, body.Title)
+		if err != nil {
+			return err
+		}
+		jsonio.Write(w, 200, out)
+		return nil
+	}))
+	mux.HandleFunc("GET "+base+"/{project}", handle(func(w http.ResponseWriter, r *http.Request) error {
+		p, err := principal(r, false)
+		if err != nil {
+			return err
+		}
+		out, err := a.Store.Project(r.Context(), p.OwnerID, r.PathValue("project"))
+		if err != nil {
+			return err
+		}
+		jsonio.Write(w, 200, out)
+		return nil
+	}))
+	mux.HandleFunc("PATCH "+base+"/{project}", handle(func(w http.ResponseWriter, r *http.Request) error {
+		p, err := principal(r, true)
+		if err != nil {
+			return err
+		}
+		var body struct {
+			Expected jsonio.Integer64 `json:"expected_revision"`
+			Title    *string          `json:"title"`
+			Status   *string          `json:"status"`
+		}
+		if err := input(w, r, "GalgameWorkshopProjectPatchIn", &body); err != nil {
+			return err
+		}
+		if err := p.Refresh(r.Context()); err != nil {
+			return err
+		}
+		out, err := a.Store.Patch(r.Context(), p.OwnerID, r.PathValue("project"), int64(body.Expected), body.Title, body.Status)
+		if err != nil {
+			return err
+		}
+		jsonio.Write(w, 200, out)
+		return nil
+	}))
+	mux.HandleFunc("GET "+base+"/{project}/story", handle(func(w http.ResponseWriter, r *http.Request) error {
+		p, err := principal(r, false)
+		if err != nil {
+			return err
+		}
+		out, err := a.Store.Story(r.Context(), p.OwnerID, r.PathValue("project"))
+		if err != nil {
+			return err
+		}
+		jsonio.Write(w, 200, out)
+		return nil
+	}))
+	mux.HandleFunc("PUT "+base+"/{project}/story", handle(func(w http.ResponseWriter, r *http.Request) error {
+		p, err := principal(r, true)
+		if err != nil {
+			return err
+		}
+		var body struct {
+			Expected jsonio.Integer64 `json:"expected_revision"`
+			Document json.RawMessage  `json:"document"`
+		}
+		if err := input(w, r, "GalgameStoryDocumentPutIn", &body); err != nil {
+			return err
+		}
+		if err := p.Refresh(r.Context()); err != nil {
+			return err
+		}
+		out, err := a.Store.Put(r.Context(), p.OwnerID, r.PathValue("project"), int64(body.Expected), body.Document)
+		if err != nil {
+			return err
+		}
+		jsonio.Write(w, 200, out)
+		return nil
+	}))
+	mux.HandleFunc("POST "+base+"/{project}/story/operations", handle(func(w http.ResponseWriter, r *http.Request) error {
+		p, err := principal(r, true)
+		if err != nil {
+			return err
+		}
+		raw, err := jsonio.Decode[json.RawMessage](w, r, 17<<20)
+		if err != nil {
+			return err
+		}
+		batch, err := document.ParseBatch(raw)
+		if err != nil {
+			return err
+		}
+		if err := p.Refresh(r.Context()); err != nil {
+			return err
+		}
+		out, err := a.Store.Operations(r.Context(), p.OwnerID, r.PathValue("project"), batch)
+		if err != nil {
+			return err
+		}
+		jsonio.Write(w, 200, out)
+		return nil
+	}))
+	for _, route := range []struct {
+		path, model string
+		single      bool
+	}{{"dialogue", "GalgameStoryDialoguePatchIn", true}, {"stage-expression", "GalgameStoryStageExpressionPatchIn", true}, {"edits", "GalgameStoryEditsPatchIn", false}} {
+		mux.HandleFunc("PATCH "+base+"/{project}/story/"+route.path, handle(func(w http.ResponseWriter, r *http.Request) error {
+			p, err := principal(r, true)
+			if err != nil {
+				return err
+			}
+			raw, err := jsonio.Decode[json.RawMessage](w, r, 17<<20)
+			if err != nil {
+				return err
+			}
+			edits, err := document.ParseEdits(route.model, raw)
+			if err != nil {
+				return err
+			}
+			if err := p.Refresh(r.Context()); err != nil {
+				return err
+			}
+			out, err := a.Store.Edit(r.Context(), p.OwnerID, r.PathValue("project"), edits)
+			if err != nil {
+				return err
+			}
+			if route.single {
+				doc, err := document.Normalize(out.Document)
+				if err != nil {
+					return err
+				}
+				block, err := doc.Block(edits.Value["fragmentId"].(string), edits.Value["blockId"].(string))
+				if err != nil {
+					return err
+				}
+				jsonio.Write(w, 200, map[string]any{"project_id": out.ProjectID, "revision": out.Revision, "updated_at": out.UpdatedAt, "block": block})
+			} else {
+				jsonio.Write(w, 200, out)
+			}
+			return nil
+		}))
+	}
+	mux.HandleFunc("GET "+base+"/{project}/story/snapshots", handle(func(w http.ResponseWriter, r *http.Request) error {
+		p, err := principal(r, false)
+		if err != nil {
+			return err
+		}
+		out, err := a.Store.Snapshots(r.Context(), p.OwnerID, r.PathValue("project"))
+		if err != nil {
+			return err
+		}
+		jsonio.Write(w, 200, out)
+		return nil
+	}))
+	mux.HandleFunc("POST "+base+"/{project}/story/snapshots/{snapshot}/restore", handle(func(w http.ResponseWriter, r *http.Request) error {
+		p, err := principal(r, true)
+		if err != nil {
+			return err
+		}
+		var body struct {
+			Expected jsonio.Integer64 `json:"expectedStoryRevision"`
+		}
+		if err := input(w, r, "GalgameStorySnapshotRestoreIn", &body); err != nil {
+			return err
+		}
+		if err := p.Refresh(r.Context()); err != nil {
+			return err
+		}
+		out, err := a.Store.RestoreSnapshot(r.Context(), p.OwnerID, r.PathValue("project"), r.PathValue("snapshot"), int64(body.Expected))
+		if err != nil {
+			return err
+		}
+		jsonio.Write(w, 200, out)
+		return nil
+	}))
+	mux.HandleFunc("GET "+base+"/{project}/story/report", handle(func(w http.ResponseWriter, r *http.Request) error {
+		p, err := principal(r, false)
+		if err != nil {
+			return err
+		}
+		out, err := a.Store.Report(r.Context(), p.OwnerID, r.PathValue("project"))
+		if err != nil {
+			return err
+		}
+		jsonio.Write(w, 200, out)
+		return nil
+	}))
+	mux.HandleFunc("GET "+base+"/{project}/assets/package-manifest", handle(func(w http.ResponseWriter, r *http.Request) error {
+		p, err := principal(r, false)
+		if err != nil {
+			return err
+		}
+		out, err := a.Store.Manifest(r.Context(), p.OwnerID, r.PathValue("project"))
+		if err != nil {
+			return err
+		}
+		jsonio.Write(w, 200, out)
+		return nil
+	}))
+}

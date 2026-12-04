@@ -1,0 +1,3500 @@
+{
+  "source_sha256": "5e0dadf43a3c152907d0c59dcce3daaebeff679590199dba76ccf27e0cfe364f",
+  "cases": [
+    {
+      "name": "0-0",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0
+      },
+      "error": "validation_error"
+    },
+    {
+      "name": "0-1",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null
+      },
+      "error": "validation_error"
+    },
+    {
+      "name": "0-2",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": ""
+      },
+      "error": "validation_error"
+    },
+    {
+      "name": "0-3",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": "  ",
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "error": "invalid_display_name"
+    },
+    {
+      "name": "0-4",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": "　中文 é　",
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "中文 é",
+        "other",
+        "assets/中文 é.wav"
+      ]
+    },
+    {
+      "name": "0-5",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": "nested/name",
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "nested/name",
+        "other",
+        "assets/nested/name.wav"
+      ]
+    },
+    {
+      "name": "0-6",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": "../bad",
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "error": "invalid_virtual_path"
+    },
+    {
+      "name": "0-7",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "character",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "character",
+        "characters/Original.wav"
+      ]
+    },
+    {
+      "name": "0-8",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "scene",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "scene",
+        "backgrounds/Original.wav"
+      ]
+    },
+    {
+      "name": "0-9",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "cg",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "cg",
+        "cg/Original.wav"
+      ]
+    },
+    {
+      "name": "0-10",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "bgm",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "bgm",
+        "bgm/Original.wav"
+      ]
+    },
+    {
+      "name": "0-11",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "ambient",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "ambient",
+        "se/Original.wav"
+      ]
+    },
+    {
+      "name": "0-12",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "sfx",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "sfx",
+        "se/Original.wav"
+      ]
+    },
+    {
+      "name": "0-13",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "voice",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "voice",
+        "voice/Original.wav"
+      ]
+    },
+    {
+      "name": "0-14",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "video",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "video",
+        "video/Original.wav"
+      ]
+    },
+    {
+      "name": "0-15",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "font",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "font",
+        "fonts/Original.wav"
+      ]
+    },
+    {
+      "name": "0-16",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "other",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "other",
+        "assets/Original.wav"
+      ]
+    },
+    {
+      "name": "0-17",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "category": "invalid"
+      },
+      "error": "validation_error"
+    },
+    {
+      "name": "0-18",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "virtualPath": ""
+      },
+      "error": "validation_error"
+    },
+    {
+      "name": "0-19",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "  ",
+        "packagingPolicy": null
+      },
+      "error": "invalid_virtual_path"
+    },
+    {
+      "name": "0-20",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "/voice/generated.wav/",
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "other",
+        "voice/generated.wav"
+      ]
+    },
+    {
+      "name": "0-21",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "voice\\generated.wav",
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "other",
+        "voice/generated.wav"
+      ]
+    },
+    {
+      "name": "0-22",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "voice//./generated.wav",
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "other",
+        "voice//./generated.wav"
+      ]
+    },
+    {
+      "name": "0-23",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "voice/../bad",
+        "packagingPolicy": null
+      },
+      "error": "invalid_virtual_path"
+    },
+    {
+      "name": "0-24",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "single",
+        "packagingPolicy": null
+      },
+      "error": "invalid_virtual_path"
+    },
+    {
+      "name": "0-25",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "../bad",
+        "packagingPolicy": null
+      },
+      "error": "invalid_virtual_path"
+    },
+    {
+      "name": "0-26",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "voice/..",
+        "packagingPolicy": null
+      },
+      "error": "invalid_virtual_path"
+    },
+    {
+      "name": "0-27",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "./voice/good.wav",
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "other",
+        "./voice/good.wav"
+      ]
+    },
+    {
+      "name": "0-28",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "//voice/name.wav",
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "other",
+        "voice/name.wav"
+      ]
+    },
+    {
+      "name": "0-29",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "　voice/generated.wav　",
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "other",
+        "voice/generated.wav"
+      ]
+    },
+    {
+      "name": "0-30",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": "auto"
+      },
+      "expected": [
+        "Original",
+        "other",
+        "assets/Original.wav"
+      ]
+    },
+    {
+      "name": "0-31",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": "include"
+      },
+      "expected": [
+        "Original",
+        "other",
+        "assets/Original.wav"
+      ]
+    },
+    {
+      "name": "0-32",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": "exclude"
+      },
+      "expected": [
+        "Original",
+        "other",
+        "assets/Original.wav"
+      ]
+    },
+    {
+      "name": "0-33",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "packagingPolicy": "invalid"
+      },
+      "error": "validation_error"
+    },
+    {
+      "name": "0-34",
+      "row": {
+        "Filename": "Synthetic.WAV",
+        "Name": "  Original  ",
+        "Kind": "audio",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": "Renamed",
+        "category": "bgm",
+        "virtualPath": "custom/final.wav",
+        "packagingPolicy": "include"
+      },
+      "expected": [
+        "Renamed",
+        "bgm",
+        "custom/final.wav"
+      ]
+    },
+    {
+      "name": "1-0",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0
+      },
+      "error": "validation_error"
+    },
+    {
+      "name": "1-1",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null
+      },
+      "error": "validation_error"
+    },
+    {
+      "name": "1-2",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": ""
+      },
+      "error": "validation_error"
+    },
+    {
+      "name": "1-3",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": "  ",
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "error": "invalid_display_name"
+    },
+    {
+      "name": "1-4",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": "　中文 é　",
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "中文 é",
+        "character",
+        "characters/中文 é"
+      ]
+    },
+    {
+      "name": "1-5",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": "nested/name",
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "nested/name",
+        "character",
+        "characters/nested/name"
+      ]
+    },
+    {
+      "name": "1-6",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": "../bad",
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "error": "invalid_virtual_path"
+    },
+    {
+      "name": "1-7",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "character",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "character",
+        "characters/Original"
+      ]
+    },
+    {
+      "name": "1-8",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "scene",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "scene",
+        "backgrounds/Original"
+      ]
+    },
+    {
+      "name": "1-9",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "cg",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "cg",
+        "cg/Original"
+      ]
+    },
+    {
+      "name": "1-10",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "bgm",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "bgm",
+        "bgm/Original"
+      ]
+    },
+    {
+      "name": "1-11",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "ambient",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "ambient",
+        "se/Original"
+      ]
+    },
+    {
+      "name": "1-12",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "sfx",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "sfx",
+        "se/Original"
+      ]
+    },
+    {
+      "name": "1-13",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "voice",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "voice",
+        "voice/Original"
+      ]
+    },
+    {
+      "name": "1-14",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "video",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "video",
+        "video/Original"
+      ]
+    },
+    {
+      "name": "1-15",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "font",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "font",
+        "fonts/Original"
+      ]
+    },
+    {
+      "name": "1-16",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "other",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "other",
+        "assets/Original"
+      ]
+    },
+    {
+      "name": "1-17",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "category": "invalid"
+      },
+      "error": "validation_error"
+    },
+    {
+      "name": "1-18",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "virtualPath": ""
+      },
+      "error": "validation_error"
+    },
+    {
+      "name": "1-19",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "  ",
+        "packagingPolicy": null
+      },
+      "error": "invalid_virtual_path"
+    },
+    {
+      "name": "1-20",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "/voice/generated.wav/",
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "character",
+        "voice/generated.wav"
+      ]
+    },
+    {
+      "name": "1-21",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "voice\\generated.wav",
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "character",
+        "voice/generated.wav"
+      ]
+    },
+    {
+      "name": "1-22",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "voice//./generated.wav",
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "character",
+        "voice//./generated.wav"
+      ]
+    },
+    {
+      "name": "1-23",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "voice/../bad",
+        "packagingPolicy": null
+      },
+      "error": "invalid_virtual_path"
+    },
+    {
+      "name": "1-24",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "single",
+        "packagingPolicy": null
+      },
+      "error": "invalid_virtual_path"
+    },
+    {
+      "name": "1-25",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "../bad",
+        "packagingPolicy": null
+      },
+      "error": "invalid_virtual_path"
+    },
+    {
+      "name": "1-26",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "voice/..",
+        "packagingPolicy": null
+      },
+      "error": "invalid_virtual_path"
+    },
+    {
+      "name": "1-27",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "./voice/good.wav",
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "character",
+        "./voice/good.wav"
+      ]
+    },
+    {
+      "name": "1-28",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "//voice/name.wav",
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "character",
+        "voice/name.wav"
+      ]
+    },
+    {
+      "name": "1-29",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "　voice/generated.wav　",
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "character",
+        "voice/generated.wav"
+      ]
+    },
+    {
+      "name": "1-30",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": "auto"
+      },
+      "expected": [
+        "Original",
+        "character",
+        "characters/Original"
+      ]
+    },
+    {
+      "name": "1-31",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": "include"
+      },
+      "expected": [
+        "Original",
+        "character",
+        "characters/Original"
+      ]
+    },
+    {
+      "name": "1-32",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": "exclude"
+      },
+      "expected": [
+        "Original",
+        "character",
+        "characters/Original"
+      ]
+    },
+    {
+      "name": "1-33",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "packagingPolicy": "invalid"
+      },
+      "error": "validation_error"
+    },
+    {
+      "name": "1-34",
+      "row": {
+        "Filename": ".hidden",
+        "Name": "Original",
+        "Kind": "image",
+        "Category": "character",
+        "Path": "characters/original"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": "Renamed",
+        "category": "bgm",
+        "virtualPath": "custom/final.wav",
+        "packagingPolicy": "include"
+      },
+      "expected": [
+        "Renamed",
+        "bgm",
+        "custom/final.wav"
+      ]
+    },
+    {
+      "name": "2-0",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0
+      },
+      "error": "validation_error"
+    },
+    {
+      "name": "2-1",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null
+      },
+      "error": "validation_error"
+    },
+    {
+      "name": "2-2",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": ""
+      },
+      "error": "validation_error"
+    },
+    {
+      "name": "2-3",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": "  ",
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "error": "invalid_display_name"
+    },
+    {
+      "name": "2-4",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": "　中文 é　",
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "中文 é",
+        "font",
+        "fonts/中文 é.ttf"
+      ]
+    },
+    {
+      "name": "2-5",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": "nested/name",
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "nested/name",
+        "font",
+        "fonts/nested/name.ttf"
+      ]
+    },
+    {
+      "name": "2-6",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": "../bad",
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "error": "invalid_virtual_path"
+    },
+    {
+      "name": "2-7",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "character",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "character",
+        "characters/Original.ttf"
+      ]
+    },
+    {
+      "name": "2-8",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "scene",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "scene",
+        "backgrounds/Original.ttf"
+      ]
+    },
+    {
+      "name": "2-9",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "cg",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "cg",
+        "cg/Original.ttf"
+      ]
+    },
+    {
+      "name": "2-10",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "bgm",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "bgm",
+        "bgm/Original.ttf"
+      ]
+    },
+    {
+      "name": "2-11",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "ambient",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "ambient",
+        "se/Original.ttf"
+      ]
+    },
+    {
+      "name": "2-12",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "sfx",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "sfx",
+        "se/Original.ttf"
+      ]
+    },
+    {
+      "name": "2-13",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "voice",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "voice",
+        "voice/Original.ttf"
+      ]
+    },
+    {
+      "name": "2-14",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "video",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "video",
+        "video/Original.ttf"
+      ]
+    },
+    {
+      "name": "2-15",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "font",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "font",
+        "fonts/Original.ttf"
+      ]
+    },
+    {
+      "name": "2-16",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "other",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "other",
+        "assets/Original.ttf"
+      ]
+    },
+    {
+      "name": "2-17",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "category": "invalid"
+      },
+      "error": "validation_error"
+    },
+    {
+      "name": "2-18",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "virtualPath": ""
+      },
+      "error": "validation_error"
+    },
+    {
+      "name": "2-19",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "  ",
+        "packagingPolicy": null
+      },
+      "error": "invalid_virtual_path"
+    },
+    {
+      "name": "2-20",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "/voice/generated.wav/",
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "font",
+        "voice/generated.wav"
+      ]
+    },
+    {
+      "name": "2-21",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "voice\\generated.wav",
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "font",
+        "voice/generated.wav"
+      ]
+    },
+    {
+      "name": "2-22",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "voice//./generated.wav",
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "font",
+        "voice//./generated.wav"
+      ]
+    },
+    {
+      "name": "2-23",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "voice/../bad",
+        "packagingPolicy": null
+      },
+      "error": "invalid_virtual_path"
+    },
+    {
+      "name": "2-24",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "single",
+        "packagingPolicy": null
+      },
+      "error": "invalid_virtual_path"
+    },
+    {
+      "name": "2-25",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "../bad",
+        "packagingPolicy": null
+      },
+      "error": "invalid_virtual_path"
+    },
+    {
+      "name": "2-26",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "voice/..",
+        "packagingPolicy": null
+      },
+      "error": "invalid_virtual_path"
+    },
+    {
+      "name": "2-27",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "./voice/good.wav",
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "font",
+        "./voice/good.wav"
+      ]
+    },
+    {
+      "name": "2-28",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "//voice/name.wav",
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "font",
+        "voice/name.wav"
+      ]
+    },
+    {
+      "name": "2-29",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "　voice/generated.wav　",
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "font",
+        "voice/generated.wav"
+      ]
+    },
+    {
+      "name": "2-30",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": "auto"
+      },
+      "expected": [
+        "Original",
+        "font",
+        "fonts/Original.ttf"
+      ]
+    },
+    {
+      "name": "2-31",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": "include"
+      },
+      "expected": [
+        "Original",
+        "font",
+        "fonts/Original.ttf"
+      ]
+    },
+    {
+      "name": "2-32",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": "exclude"
+      },
+      "expected": [
+        "Original",
+        "font",
+        "fonts/Original.ttf"
+      ]
+    },
+    {
+      "name": "2-33",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "packagingPolicy": "invalid"
+      },
+      "error": "validation_error"
+    },
+    {
+      "name": "2-34",
+      "row": {
+        "Filename": "Font.TTF",
+        "Name": "Original",
+        "Kind": "font",
+        "Category": null,
+        "Path": null
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": "Renamed",
+        "category": "bgm",
+        "virtualPath": "custom/final.wav",
+        "packagingPolicy": "include"
+      },
+      "expected": [
+        "Renamed",
+        "bgm",
+        "custom/final.wav"
+      ]
+    },
+    {
+      "name": "3-0",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0
+      },
+      "error": "validation_error"
+    },
+    {
+      "name": "3-1",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null
+      },
+      "error": "validation_error"
+    },
+    {
+      "name": "3-2",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": ""
+      },
+      "error": "validation_error"
+    },
+    {
+      "name": "3-3",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": "  ",
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "error": "invalid_display_name"
+    },
+    {
+      "name": "3-4",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": "　中文 é　",
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "中文 é",
+        "video",
+        "video/中文 é.mov"
+      ]
+    },
+    {
+      "name": "3-5",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": "nested/name",
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "nested/name",
+        "video",
+        "video/nested/name.mov"
+      ]
+    },
+    {
+      "name": "3-6",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": "../bad",
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "error": "invalid_virtual_path"
+    },
+    {
+      "name": "3-7",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "character",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "character",
+        "characters/Original.mov"
+      ]
+    },
+    {
+      "name": "3-8",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "scene",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "scene",
+        "backgrounds/Original.mov"
+      ]
+    },
+    {
+      "name": "3-9",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "cg",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "cg",
+        "cg/Original.mov"
+      ]
+    },
+    {
+      "name": "3-10",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "bgm",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "bgm",
+        "bgm/Original.mov"
+      ]
+    },
+    {
+      "name": "3-11",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "ambient",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "ambient",
+        "se/Original.mov"
+      ]
+    },
+    {
+      "name": "3-12",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "sfx",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "sfx",
+        "se/Original.mov"
+      ]
+    },
+    {
+      "name": "3-13",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "voice",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "voice",
+        "voice/Original.mov"
+      ]
+    },
+    {
+      "name": "3-14",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "video",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "video",
+        "video/Original.mov"
+      ]
+    },
+    {
+      "name": "3-15",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "font",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "font",
+        "fonts/Original.mov"
+      ]
+    },
+    {
+      "name": "3-16",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "other",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "other",
+        "assets/Original.mov"
+      ]
+    },
+    {
+      "name": "3-17",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "category": "invalid"
+      },
+      "error": "validation_error"
+    },
+    {
+      "name": "3-18",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "virtualPath": ""
+      },
+      "error": "validation_error"
+    },
+    {
+      "name": "3-19",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "  ",
+        "packagingPolicy": null
+      },
+      "error": "invalid_virtual_path"
+    },
+    {
+      "name": "3-20",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "/voice/generated.wav/",
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "video",
+        "voice/generated.wav"
+      ]
+    },
+    {
+      "name": "3-21",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "voice\\generated.wav",
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "video",
+        "voice/generated.wav"
+      ]
+    },
+    {
+      "name": "3-22",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "voice//./generated.wav",
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "video",
+        "voice//./generated.wav"
+      ]
+    },
+    {
+      "name": "3-23",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "voice/../bad",
+        "packagingPolicy": null
+      },
+      "error": "invalid_virtual_path"
+    },
+    {
+      "name": "3-24",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "single",
+        "packagingPolicy": null
+      },
+      "error": "invalid_virtual_path"
+    },
+    {
+      "name": "3-25",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "../bad",
+        "packagingPolicy": null
+      },
+      "error": "invalid_virtual_path"
+    },
+    {
+      "name": "3-26",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "voice/..",
+        "packagingPolicy": null
+      },
+      "error": "invalid_virtual_path"
+    },
+    {
+      "name": "3-27",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "./voice/good.wav",
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "video",
+        "./voice/good.wav"
+      ]
+    },
+    {
+      "name": "3-28",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "//voice/name.wav",
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "video",
+        "voice/name.wav"
+      ]
+    },
+    {
+      "name": "3-29",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "　voice/generated.wav　",
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "video",
+        "voice/generated.wav"
+      ]
+    },
+    {
+      "name": "3-30",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": "auto"
+      },
+      "expected": [
+        "Original",
+        "video",
+        "video/Original.mov"
+      ]
+    },
+    {
+      "name": "3-31",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": "include"
+      },
+      "expected": [
+        "Original",
+        "video",
+        "video/Original.mov"
+      ]
+    },
+    {
+      "name": "3-32",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": "exclude"
+      },
+      "expected": [
+        "Original",
+        "video",
+        "video/Original.mov"
+      ]
+    },
+    {
+      "name": "3-33",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "packagingPolicy": "invalid"
+      },
+      "error": "validation_error"
+    },
+    {
+      "name": "3-34",
+      "row": {
+        "Filename": "Movie.MOV",
+        "Name": "Original",
+        "Kind": "video",
+        "Category": "video",
+        "Path": "video/movie.mov"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": "Renamed",
+        "category": "bgm",
+        "virtualPath": "custom/final.wav",
+        "packagingPolicy": "include"
+      },
+      "expected": [
+        "Renamed",
+        "bgm",
+        "custom/final.wav"
+      ]
+    },
+    {
+      "name": "4-0",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0
+      },
+      "error": "validation_error"
+    },
+    {
+      "name": "4-1",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null
+      },
+      "error": "validation_error"
+    },
+    {
+      "name": "4-2",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": ""
+      },
+      "error": "validation_error"
+    },
+    {
+      "name": "4-3",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": "  ",
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "error": "invalid_display_name"
+    },
+    {
+      "name": "4-4",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": "　中文 é　",
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "中文 é",
+        "voice",
+        "voice/中文 é.wav"
+      ]
+    },
+    {
+      "name": "4-5",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": "nested/name",
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "nested/name",
+        "voice",
+        "voice/nested/name.wav"
+      ]
+    },
+    {
+      "name": "4-6",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": "../bad",
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "error": "invalid_virtual_path"
+    },
+    {
+      "name": "4-7",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "character",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "character",
+        "characters/Original.wav"
+      ]
+    },
+    {
+      "name": "4-8",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "scene",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "scene",
+        "backgrounds/Original.wav"
+      ]
+    },
+    {
+      "name": "4-9",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "cg",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "cg",
+        "cg/Original.wav"
+      ]
+    },
+    {
+      "name": "4-10",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "bgm",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "bgm",
+        "bgm/Original.wav"
+      ]
+    },
+    {
+      "name": "4-11",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "ambient",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "ambient",
+        "se/Original.wav"
+      ]
+    },
+    {
+      "name": "4-12",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "sfx",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "sfx",
+        "se/Original.wav"
+      ]
+    },
+    {
+      "name": "4-13",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "voice",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "voice",
+        "voice/Original.wav"
+      ]
+    },
+    {
+      "name": "4-14",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "video",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "video",
+        "video/Original.wav"
+      ]
+    },
+    {
+      "name": "4-15",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "font",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "font",
+        "fonts/Original.wav"
+      ]
+    },
+    {
+      "name": "4-16",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": "other",
+        "virtualPath": null,
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "other",
+        "assets/Original.wav"
+      ]
+    },
+    {
+      "name": "4-17",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "category": "invalid"
+      },
+      "error": "validation_error"
+    },
+    {
+      "name": "4-18",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "virtualPath": ""
+      },
+      "error": "validation_error"
+    },
+    {
+      "name": "4-19",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "  ",
+        "packagingPolicy": null
+      },
+      "error": "invalid_virtual_path"
+    },
+    {
+      "name": "4-20",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "/voice/generated.wav/",
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "voice",
+        "voice/generated.wav"
+      ]
+    },
+    {
+      "name": "4-21",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "voice\\generated.wav",
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "voice",
+        "voice/generated.wav"
+      ]
+    },
+    {
+      "name": "4-22",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "voice//./generated.wav",
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "voice",
+        "voice//./generated.wav"
+      ]
+    },
+    {
+      "name": "4-23",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "voice/../bad",
+        "packagingPolicy": null
+      },
+      "error": "invalid_virtual_path"
+    },
+    {
+      "name": "4-24",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "single",
+        "packagingPolicy": null
+      },
+      "error": "invalid_virtual_path"
+    },
+    {
+      "name": "4-25",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "../bad",
+        "packagingPolicy": null
+      },
+      "error": "invalid_virtual_path"
+    },
+    {
+      "name": "4-26",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "voice/..",
+        "packagingPolicy": null
+      },
+      "error": "invalid_virtual_path"
+    },
+    {
+      "name": "4-27",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "./voice/good.wav",
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "voice",
+        "./voice/good.wav"
+      ]
+    },
+    {
+      "name": "4-28",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "//voice/name.wav",
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "voice",
+        "voice/name.wav"
+      ]
+    },
+    {
+      "name": "4-29",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": "　voice/generated.wav　",
+        "packagingPolicy": null
+      },
+      "expected": [
+        "Original",
+        "voice",
+        "voice/generated.wav"
+      ]
+    },
+    {
+      "name": "4-30",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": "auto"
+      },
+      "expected": [
+        "Original",
+        "voice",
+        "voice/Original.wav"
+      ]
+    },
+    {
+      "name": "4-31",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": "include"
+      },
+      "expected": [
+        "Original",
+        "voice",
+        "voice/Original.wav"
+      ]
+    },
+    {
+      "name": "4-32",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": null,
+        "category": null,
+        "virtualPath": null,
+        "packagingPolicy": "exclude"
+      },
+      "expected": [
+        "Original",
+        "voice",
+        "voice/Original.wav"
+      ]
+    },
+    {
+      "name": "4-33",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "packagingPolicy": "invalid"
+      },
+      "error": "validation_error"
+    },
+    {
+      "name": "4-34",
+      "row": {
+        "Filename": "name.wav",
+        "Name": "Original",
+        "Kind": "audio",
+        "Category": "voice",
+        "Path": "voice/./old.wav"
+      },
+      "body": {
+        "expectedRevision": 0,
+        "displayName": "Renamed",
+        "category": "bgm",
+        "virtualPath": "custom/final.wav",
+        "packagingPolicy": "include"
+      },
+      "expected": [
+        "Renamed",
+        "bgm",
+        "custom/final.wav"
+      ]
+    }
+  ]
+}

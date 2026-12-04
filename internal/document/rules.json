@@ -1,0 +1,36 @@
+{
+  "character_theme_palette": [
+    "#E75B55",
+    "#4AA3DF",
+    "#46B978",
+    "#A56DE2",
+    "#E59B3D",
+    "#D85E9D",
+    "#32A6A0",
+    "#7586E5"
+  ],
+  "text_blocks": [
+    "dialogue",
+    "narration",
+    "storyParagraph",
+    "systemMessage"
+  ],
+  "point_blocks": [
+    "scene",
+    "showCg",
+    "hideCg",
+    "showCharacter",
+    "setStageCast",
+    "removeCharacter",
+    "audio",
+    "destroyScene",
+    "camera",
+    "resetCamera",
+    "particle",
+    "stageAnimation",
+    "floatingText",
+    "curtain",
+    "video",
+    "animateSprite"
+  ]
+}

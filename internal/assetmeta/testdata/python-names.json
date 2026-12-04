@@ -1,0 +1,5855 @@
+{
+  "source_sha256": "5e0dadf43a3c152907d0c59dcce3daaebeff679590199dba76ccf27e0cfe364f",
+  "cases": [
+    {
+      "category": "other",
+      "filenames": [
+        "plain.png",
+        "plain.png"
+      ],
+      "existing": [
+        "assets/plain.png",
+        "assets/Straße.PNG",
+        "assets/é.png",
+        "assets/test.PNG",
+        "assets/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "plain.png",
+          "finalName": "plain-2.png",
+          "virtualPath": "assets/plain-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "plain.png",
+          "finalName": "plain-3.png",
+          "virtualPath": "assets/plain-3.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "filenames": [
+        "folder/test.PNG",
+        "folder/test.PNG"
+      ],
+      "existing": [
+        "assets/plain.png",
+        "assets/Straße.PNG",
+        "assets/é.png",
+        "assets/test.PNG",
+        "assets/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "folder/test.PNG",
+          "finalName": "test-3.PNG",
+          "virtualPath": "assets/test-3.PNG",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "folder/test.PNG",
+          "finalName": "test-4.PNG",
+          "virtualPath": "assets/test-4.PNG",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "filenames": [
+        "folder\\test.png",
+        "folder\\test.png"
+      ],
+      "existing": [
+        "assets/plain.png",
+        "assets/Straße.PNG",
+        "assets/é.png",
+        "assets/test.PNG",
+        "assets/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "folder\\test.png",
+          "finalName": "test-3.png",
+          "virtualPath": "assets/test-3.png",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "folder\\test.png",
+          "finalName": "test-4.png",
+          "virtualPath": "assets/test-4.png",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "filenames": [
+        "../test.png",
+        "../test.png"
+      ],
+      "existing": [
+        "assets/plain.png",
+        "assets/Straße.PNG",
+        "assets/é.png",
+        "assets/test.PNG",
+        "assets/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "../test.png",
+          "finalName": "test-3.png",
+          "virtualPath": "assets/test-3.png",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "../test.png",
+          "finalName": "test-4.png",
+          "virtualPath": "assets/test-4.png",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "filenames": [
+        "",
+        ""
+      ],
+      "existing": [
+        "assets/plain.png",
+        "assets/Straße.PNG",
+        "assets/é.png",
+        "assets/test.PNG",
+        "assets/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "",
+          "finalName": "asset",
+          "virtualPath": "assets/asset",
+          "reasons": [
+            "空文件名已使用安全名称"
+          ]
+        },
+        {
+          "originalName": "",
+          "finalName": "asset-2",
+          "virtualPath": "assets/asset-2",
+          "reasons": [
+            "空文件名已使用安全名称",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "filenames": [
+        ".",
+        "."
+      ],
+      "existing": [
+        "assets/plain.png",
+        "assets/Straße.PNG",
+        "assets/é.png",
+        "assets/test.PNG",
+        "assets/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": ".",
+          "finalName": "asset",
+          "virtualPath": "assets/asset",
+          "reasons": [
+            "已移除原始路径",
+            "空文件名已使用安全名称"
+          ]
+        },
+        {
+          "originalName": ".",
+          "finalName": "asset-2",
+          "virtualPath": "assets/asset-2",
+          "reasons": [
+            "已移除原始路径",
+            "空文件名已使用安全名称",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "filenames": [
+        "..",
+        ".."
+      ],
+      "existing": [
+        "assets/plain.png",
+        "assets/Straße.PNG",
+        "assets/é.png",
+        "assets/test.PNG",
+        "assets/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "..",
+          "finalName": "asset",
+          "virtualPath": "assets/asset",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "空文件名已使用安全名称"
+          ]
+        },
+        {
+          "originalName": "..",
+          "finalName": "asset-2",
+          "virtualPath": "assets/asset-2",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "空文件名已使用安全名称",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "filenames": [
+        "/",
+        "/"
+      ],
+      "existing": [
+        "assets/plain.png",
+        "assets/Straße.PNG",
+        "assets/é.png",
+        "assets/test.PNG",
+        "assets/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "/",
+          "finalName": "asset",
+          "virtualPath": "assets/asset",
+          "reasons": [
+            "已移除原始路径",
+            "空文件名已使用安全名称"
+          ]
+        },
+        {
+          "originalName": "/",
+          "finalName": "asset-2",
+          "virtualPath": "assets/asset-2",
+          "reasons": [
+            "已移除原始路径",
+            "空文件名已使用安全名称",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "filenames": [
+        "a//b///",
+        "a//b///"
+      ],
+      "existing": [
+        "assets/plain.png",
+        "assets/Straße.PNG",
+        "assets/é.png",
+        "assets/test.PNG",
+        "assets/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "a//b///",
+          "finalName": "b",
+          "virtualPath": "assets/b",
+          "reasons": [
+            "已移除原始路径"
+          ]
+        },
+        {
+          "originalName": "a//b///",
+          "finalName": "b-2",
+          "virtualPath": "assets/b-2",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "filenames": [
+        " . ",
+        " . "
+      ],
+      "existing": [
+        "assets/plain.png",
+        "assets/Straße.PNG",
+        "assets/é.png",
+        "assets/test.PNG",
+        "assets/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": " . ",
+          "finalName": "asset. ",
+          "virtualPath": "assets/asset. ",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "空文件名已使用安全名称"
+          ]
+        },
+        {
+          "originalName": " . ",
+          "finalName": "asset-2. ",
+          "virtualPath": "assets/asset-2. ",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "空文件名已使用安全名称",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "filenames": [
+        "..hidden",
+        "..hidden"
+      ],
+      "existing": [
+        "assets/plain.png",
+        "assets/Straße.PNG",
+        "assets/é.png",
+        "assets/test.PNG",
+        "assets/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "..hidden",
+          "finalName": "..hidden",
+          "virtualPath": "assets/..hidden",
+          "reasons": []
+        },
+        {
+          "originalName": "..hidden",
+          "finalName": ".-2.hidden",
+          "virtualPath": "assets/.-2.hidden",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "filenames": [
+        "Straße.PNG",
+        "Straße.PNG"
+      ],
+      "existing": [
+        "assets/plain.png",
+        "assets/Straße.PNG",
+        "assets/é.png",
+        "assets/test.PNG",
+        "assets/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "Straße.PNG",
+          "finalName": "Straße-2.PNG",
+          "virtualPath": "assets/Straße-2.PNG",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "Straße.PNG",
+          "finalName": "Straße-3.PNG",
+          "virtualPath": "assets/Straße-3.PNG",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "filenames": [
+        "STRASSE.png",
+        "STRASSE.png"
+      ],
+      "existing": [
+        "assets/plain.png",
+        "assets/Straße.PNG",
+        "assets/é.png",
+        "assets/test.PNG",
+        "assets/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "STRASSE.png",
+          "finalName": "STRASSE-2.png",
+          "virtualPath": "assets/STRASSE-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "STRASSE.png",
+          "finalName": "STRASSE-3.png",
+          "virtualPath": "assets/STRASSE-3.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "filenames": [
+        "é.png",
+        "é.png"
+      ],
+      "existing": [
+        "assets/plain.png",
+        "assets/Straße.PNG",
+        "assets/é.png",
+        "assets/test.PNG",
+        "assets/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "é.png",
+          "finalName": "é-2.png",
+          "virtualPath": "assets/é-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "é.png",
+          "finalName": "é-3.png",
+          "virtualPath": "assets/é-3.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "filenames": [
+        "é.png",
+        "é.png"
+      ],
+      "existing": [
+        "assets/plain.png",
+        "assets/Straße.PNG",
+        "assets/é.png",
+        "assets/test.PNG",
+        "assets/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "é.png",
+          "finalName": "é-2.png",
+          "virtualPath": "assets/é-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "é.png",
+          "finalName": "é-3.png",
+          "virtualPath": "assets/é-3.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "filenames": [
+        "bad%#?&<>:\"|*.png",
+        "bad%#?&<>:\"|*.png"
+      ],
+      "existing": [
+        "assets/plain.png",
+        "assets/Straße.PNG",
+        "assets/é.png",
+        "assets/test.PNG",
+        "assets/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "bad%#?&<>:\"|*.png",
+          "finalName": "bad-.png",
+          "virtualPath": "assets/bad-.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "bad%#?&<>:\"|*.png",
+          "finalName": "bad--2.png",
+          "virtualPath": "assets/bad--2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "filenames": [
+        "control\u0000\u001f.png",
+        "control\u0000\u001f.png"
+      ],
+      "existing": [
+        "assets/plain.png",
+        "assets/Straße.PNG",
+        "assets/é.png",
+        "assets/test.PNG",
+        "assets/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "control\u0000\u001f.png",
+          "finalName": "control-.png",
+          "virtualPath": "assets/control-.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "control\u0000\u001f.png",
+          "finalName": "control--2.png",
+          "virtualPath": "assets/control--2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "filenames": [
+        "space  name.png",
+        "space  name.png"
+      ],
+      "existing": [
+        "assets/plain.png",
+        "assets/Straße.PNG",
+        "assets/é.png",
+        "assets/test.PNG",
+        "assets/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "space  name.png",
+          "finalName": "space name.png",
+          "virtualPath": "assets/space name.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "space  name.png",
+          "finalName": "space name-2.png",
+          "virtualPath": "assets/space name-2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "filenames": [
+        "a---b.png",
+        "a---b.png"
+      ],
+      "existing": [
+        "assets/plain.png",
+        "assets/Straße.PNG",
+        "assets/é.png",
+        "assets/test.PNG",
+        "assets/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "a---b.png",
+          "finalName": "a-b.png",
+          "virtualPath": "assets/a-b.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "a---b.png",
+          "finalName": "a-b-2.png",
+          "virtualPath": "assets/a-b-2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "filenames": [
+        "trailing.png. ",
+        "trailing.png. "
+      ],
+      "existing": [
+        "assets/plain.png",
+        "assets/Straße.PNG",
+        "assets/é.png",
+        "assets/test.PNG",
+        "assets/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "trailing.png. ",
+          "finalName": "trailing.png",
+          "virtualPath": "assets/trailing.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "trailing.png. ",
+          "finalName": "trailing-2.png",
+          "virtualPath": "assets/trailing-2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "filenames": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png"
+      ],
+      "existing": [
+        "assets/plain.png",
+        "assets/Straße.PNG",
+        "assets/é.png",
+        "assets/test.PNG",
+        "assets/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png",
+          "finalName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "virtualPath": "assets/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "reasons": []
+        },
+        {
+          "originalName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png",
+          "finalName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-2",
+          "virtualPath": "assets/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-2",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "filenames": [
+        "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭.png",
+        "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭.png"
+      ],
+      "existing": [
+        "assets/plain.png",
+        "assets/Straße.PNG",
+        "assets/é.png",
+        "assets/test.PNG",
+        "assets/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭.png",
+          "finalName": "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭",
+          "virtualPath": "assets/🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭",
+          "reasons": []
+        },
+        {
+          "originalName": "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭.png",
+          "finalName": "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭-2",
+          "virtualPath": "assets/🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭-2",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "filenames": [
+        ".profile",
+        ".profile"
+      ],
+      "existing": [
+        "assets/plain.png",
+        "assets/Straße.PNG",
+        "assets/é.png",
+        "assets/test.PNG",
+        "assets/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": ".profile",
+          "finalName": ".profile",
+          "virtualPath": "assets/.profile",
+          "reasons": []
+        },
+        {
+          "originalName": ".profile",
+          "finalName": ".profile-2",
+          "virtualPath": "assets/.profile-2",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "filenames": [
+        ".profile.png",
+        ".profile.png"
+      ],
+      "existing": [
+        "assets/plain.png",
+        "assets/Straße.PNG",
+        "assets/é.png",
+        "assets/test.PNG",
+        "assets/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": ".profile.png",
+          "finalName": ".profile.png",
+          "virtualPath": "assets/.profile.png",
+          "reasons": []
+        },
+        {
+          "originalName": ".profile.png",
+          "finalName": ".profile-2.png",
+          "virtualPath": "assets/.profile-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "filenames": [
+        "name.tar.gz",
+        "name.tar.gz"
+      ],
+      "existing": [
+        "assets/plain.png",
+        "assets/Straße.PNG",
+        "assets/é.png",
+        "assets/test.PNG",
+        "assets/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "name.tar.gz",
+          "finalName": "name.tar.gz",
+          "virtualPath": "assets/name.tar.gz",
+          "reasons": []
+        },
+        {
+          "originalName": "name.tar.gz",
+          "finalName": "name.tar-2.gz",
+          "virtualPath": "assets/name.tar-2.gz",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "filenames": [
+        "two..dots.png",
+        "two..dots.png"
+      ],
+      "existing": [
+        "assets/plain.png",
+        "assets/Straße.PNG",
+        "assets/é.png",
+        "assets/test.PNG",
+        "assets/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "two..dots.png",
+          "finalName": "two..dots.png",
+          "virtualPath": "assets/two..dots.png",
+          "reasons": []
+        },
+        {
+          "originalName": "two..dots.png",
+          "finalName": "two..dots-2.png",
+          "virtualPath": "assets/two..dots-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "filenames": [
+        "one\ntwo.png",
+        "one\ntwo.png"
+      ],
+      "existing": [
+        "assets/plain.png",
+        "assets/Straße.PNG",
+        "assets/é.png",
+        "assets/test.PNG",
+        "assets/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "one\ntwo.png",
+          "finalName": "one-two.png",
+          "virtualPath": "assets/one-two.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "one\ntwo.png",
+          "finalName": "one-two-2.png",
+          "virtualPath": "assets/one-two-2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "filenames": [
+        "\u001casset.png",
+        "\u001casset.png"
+      ],
+      "existing": [
+        "assets/plain.png",
+        "assets/Straße.PNG",
+        "assets/é.png",
+        "assets/test.PNG",
+        "assets/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "\u001casset.png",
+          "finalName": "-asset.png",
+          "virtualPath": "assets/-asset.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "\u001casset.png",
+          "finalName": "-asset-2.png",
+          "virtualPath": "assets/-asset-2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "filenames": [
+        "./same.png",
+        "./same.png"
+      ],
+      "existing": [
+        "assets/plain.png",
+        "assets/Straße.PNG",
+        "assets/é.png",
+        "assets/test.PNG",
+        "assets/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "./same.png",
+          "finalName": "same.png",
+          "virtualPath": "assets/same.png",
+          "reasons": [
+            "已移除原始路径"
+          ]
+        },
+        {
+          "originalName": "./same.png",
+          "finalName": "same-2.png",
+          "virtualPath": "assets/same-2.png",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "other",
+      "filenames": [
+        "trailing/.",
+        "trailing/."
+      ],
+      "existing": [
+        "assets/plain.png",
+        "assets/Straße.PNG",
+        "assets/é.png",
+        "assets/test.PNG",
+        "assets/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "trailing/.",
+          "finalName": "trailing",
+          "virtualPath": "assets/trailing",
+          "reasons": [
+            "已移除原始路径"
+          ]
+        },
+        {
+          "originalName": "trailing/.",
+          "finalName": "trailing-2",
+          "virtualPath": "assets/trailing-2",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "filenames": [
+        "plain.png",
+        "plain.png"
+      ],
+      "existing": [
+        "characters/plain.png",
+        "characters/Straße.PNG",
+        "characters/é.png",
+        "characters/test.PNG",
+        "characters/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "plain.png",
+          "finalName": "plain-2.png",
+          "virtualPath": "characters/plain-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "plain.png",
+          "finalName": "plain-3.png",
+          "virtualPath": "characters/plain-3.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "filenames": [
+        "folder/test.PNG",
+        "folder/test.PNG"
+      ],
+      "existing": [
+        "characters/plain.png",
+        "characters/Straße.PNG",
+        "characters/é.png",
+        "characters/test.PNG",
+        "characters/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "folder/test.PNG",
+          "finalName": "test-3.PNG",
+          "virtualPath": "characters/test-3.PNG",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "folder/test.PNG",
+          "finalName": "test-4.PNG",
+          "virtualPath": "characters/test-4.PNG",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "filenames": [
+        "folder\\test.png",
+        "folder\\test.png"
+      ],
+      "existing": [
+        "characters/plain.png",
+        "characters/Straße.PNG",
+        "characters/é.png",
+        "characters/test.PNG",
+        "characters/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "folder\\test.png",
+          "finalName": "test-3.png",
+          "virtualPath": "characters/test-3.png",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "folder\\test.png",
+          "finalName": "test-4.png",
+          "virtualPath": "characters/test-4.png",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "filenames": [
+        "../test.png",
+        "../test.png"
+      ],
+      "existing": [
+        "characters/plain.png",
+        "characters/Straße.PNG",
+        "characters/é.png",
+        "characters/test.PNG",
+        "characters/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "../test.png",
+          "finalName": "test-3.png",
+          "virtualPath": "characters/test-3.png",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "../test.png",
+          "finalName": "test-4.png",
+          "virtualPath": "characters/test-4.png",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "filenames": [
+        "",
+        ""
+      ],
+      "existing": [
+        "characters/plain.png",
+        "characters/Straße.PNG",
+        "characters/é.png",
+        "characters/test.PNG",
+        "characters/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "",
+          "finalName": "asset",
+          "virtualPath": "characters/asset",
+          "reasons": [
+            "空文件名已使用安全名称"
+          ]
+        },
+        {
+          "originalName": "",
+          "finalName": "asset-2",
+          "virtualPath": "characters/asset-2",
+          "reasons": [
+            "空文件名已使用安全名称",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "filenames": [
+        ".",
+        "."
+      ],
+      "existing": [
+        "characters/plain.png",
+        "characters/Straße.PNG",
+        "characters/é.png",
+        "characters/test.PNG",
+        "characters/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": ".",
+          "finalName": "asset",
+          "virtualPath": "characters/asset",
+          "reasons": [
+            "已移除原始路径",
+            "空文件名已使用安全名称"
+          ]
+        },
+        {
+          "originalName": ".",
+          "finalName": "asset-2",
+          "virtualPath": "characters/asset-2",
+          "reasons": [
+            "已移除原始路径",
+            "空文件名已使用安全名称",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "filenames": [
+        "..",
+        ".."
+      ],
+      "existing": [
+        "characters/plain.png",
+        "characters/Straße.PNG",
+        "characters/é.png",
+        "characters/test.PNG",
+        "characters/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "..",
+          "finalName": "asset",
+          "virtualPath": "characters/asset",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "空文件名已使用安全名称"
+          ]
+        },
+        {
+          "originalName": "..",
+          "finalName": "asset-2",
+          "virtualPath": "characters/asset-2",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "空文件名已使用安全名称",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "filenames": [
+        "/",
+        "/"
+      ],
+      "existing": [
+        "characters/plain.png",
+        "characters/Straße.PNG",
+        "characters/é.png",
+        "characters/test.PNG",
+        "characters/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "/",
+          "finalName": "asset",
+          "virtualPath": "characters/asset",
+          "reasons": [
+            "已移除原始路径",
+            "空文件名已使用安全名称"
+          ]
+        },
+        {
+          "originalName": "/",
+          "finalName": "asset-2",
+          "virtualPath": "characters/asset-2",
+          "reasons": [
+            "已移除原始路径",
+            "空文件名已使用安全名称",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "filenames": [
+        "a//b///",
+        "a//b///"
+      ],
+      "existing": [
+        "characters/plain.png",
+        "characters/Straße.PNG",
+        "characters/é.png",
+        "characters/test.PNG",
+        "characters/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "a//b///",
+          "finalName": "b",
+          "virtualPath": "characters/b",
+          "reasons": [
+            "已移除原始路径"
+          ]
+        },
+        {
+          "originalName": "a//b///",
+          "finalName": "b-2",
+          "virtualPath": "characters/b-2",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "filenames": [
+        " . ",
+        " . "
+      ],
+      "existing": [
+        "characters/plain.png",
+        "characters/Straße.PNG",
+        "characters/é.png",
+        "characters/test.PNG",
+        "characters/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": " . ",
+          "finalName": "asset. ",
+          "virtualPath": "characters/asset. ",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "空文件名已使用安全名称"
+          ]
+        },
+        {
+          "originalName": " . ",
+          "finalName": "asset-2. ",
+          "virtualPath": "characters/asset-2. ",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "空文件名已使用安全名称",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "filenames": [
+        "..hidden",
+        "..hidden"
+      ],
+      "existing": [
+        "characters/plain.png",
+        "characters/Straße.PNG",
+        "characters/é.png",
+        "characters/test.PNG",
+        "characters/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "..hidden",
+          "finalName": "..hidden",
+          "virtualPath": "characters/..hidden",
+          "reasons": []
+        },
+        {
+          "originalName": "..hidden",
+          "finalName": ".-2.hidden",
+          "virtualPath": "characters/.-2.hidden",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "filenames": [
+        "Straße.PNG",
+        "Straße.PNG"
+      ],
+      "existing": [
+        "characters/plain.png",
+        "characters/Straße.PNG",
+        "characters/é.png",
+        "characters/test.PNG",
+        "characters/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "Straße.PNG",
+          "finalName": "Straße-2.PNG",
+          "virtualPath": "characters/Straße-2.PNG",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "Straße.PNG",
+          "finalName": "Straße-3.PNG",
+          "virtualPath": "characters/Straße-3.PNG",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "filenames": [
+        "STRASSE.png",
+        "STRASSE.png"
+      ],
+      "existing": [
+        "characters/plain.png",
+        "characters/Straße.PNG",
+        "characters/é.png",
+        "characters/test.PNG",
+        "characters/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "STRASSE.png",
+          "finalName": "STRASSE-2.png",
+          "virtualPath": "characters/STRASSE-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "STRASSE.png",
+          "finalName": "STRASSE-3.png",
+          "virtualPath": "characters/STRASSE-3.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "filenames": [
+        "é.png",
+        "é.png"
+      ],
+      "existing": [
+        "characters/plain.png",
+        "characters/Straße.PNG",
+        "characters/é.png",
+        "characters/test.PNG",
+        "characters/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "é.png",
+          "finalName": "é-2.png",
+          "virtualPath": "characters/é-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "é.png",
+          "finalName": "é-3.png",
+          "virtualPath": "characters/é-3.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "filenames": [
+        "é.png",
+        "é.png"
+      ],
+      "existing": [
+        "characters/plain.png",
+        "characters/Straße.PNG",
+        "characters/é.png",
+        "characters/test.PNG",
+        "characters/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "é.png",
+          "finalName": "é-2.png",
+          "virtualPath": "characters/é-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "é.png",
+          "finalName": "é-3.png",
+          "virtualPath": "characters/é-3.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "filenames": [
+        "bad%#?&<>:\"|*.png",
+        "bad%#?&<>:\"|*.png"
+      ],
+      "existing": [
+        "characters/plain.png",
+        "characters/Straße.PNG",
+        "characters/é.png",
+        "characters/test.PNG",
+        "characters/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "bad%#?&<>:\"|*.png",
+          "finalName": "bad-.png",
+          "virtualPath": "characters/bad-.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "bad%#?&<>:\"|*.png",
+          "finalName": "bad--2.png",
+          "virtualPath": "characters/bad--2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "filenames": [
+        "control\u0000\u001f.png",
+        "control\u0000\u001f.png"
+      ],
+      "existing": [
+        "characters/plain.png",
+        "characters/Straße.PNG",
+        "characters/é.png",
+        "characters/test.PNG",
+        "characters/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "control\u0000\u001f.png",
+          "finalName": "control-.png",
+          "virtualPath": "characters/control-.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "control\u0000\u001f.png",
+          "finalName": "control--2.png",
+          "virtualPath": "characters/control--2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "filenames": [
+        "space  name.png",
+        "space  name.png"
+      ],
+      "existing": [
+        "characters/plain.png",
+        "characters/Straße.PNG",
+        "characters/é.png",
+        "characters/test.PNG",
+        "characters/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "space  name.png",
+          "finalName": "space name.png",
+          "virtualPath": "characters/space name.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "space  name.png",
+          "finalName": "space name-2.png",
+          "virtualPath": "characters/space name-2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "filenames": [
+        "a---b.png",
+        "a---b.png"
+      ],
+      "existing": [
+        "characters/plain.png",
+        "characters/Straße.PNG",
+        "characters/é.png",
+        "characters/test.PNG",
+        "characters/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "a---b.png",
+          "finalName": "a-b.png",
+          "virtualPath": "characters/a-b.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "a---b.png",
+          "finalName": "a-b-2.png",
+          "virtualPath": "characters/a-b-2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "filenames": [
+        "trailing.png. ",
+        "trailing.png. "
+      ],
+      "existing": [
+        "characters/plain.png",
+        "characters/Straße.PNG",
+        "characters/é.png",
+        "characters/test.PNG",
+        "characters/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "trailing.png. ",
+          "finalName": "trailing.png",
+          "virtualPath": "characters/trailing.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "trailing.png. ",
+          "finalName": "trailing-2.png",
+          "virtualPath": "characters/trailing-2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "filenames": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png"
+      ],
+      "existing": [
+        "characters/plain.png",
+        "characters/Straße.PNG",
+        "characters/é.png",
+        "characters/test.PNG",
+        "characters/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png",
+          "finalName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "virtualPath": "characters/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "reasons": []
+        },
+        {
+          "originalName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png",
+          "finalName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-2",
+          "virtualPath": "characters/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-2",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "filenames": [
+        "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭.png",
+        "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭.png"
+      ],
+      "existing": [
+        "characters/plain.png",
+        "characters/Straße.PNG",
+        "characters/é.png",
+        "characters/test.PNG",
+        "characters/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭.png",
+          "finalName": "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭",
+          "virtualPath": "characters/🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭",
+          "reasons": []
+        },
+        {
+          "originalName": "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭.png",
+          "finalName": "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭-2",
+          "virtualPath": "characters/🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭-2",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "filenames": [
+        ".profile",
+        ".profile"
+      ],
+      "existing": [
+        "characters/plain.png",
+        "characters/Straße.PNG",
+        "characters/é.png",
+        "characters/test.PNG",
+        "characters/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": ".profile",
+          "finalName": ".profile",
+          "virtualPath": "characters/.profile",
+          "reasons": []
+        },
+        {
+          "originalName": ".profile",
+          "finalName": ".profile-2",
+          "virtualPath": "characters/.profile-2",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "filenames": [
+        ".profile.png",
+        ".profile.png"
+      ],
+      "existing": [
+        "characters/plain.png",
+        "characters/Straße.PNG",
+        "characters/é.png",
+        "characters/test.PNG",
+        "characters/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": ".profile.png",
+          "finalName": ".profile.png",
+          "virtualPath": "characters/.profile.png",
+          "reasons": []
+        },
+        {
+          "originalName": ".profile.png",
+          "finalName": ".profile-2.png",
+          "virtualPath": "characters/.profile-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "filenames": [
+        "name.tar.gz",
+        "name.tar.gz"
+      ],
+      "existing": [
+        "characters/plain.png",
+        "characters/Straße.PNG",
+        "characters/é.png",
+        "characters/test.PNG",
+        "characters/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "name.tar.gz",
+          "finalName": "name.tar.gz",
+          "virtualPath": "characters/name.tar.gz",
+          "reasons": []
+        },
+        {
+          "originalName": "name.tar.gz",
+          "finalName": "name.tar-2.gz",
+          "virtualPath": "characters/name.tar-2.gz",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "filenames": [
+        "two..dots.png",
+        "two..dots.png"
+      ],
+      "existing": [
+        "characters/plain.png",
+        "characters/Straße.PNG",
+        "characters/é.png",
+        "characters/test.PNG",
+        "characters/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "two..dots.png",
+          "finalName": "two..dots.png",
+          "virtualPath": "characters/two..dots.png",
+          "reasons": []
+        },
+        {
+          "originalName": "two..dots.png",
+          "finalName": "two..dots-2.png",
+          "virtualPath": "characters/two..dots-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "filenames": [
+        "one\ntwo.png",
+        "one\ntwo.png"
+      ],
+      "existing": [
+        "characters/plain.png",
+        "characters/Straße.PNG",
+        "characters/é.png",
+        "characters/test.PNG",
+        "characters/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "one\ntwo.png",
+          "finalName": "one-two.png",
+          "virtualPath": "characters/one-two.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "one\ntwo.png",
+          "finalName": "one-two-2.png",
+          "virtualPath": "characters/one-two-2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "filenames": [
+        "\u001casset.png",
+        "\u001casset.png"
+      ],
+      "existing": [
+        "characters/plain.png",
+        "characters/Straße.PNG",
+        "characters/é.png",
+        "characters/test.PNG",
+        "characters/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "\u001casset.png",
+          "finalName": "-asset.png",
+          "virtualPath": "characters/-asset.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "\u001casset.png",
+          "finalName": "-asset-2.png",
+          "virtualPath": "characters/-asset-2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "filenames": [
+        "./same.png",
+        "./same.png"
+      ],
+      "existing": [
+        "characters/plain.png",
+        "characters/Straße.PNG",
+        "characters/é.png",
+        "characters/test.PNG",
+        "characters/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "./same.png",
+          "finalName": "same.png",
+          "virtualPath": "characters/same.png",
+          "reasons": [
+            "已移除原始路径"
+          ]
+        },
+        {
+          "originalName": "./same.png",
+          "finalName": "same-2.png",
+          "virtualPath": "characters/same-2.png",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "character",
+      "filenames": [
+        "trailing/.",
+        "trailing/."
+      ],
+      "existing": [
+        "characters/plain.png",
+        "characters/Straße.PNG",
+        "characters/é.png",
+        "characters/test.PNG",
+        "characters/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "trailing/.",
+          "finalName": "trailing",
+          "virtualPath": "characters/trailing",
+          "reasons": [
+            "已移除原始路径"
+          ]
+        },
+        {
+          "originalName": "trailing/.",
+          "finalName": "trailing-2",
+          "virtualPath": "characters/trailing-2",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "scene",
+      "filenames": [
+        "plain.png",
+        "plain.png"
+      ],
+      "existing": [
+        "backgrounds/plain.png",
+        "backgrounds/Straße.PNG",
+        "backgrounds/é.png",
+        "backgrounds/test.PNG",
+        "backgrounds/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "plain.png",
+          "finalName": "plain-2.png",
+          "virtualPath": "backgrounds/plain-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "plain.png",
+          "finalName": "plain-3.png",
+          "virtualPath": "backgrounds/plain-3.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "scene",
+      "filenames": [
+        "folder/test.PNG",
+        "folder/test.PNG"
+      ],
+      "existing": [
+        "backgrounds/plain.png",
+        "backgrounds/Straße.PNG",
+        "backgrounds/é.png",
+        "backgrounds/test.PNG",
+        "backgrounds/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "folder/test.PNG",
+          "finalName": "test-3.PNG",
+          "virtualPath": "backgrounds/test-3.PNG",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "folder/test.PNG",
+          "finalName": "test-4.PNG",
+          "virtualPath": "backgrounds/test-4.PNG",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "scene",
+      "filenames": [
+        "folder\\test.png",
+        "folder\\test.png"
+      ],
+      "existing": [
+        "backgrounds/plain.png",
+        "backgrounds/Straße.PNG",
+        "backgrounds/é.png",
+        "backgrounds/test.PNG",
+        "backgrounds/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "folder\\test.png",
+          "finalName": "test-3.png",
+          "virtualPath": "backgrounds/test-3.png",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "folder\\test.png",
+          "finalName": "test-4.png",
+          "virtualPath": "backgrounds/test-4.png",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "scene",
+      "filenames": [
+        "../test.png",
+        "../test.png"
+      ],
+      "existing": [
+        "backgrounds/plain.png",
+        "backgrounds/Straße.PNG",
+        "backgrounds/é.png",
+        "backgrounds/test.PNG",
+        "backgrounds/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "../test.png",
+          "finalName": "test-3.png",
+          "virtualPath": "backgrounds/test-3.png",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "../test.png",
+          "finalName": "test-4.png",
+          "virtualPath": "backgrounds/test-4.png",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "scene",
+      "filenames": [
+        "",
+        ""
+      ],
+      "existing": [
+        "backgrounds/plain.png",
+        "backgrounds/Straße.PNG",
+        "backgrounds/é.png",
+        "backgrounds/test.PNG",
+        "backgrounds/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "",
+          "finalName": "asset",
+          "virtualPath": "backgrounds/asset",
+          "reasons": [
+            "空文件名已使用安全名称"
+          ]
+        },
+        {
+          "originalName": "",
+          "finalName": "asset-2",
+          "virtualPath": "backgrounds/asset-2",
+          "reasons": [
+            "空文件名已使用安全名称",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "scene",
+      "filenames": [
+        ".",
+        "."
+      ],
+      "existing": [
+        "backgrounds/plain.png",
+        "backgrounds/Straße.PNG",
+        "backgrounds/é.png",
+        "backgrounds/test.PNG",
+        "backgrounds/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": ".",
+          "finalName": "asset",
+          "virtualPath": "backgrounds/asset",
+          "reasons": [
+            "已移除原始路径",
+            "空文件名已使用安全名称"
+          ]
+        },
+        {
+          "originalName": ".",
+          "finalName": "asset-2",
+          "virtualPath": "backgrounds/asset-2",
+          "reasons": [
+            "已移除原始路径",
+            "空文件名已使用安全名称",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "scene",
+      "filenames": [
+        "..",
+        ".."
+      ],
+      "existing": [
+        "backgrounds/plain.png",
+        "backgrounds/Straße.PNG",
+        "backgrounds/é.png",
+        "backgrounds/test.PNG",
+        "backgrounds/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "..",
+          "finalName": "asset",
+          "virtualPath": "backgrounds/asset",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "空文件名已使用安全名称"
+          ]
+        },
+        {
+          "originalName": "..",
+          "finalName": "asset-2",
+          "virtualPath": "backgrounds/asset-2",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "空文件名已使用安全名称",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "scene",
+      "filenames": [
+        "/",
+        "/"
+      ],
+      "existing": [
+        "backgrounds/plain.png",
+        "backgrounds/Straße.PNG",
+        "backgrounds/é.png",
+        "backgrounds/test.PNG",
+        "backgrounds/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "/",
+          "finalName": "asset",
+          "virtualPath": "backgrounds/asset",
+          "reasons": [
+            "已移除原始路径",
+            "空文件名已使用安全名称"
+          ]
+        },
+        {
+          "originalName": "/",
+          "finalName": "asset-2",
+          "virtualPath": "backgrounds/asset-2",
+          "reasons": [
+            "已移除原始路径",
+            "空文件名已使用安全名称",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "scene",
+      "filenames": [
+        "a//b///",
+        "a//b///"
+      ],
+      "existing": [
+        "backgrounds/plain.png",
+        "backgrounds/Straße.PNG",
+        "backgrounds/é.png",
+        "backgrounds/test.PNG",
+        "backgrounds/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "a//b///",
+          "finalName": "b",
+          "virtualPath": "backgrounds/b",
+          "reasons": [
+            "已移除原始路径"
+          ]
+        },
+        {
+          "originalName": "a//b///",
+          "finalName": "b-2",
+          "virtualPath": "backgrounds/b-2",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "scene",
+      "filenames": [
+        " . ",
+        " . "
+      ],
+      "existing": [
+        "backgrounds/plain.png",
+        "backgrounds/Straße.PNG",
+        "backgrounds/é.png",
+        "backgrounds/test.PNG",
+        "backgrounds/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": " . ",
+          "finalName": "asset. ",
+          "virtualPath": "backgrounds/asset. ",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "空文件名已使用安全名称"
+          ]
+        },
+        {
+          "originalName": " . ",
+          "finalName": "asset-2. ",
+          "virtualPath": "backgrounds/asset-2. ",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "空文件名已使用安全名称",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "scene",
+      "filenames": [
+        "..hidden",
+        "..hidden"
+      ],
+      "existing": [
+        "backgrounds/plain.png",
+        "backgrounds/Straße.PNG",
+        "backgrounds/é.png",
+        "backgrounds/test.PNG",
+        "backgrounds/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "..hidden",
+          "finalName": "..hidden",
+          "virtualPath": "backgrounds/..hidden",
+          "reasons": []
+        },
+        {
+          "originalName": "..hidden",
+          "finalName": ".-2.hidden",
+          "virtualPath": "backgrounds/.-2.hidden",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "scene",
+      "filenames": [
+        "Straße.PNG",
+        "Straße.PNG"
+      ],
+      "existing": [
+        "backgrounds/plain.png",
+        "backgrounds/Straße.PNG",
+        "backgrounds/é.png",
+        "backgrounds/test.PNG",
+        "backgrounds/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "Straße.PNG",
+          "finalName": "Straße-2.PNG",
+          "virtualPath": "backgrounds/Straße-2.PNG",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "Straße.PNG",
+          "finalName": "Straße-3.PNG",
+          "virtualPath": "backgrounds/Straße-3.PNG",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "scene",
+      "filenames": [
+        "STRASSE.png",
+        "STRASSE.png"
+      ],
+      "existing": [
+        "backgrounds/plain.png",
+        "backgrounds/Straße.PNG",
+        "backgrounds/é.png",
+        "backgrounds/test.PNG",
+        "backgrounds/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "STRASSE.png",
+          "finalName": "STRASSE-2.png",
+          "virtualPath": "backgrounds/STRASSE-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "STRASSE.png",
+          "finalName": "STRASSE-3.png",
+          "virtualPath": "backgrounds/STRASSE-3.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "scene",
+      "filenames": [
+        "é.png",
+        "é.png"
+      ],
+      "existing": [
+        "backgrounds/plain.png",
+        "backgrounds/Straße.PNG",
+        "backgrounds/é.png",
+        "backgrounds/test.PNG",
+        "backgrounds/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "é.png",
+          "finalName": "é-2.png",
+          "virtualPath": "backgrounds/é-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "é.png",
+          "finalName": "é-3.png",
+          "virtualPath": "backgrounds/é-3.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "scene",
+      "filenames": [
+        "é.png",
+        "é.png"
+      ],
+      "existing": [
+        "backgrounds/plain.png",
+        "backgrounds/Straße.PNG",
+        "backgrounds/é.png",
+        "backgrounds/test.PNG",
+        "backgrounds/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "é.png",
+          "finalName": "é-2.png",
+          "virtualPath": "backgrounds/é-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "é.png",
+          "finalName": "é-3.png",
+          "virtualPath": "backgrounds/é-3.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "scene",
+      "filenames": [
+        "bad%#?&<>:\"|*.png",
+        "bad%#?&<>:\"|*.png"
+      ],
+      "existing": [
+        "backgrounds/plain.png",
+        "backgrounds/Straße.PNG",
+        "backgrounds/é.png",
+        "backgrounds/test.PNG",
+        "backgrounds/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "bad%#?&<>:\"|*.png",
+          "finalName": "bad-.png",
+          "virtualPath": "backgrounds/bad-.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "bad%#?&<>:\"|*.png",
+          "finalName": "bad--2.png",
+          "virtualPath": "backgrounds/bad--2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "scene",
+      "filenames": [
+        "control\u0000\u001f.png",
+        "control\u0000\u001f.png"
+      ],
+      "existing": [
+        "backgrounds/plain.png",
+        "backgrounds/Straße.PNG",
+        "backgrounds/é.png",
+        "backgrounds/test.PNG",
+        "backgrounds/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "control\u0000\u001f.png",
+          "finalName": "control-.png",
+          "virtualPath": "backgrounds/control-.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "control\u0000\u001f.png",
+          "finalName": "control--2.png",
+          "virtualPath": "backgrounds/control--2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "scene",
+      "filenames": [
+        "space  name.png",
+        "space  name.png"
+      ],
+      "existing": [
+        "backgrounds/plain.png",
+        "backgrounds/Straße.PNG",
+        "backgrounds/é.png",
+        "backgrounds/test.PNG",
+        "backgrounds/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "space  name.png",
+          "finalName": "space name.png",
+          "virtualPath": "backgrounds/space name.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "space  name.png",
+          "finalName": "space name-2.png",
+          "virtualPath": "backgrounds/space name-2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "scene",
+      "filenames": [
+        "a---b.png",
+        "a---b.png"
+      ],
+      "existing": [
+        "backgrounds/plain.png",
+        "backgrounds/Straße.PNG",
+        "backgrounds/é.png",
+        "backgrounds/test.PNG",
+        "backgrounds/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "a---b.png",
+          "finalName": "a-b.png",
+          "virtualPath": "backgrounds/a-b.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "a---b.png",
+          "finalName": "a-b-2.png",
+          "virtualPath": "backgrounds/a-b-2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "scene",
+      "filenames": [
+        "trailing.png. ",
+        "trailing.png. "
+      ],
+      "existing": [
+        "backgrounds/plain.png",
+        "backgrounds/Straße.PNG",
+        "backgrounds/é.png",
+        "backgrounds/test.PNG",
+        "backgrounds/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "trailing.png. ",
+          "finalName": "trailing.png",
+          "virtualPath": "backgrounds/trailing.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "trailing.png. ",
+          "finalName": "trailing-2.png",
+          "virtualPath": "backgrounds/trailing-2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "scene",
+      "filenames": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png"
+      ],
+      "existing": [
+        "backgrounds/plain.png",
+        "backgrounds/Straße.PNG",
+        "backgrounds/é.png",
+        "backgrounds/test.PNG",
+        "backgrounds/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png",
+          "finalName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "virtualPath": "backgrounds/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "reasons": []
+        },
+        {
+          "originalName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png",
+          "finalName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-2",
+          "virtualPath": "backgrounds/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-2",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "scene",
+      "filenames": [
+        "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭.png",
+        "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭.png"
+      ],
+      "existing": [
+        "backgrounds/plain.png",
+        "backgrounds/Straße.PNG",
+        "backgrounds/é.png",
+        "backgrounds/test.PNG",
+        "backgrounds/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭.png",
+          "finalName": "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭",
+          "virtualPath": "backgrounds/🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭",
+          "reasons": []
+        },
+        {
+          "originalName": "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭.png",
+          "finalName": "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭-2",
+          "virtualPath": "backgrounds/🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭-2",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "scene",
+      "filenames": [
+        ".profile",
+        ".profile"
+      ],
+      "existing": [
+        "backgrounds/plain.png",
+        "backgrounds/Straße.PNG",
+        "backgrounds/é.png",
+        "backgrounds/test.PNG",
+        "backgrounds/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": ".profile",
+          "finalName": ".profile",
+          "virtualPath": "backgrounds/.profile",
+          "reasons": []
+        },
+        {
+          "originalName": ".profile",
+          "finalName": ".profile-2",
+          "virtualPath": "backgrounds/.profile-2",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "scene",
+      "filenames": [
+        ".profile.png",
+        ".profile.png"
+      ],
+      "existing": [
+        "backgrounds/plain.png",
+        "backgrounds/Straße.PNG",
+        "backgrounds/é.png",
+        "backgrounds/test.PNG",
+        "backgrounds/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": ".profile.png",
+          "finalName": ".profile.png",
+          "virtualPath": "backgrounds/.profile.png",
+          "reasons": []
+        },
+        {
+          "originalName": ".profile.png",
+          "finalName": ".profile-2.png",
+          "virtualPath": "backgrounds/.profile-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "scene",
+      "filenames": [
+        "name.tar.gz",
+        "name.tar.gz"
+      ],
+      "existing": [
+        "backgrounds/plain.png",
+        "backgrounds/Straße.PNG",
+        "backgrounds/é.png",
+        "backgrounds/test.PNG",
+        "backgrounds/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "name.tar.gz",
+          "finalName": "name.tar.gz",
+          "virtualPath": "backgrounds/name.tar.gz",
+          "reasons": []
+        },
+        {
+          "originalName": "name.tar.gz",
+          "finalName": "name.tar-2.gz",
+          "virtualPath": "backgrounds/name.tar-2.gz",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "scene",
+      "filenames": [
+        "two..dots.png",
+        "two..dots.png"
+      ],
+      "existing": [
+        "backgrounds/plain.png",
+        "backgrounds/Straße.PNG",
+        "backgrounds/é.png",
+        "backgrounds/test.PNG",
+        "backgrounds/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "two..dots.png",
+          "finalName": "two..dots.png",
+          "virtualPath": "backgrounds/two..dots.png",
+          "reasons": []
+        },
+        {
+          "originalName": "two..dots.png",
+          "finalName": "two..dots-2.png",
+          "virtualPath": "backgrounds/two..dots-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "scene",
+      "filenames": [
+        "one\ntwo.png",
+        "one\ntwo.png"
+      ],
+      "existing": [
+        "backgrounds/plain.png",
+        "backgrounds/Straße.PNG",
+        "backgrounds/é.png",
+        "backgrounds/test.PNG",
+        "backgrounds/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "one\ntwo.png",
+          "finalName": "one-two.png",
+          "virtualPath": "backgrounds/one-two.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "one\ntwo.png",
+          "finalName": "one-two-2.png",
+          "virtualPath": "backgrounds/one-two-2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "scene",
+      "filenames": [
+        "\u001casset.png",
+        "\u001casset.png"
+      ],
+      "existing": [
+        "backgrounds/plain.png",
+        "backgrounds/Straße.PNG",
+        "backgrounds/é.png",
+        "backgrounds/test.PNG",
+        "backgrounds/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "\u001casset.png",
+          "finalName": "-asset.png",
+          "virtualPath": "backgrounds/-asset.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "\u001casset.png",
+          "finalName": "-asset-2.png",
+          "virtualPath": "backgrounds/-asset-2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "scene",
+      "filenames": [
+        "./same.png",
+        "./same.png"
+      ],
+      "existing": [
+        "backgrounds/plain.png",
+        "backgrounds/Straße.PNG",
+        "backgrounds/é.png",
+        "backgrounds/test.PNG",
+        "backgrounds/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "./same.png",
+          "finalName": "same.png",
+          "virtualPath": "backgrounds/same.png",
+          "reasons": [
+            "已移除原始路径"
+          ]
+        },
+        {
+          "originalName": "./same.png",
+          "finalName": "same-2.png",
+          "virtualPath": "backgrounds/same-2.png",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "scene",
+      "filenames": [
+        "trailing/.",
+        "trailing/."
+      ],
+      "existing": [
+        "backgrounds/plain.png",
+        "backgrounds/Straße.PNG",
+        "backgrounds/é.png",
+        "backgrounds/test.PNG",
+        "backgrounds/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "trailing/.",
+          "finalName": "trailing",
+          "virtualPath": "backgrounds/trailing",
+          "reasons": [
+            "已移除原始路径"
+          ]
+        },
+        {
+          "originalName": "trailing/.",
+          "finalName": "trailing-2",
+          "virtualPath": "backgrounds/trailing-2",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "sfx",
+      "filenames": [
+        "plain.png",
+        "plain.png"
+      ],
+      "existing": [
+        "se/plain.png",
+        "se/Straße.PNG",
+        "se/é.png",
+        "se/test.PNG",
+        "se/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "plain.png",
+          "finalName": "plain-2.png",
+          "virtualPath": "se/plain-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "plain.png",
+          "finalName": "plain-3.png",
+          "virtualPath": "se/plain-3.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "sfx",
+      "filenames": [
+        "folder/test.PNG",
+        "folder/test.PNG"
+      ],
+      "existing": [
+        "se/plain.png",
+        "se/Straße.PNG",
+        "se/é.png",
+        "se/test.PNG",
+        "se/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "folder/test.PNG",
+          "finalName": "test-3.PNG",
+          "virtualPath": "se/test-3.PNG",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "folder/test.PNG",
+          "finalName": "test-4.PNG",
+          "virtualPath": "se/test-4.PNG",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "sfx",
+      "filenames": [
+        "folder\\test.png",
+        "folder\\test.png"
+      ],
+      "existing": [
+        "se/plain.png",
+        "se/Straße.PNG",
+        "se/é.png",
+        "se/test.PNG",
+        "se/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "folder\\test.png",
+          "finalName": "test-3.png",
+          "virtualPath": "se/test-3.png",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "folder\\test.png",
+          "finalName": "test-4.png",
+          "virtualPath": "se/test-4.png",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "sfx",
+      "filenames": [
+        "../test.png",
+        "../test.png"
+      ],
+      "existing": [
+        "se/plain.png",
+        "se/Straße.PNG",
+        "se/é.png",
+        "se/test.PNG",
+        "se/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "../test.png",
+          "finalName": "test-3.png",
+          "virtualPath": "se/test-3.png",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "../test.png",
+          "finalName": "test-4.png",
+          "virtualPath": "se/test-4.png",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "sfx",
+      "filenames": [
+        "",
+        ""
+      ],
+      "existing": [
+        "se/plain.png",
+        "se/Straße.PNG",
+        "se/é.png",
+        "se/test.PNG",
+        "se/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "",
+          "finalName": "asset",
+          "virtualPath": "se/asset",
+          "reasons": [
+            "空文件名已使用安全名称"
+          ]
+        },
+        {
+          "originalName": "",
+          "finalName": "asset-2",
+          "virtualPath": "se/asset-2",
+          "reasons": [
+            "空文件名已使用安全名称",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "sfx",
+      "filenames": [
+        ".",
+        "."
+      ],
+      "existing": [
+        "se/plain.png",
+        "se/Straße.PNG",
+        "se/é.png",
+        "se/test.PNG",
+        "se/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": ".",
+          "finalName": "asset",
+          "virtualPath": "se/asset",
+          "reasons": [
+            "已移除原始路径",
+            "空文件名已使用安全名称"
+          ]
+        },
+        {
+          "originalName": ".",
+          "finalName": "asset-2",
+          "virtualPath": "se/asset-2",
+          "reasons": [
+            "已移除原始路径",
+            "空文件名已使用安全名称",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "sfx",
+      "filenames": [
+        "..",
+        ".."
+      ],
+      "existing": [
+        "se/plain.png",
+        "se/Straße.PNG",
+        "se/é.png",
+        "se/test.PNG",
+        "se/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "..",
+          "finalName": "asset",
+          "virtualPath": "se/asset",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "空文件名已使用安全名称"
+          ]
+        },
+        {
+          "originalName": "..",
+          "finalName": "asset-2",
+          "virtualPath": "se/asset-2",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "空文件名已使用安全名称",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "sfx",
+      "filenames": [
+        "/",
+        "/"
+      ],
+      "existing": [
+        "se/plain.png",
+        "se/Straße.PNG",
+        "se/é.png",
+        "se/test.PNG",
+        "se/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "/",
+          "finalName": "asset",
+          "virtualPath": "se/asset",
+          "reasons": [
+            "已移除原始路径",
+            "空文件名已使用安全名称"
+          ]
+        },
+        {
+          "originalName": "/",
+          "finalName": "asset-2",
+          "virtualPath": "se/asset-2",
+          "reasons": [
+            "已移除原始路径",
+            "空文件名已使用安全名称",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "sfx",
+      "filenames": [
+        "a//b///",
+        "a//b///"
+      ],
+      "existing": [
+        "se/plain.png",
+        "se/Straße.PNG",
+        "se/é.png",
+        "se/test.PNG",
+        "se/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "a//b///",
+          "finalName": "b",
+          "virtualPath": "se/b",
+          "reasons": [
+            "已移除原始路径"
+          ]
+        },
+        {
+          "originalName": "a//b///",
+          "finalName": "b-2",
+          "virtualPath": "se/b-2",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "sfx",
+      "filenames": [
+        " . ",
+        " . "
+      ],
+      "existing": [
+        "se/plain.png",
+        "se/Straße.PNG",
+        "se/é.png",
+        "se/test.PNG",
+        "se/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": " . ",
+          "finalName": "asset. ",
+          "virtualPath": "se/asset. ",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "空文件名已使用安全名称"
+          ]
+        },
+        {
+          "originalName": " . ",
+          "finalName": "asset-2. ",
+          "virtualPath": "se/asset-2. ",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "空文件名已使用安全名称",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "sfx",
+      "filenames": [
+        "..hidden",
+        "..hidden"
+      ],
+      "existing": [
+        "se/plain.png",
+        "se/Straße.PNG",
+        "se/é.png",
+        "se/test.PNG",
+        "se/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "..hidden",
+          "finalName": "..hidden",
+          "virtualPath": "se/..hidden",
+          "reasons": []
+        },
+        {
+          "originalName": "..hidden",
+          "finalName": ".-2.hidden",
+          "virtualPath": "se/.-2.hidden",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "sfx",
+      "filenames": [
+        "Straße.PNG",
+        "Straße.PNG"
+      ],
+      "existing": [
+        "se/plain.png",
+        "se/Straße.PNG",
+        "se/é.png",
+        "se/test.PNG",
+        "se/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "Straße.PNG",
+          "finalName": "Straße-2.PNG",
+          "virtualPath": "se/Straße-2.PNG",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "Straße.PNG",
+          "finalName": "Straße-3.PNG",
+          "virtualPath": "se/Straße-3.PNG",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "sfx",
+      "filenames": [
+        "STRASSE.png",
+        "STRASSE.png"
+      ],
+      "existing": [
+        "se/plain.png",
+        "se/Straße.PNG",
+        "se/é.png",
+        "se/test.PNG",
+        "se/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "STRASSE.png",
+          "finalName": "STRASSE-2.png",
+          "virtualPath": "se/STRASSE-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "STRASSE.png",
+          "finalName": "STRASSE-3.png",
+          "virtualPath": "se/STRASSE-3.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "sfx",
+      "filenames": [
+        "é.png",
+        "é.png"
+      ],
+      "existing": [
+        "se/plain.png",
+        "se/Straße.PNG",
+        "se/é.png",
+        "se/test.PNG",
+        "se/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "é.png",
+          "finalName": "é-2.png",
+          "virtualPath": "se/é-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "é.png",
+          "finalName": "é-3.png",
+          "virtualPath": "se/é-3.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "sfx",
+      "filenames": [
+        "é.png",
+        "é.png"
+      ],
+      "existing": [
+        "se/plain.png",
+        "se/Straße.PNG",
+        "se/é.png",
+        "se/test.PNG",
+        "se/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "é.png",
+          "finalName": "é-2.png",
+          "virtualPath": "se/é-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "é.png",
+          "finalName": "é-3.png",
+          "virtualPath": "se/é-3.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "sfx",
+      "filenames": [
+        "bad%#?&<>:\"|*.png",
+        "bad%#?&<>:\"|*.png"
+      ],
+      "existing": [
+        "se/plain.png",
+        "se/Straße.PNG",
+        "se/é.png",
+        "se/test.PNG",
+        "se/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "bad%#?&<>:\"|*.png",
+          "finalName": "bad-.png",
+          "virtualPath": "se/bad-.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "bad%#?&<>:\"|*.png",
+          "finalName": "bad--2.png",
+          "virtualPath": "se/bad--2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "sfx",
+      "filenames": [
+        "control\u0000\u001f.png",
+        "control\u0000\u001f.png"
+      ],
+      "existing": [
+        "se/plain.png",
+        "se/Straße.PNG",
+        "se/é.png",
+        "se/test.PNG",
+        "se/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "control\u0000\u001f.png",
+          "finalName": "control-.png",
+          "virtualPath": "se/control-.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "control\u0000\u001f.png",
+          "finalName": "control--2.png",
+          "virtualPath": "se/control--2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "sfx",
+      "filenames": [
+        "space  name.png",
+        "space  name.png"
+      ],
+      "existing": [
+        "se/plain.png",
+        "se/Straße.PNG",
+        "se/é.png",
+        "se/test.PNG",
+        "se/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "space  name.png",
+          "finalName": "space name.png",
+          "virtualPath": "se/space name.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "space  name.png",
+          "finalName": "space name-2.png",
+          "virtualPath": "se/space name-2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "sfx",
+      "filenames": [
+        "a---b.png",
+        "a---b.png"
+      ],
+      "existing": [
+        "se/plain.png",
+        "se/Straße.PNG",
+        "se/é.png",
+        "se/test.PNG",
+        "se/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "a---b.png",
+          "finalName": "a-b.png",
+          "virtualPath": "se/a-b.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "a---b.png",
+          "finalName": "a-b-2.png",
+          "virtualPath": "se/a-b-2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "sfx",
+      "filenames": [
+        "trailing.png. ",
+        "trailing.png. "
+      ],
+      "existing": [
+        "se/plain.png",
+        "se/Straße.PNG",
+        "se/é.png",
+        "se/test.PNG",
+        "se/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "trailing.png. ",
+          "finalName": "trailing.png",
+          "virtualPath": "se/trailing.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "trailing.png. ",
+          "finalName": "trailing-2.png",
+          "virtualPath": "se/trailing-2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "sfx",
+      "filenames": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png"
+      ],
+      "existing": [
+        "se/plain.png",
+        "se/Straße.PNG",
+        "se/é.png",
+        "se/test.PNG",
+        "se/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png",
+          "finalName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "virtualPath": "se/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "reasons": []
+        },
+        {
+          "originalName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png",
+          "finalName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-2",
+          "virtualPath": "se/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-2",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "sfx",
+      "filenames": [
+        "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭.png",
+        "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭.png"
+      ],
+      "existing": [
+        "se/plain.png",
+        "se/Straße.PNG",
+        "se/é.png",
+        "se/test.PNG",
+        "se/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭.png",
+          "finalName": "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭",
+          "virtualPath": "se/🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭",
+          "reasons": []
+        },
+        {
+          "originalName": "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭.png",
+          "finalName": "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭-2",
+          "virtualPath": "se/🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭-2",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "sfx",
+      "filenames": [
+        ".profile",
+        ".profile"
+      ],
+      "existing": [
+        "se/plain.png",
+        "se/Straße.PNG",
+        "se/é.png",
+        "se/test.PNG",
+        "se/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": ".profile",
+          "finalName": ".profile",
+          "virtualPath": "se/.profile",
+          "reasons": []
+        },
+        {
+          "originalName": ".profile",
+          "finalName": ".profile-2",
+          "virtualPath": "se/.profile-2",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "sfx",
+      "filenames": [
+        ".profile.png",
+        ".profile.png"
+      ],
+      "existing": [
+        "se/plain.png",
+        "se/Straße.PNG",
+        "se/é.png",
+        "se/test.PNG",
+        "se/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": ".profile.png",
+          "finalName": ".profile.png",
+          "virtualPath": "se/.profile.png",
+          "reasons": []
+        },
+        {
+          "originalName": ".profile.png",
+          "finalName": ".profile-2.png",
+          "virtualPath": "se/.profile-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "sfx",
+      "filenames": [
+        "name.tar.gz",
+        "name.tar.gz"
+      ],
+      "existing": [
+        "se/plain.png",
+        "se/Straße.PNG",
+        "se/é.png",
+        "se/test.PNG",
+        "se/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "name.tar.gz",
+          "finalName": "name.tar.gz",
+          "virtualPath": "se/name.tar.gz",
+          "reasons": []
+        },
+        {
+          "originalName": "name.tar.gz",
+          "finalName": "name.tar-2.gz",
+          "virtualPath": "se/name.tar-2.gz",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "sfx",
+      "filenames": [
+        "two..dots.png",
+        "two..dots.png"
+      ],
+      "existing": [
+        "se/plain.png",
+        "se/Straße.PNG",
+        "se/é.png",
+        "se/test.PNG",
+        "se/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "two..dots.png",
+          "finalName": "two..dots.png",
+          "virtualPath": "se/two..dots.png",
+          "reasons": []
+        },
+        {
+          "originalName": "two..dots.png",
+          "finalName": "two..dots-2.png",
+          "virtualPath": "se/two..dots-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "sfx",
+      "filenames": [
+        "one\ntwo.png",
+        "one\ntwo.png"
+      ],
+      "existing": [
+        "se/plain.png",
+        "se/Straße.PNG",
+        "se/é.png",
+        "se/test.PNG",
+        "se/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "one\ntwo.png",
+          "finalName": "one-two.png",
+          "virtualPath": "se/one-two.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "one\ntwo.png",
+          "finalName": "one-two-2.png",
+          "virtualPath": "se/one-two-2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "sfx",
+      "filenames": [
+        "\u001casset.png",
+        "\u001casset.png"
+      ],
+      "existing": [
+        "se/plain.png",
+        "se/Straße.PNG",
+        "se/é.png",
+        "se/test.PNG",
+        "se/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "\u001casset.png",
+          "finalName": "-asset.png",
+          "virtualPath": "se/-asset.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "\u001casset.png",
+          "finalName": "-asset-2.png",
+          "virtualPath": "se/-asset-2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "sfx",
+      "filenames": [
+        "./same.png",
+        "./same.png"
+      ],
+      "existing": [
+        "se/plain.png",
+        "se/Straße.PNG",
+        "se/é.png",
+        "se/test.PNG",
+        "se/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "./same.png",
+          "finalName": "same.png",
+          "virtualPath": "se/same.png",
+          "reasons": [
+            "已移除原始路径"
+          ]
+        },
+        {
+          "originalName": "./same.png",
+          "finalName": "same-2.png",
+          "virtualPath": "se/same-2.png",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "sfx",
+      "filenames": [
+        "trailing/.",
+        "trailing/."
+      ],
+      "existing": [
+        "se/plain.png",
+        "se/Straße.PNG",
+        "se/é.png",
+        "se/test.PNG",
+        "se/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "trailing/.",
+          "finalName": "trailing",
+          "virtualPath": "se/trailing",
+          "reasons": [
+            "已移除原始路径"
+          ]
+        },
+        {
+          "originalName": "trailing/.",
+          "finalName": "trailing-2",
+          "virtualPath": "se/trailing-2",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "video",
+      "filenames": [
+        "plain.png",
+        "plain.png"
+      ],
+      "existing": [
+        "video/plain.png",
+        "video/Straße.PNG",
+        "video/é.png",
+        "video/test.PNG",
+        "video/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "plain.png",
+          "finalName": "plain-2.png",
+          "virtualPath": "video/plain-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "plain.png",
+          "finalName": "plain-3.png",
+          "virtualPath": "video/plain-3.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "video",
+      "filenames": [
+        "folder/test.PNG",
+        "folder/test.PNG"
+      ],
+      "existing": [
+        "video/plain.png",
+        "video/Straße.PNG",
+        "video/é.png",
+        "video/test.PNG",
+        "video/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "folder/test.PNG",
+          "finalName": "test-3.PNG",
+          "virtualPath": "video/test-3.PNG",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "folder/test.PNG",
+          "finalName": "test-4.PNG",
+          "virtualPath": "video/test-4.PNG",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "video",
+      "filenames": [
+        "folder\\test.png",
+        "folder\\test.png"
+      ],
+      "existing": [
+        "video/plain.png",
+        "video/Straße.PNG",
+        "video/é.png",
+        "video/test.PNG",
+        "video/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "folder\\test.png",
+          "finalName": "test-3.png",
+          "virtualPath": "video/test-3.png",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "folder\\test.png",
+          "finalName": "test-4.png",
+          "virtualPath": "video/test-4.png",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "video",
+      "filenames": [
+        "../test.png",
+        "../test.png"
+      ],
+      "existing": [
+        "video/plain.png",
+        "video/Straße.PNG",
+        "video/é.png",
+        "video/test.PNG",
+        "video/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "../test.png",
+          "finalName": "test-3.png",
+          "virtualPath": "video/test-3.png",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "../test.png",
+          "finalName": "test-4.png",
+          "virtualPath": "video/test-4.png",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "video",
+      "filenames": [
+        "",
+        ""
+      ],
+      "existing": [
+        "video/plain.png",
+        "video/Straße.PNG",
+        "video/é.png",
+        "video/test.PNG",
+        "video/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "",
+          "finalName": "asset",
+          "virtualPath": "video/asset",
+          "reasons": [
+            "空文件名已使用安全名称"
+          ]
+        },
+        {
+          "originalName": "",
+          "finalName": "asset-2",
+          "virtualPath": "video/asset-2",
+          "reasons": [
+            "空文件名已使用安全名称",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "video",
+      "filenames": [
+        ".",
+        "."
+      ],
+      "existing": [
+        "video/plain.png",
+        "video/Straße.PNG",
+        "video/é.png",
+        "video/test.PNG",
+        "video/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": ".",
+          "finalName": "asset",
+          "virtualPath": "video/asset",
+          "reasons": [
+            "已移除原始路径",
+            "空文件名已使用安全名称"
+          ]
+        },
+        {
+          "originalName": ".",
+          "finalName": "asset-2",
+          "virtualPath": "video/asset-2",
+          "reasons": [
+            "已移除原始路径",
+            "空文件名已使用安全名称",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "video",
+      "filenames": [
+        "..",
+        ".."
+      ],
+      "existing": [
+        "video/plain.png",
+        "video/Straße.PNG",
+        "video/é.png",
+        "video/test.PNG",
+        "video/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "..",
+          "finalName": "asset",
+          "virtualPath": "video/asset",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "空文件名已使用安全名称"
+          ]
+        },
+        {
+          "originalName": "..",
+          "finalName": "asset-2",
+          "virtualPath": "video/asset-2",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "空文件名已使用安全名称",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "video",
+      "filenames": [
+        "/",
+        "/"
+      ],
+      "existing": [
+        "video/plain.png",
+        "video/Straße.PNG",
+        "video/é.png",
+        "video/test.PNG",
+        "video/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "/",
+          "finalName": "asset",
+          "virtualPath": "video/asset",
+          "reasons": [
+            "已移除原始路径",
+            "空文件名已使用安全名称"
+          ]
+        },
+        {
+          "originalName": "/",
+          "finalName": "asset-2",
+          "virtualPath": "video/asset-2",
+          "reasons": [
+            "已移除原始路径",
+            "空文件名已使用安全名称",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "video",
+      "filenames": [
+        "a//b///",
+        "a//b///"
+      ],
+      "existing": [
+        "video/plain.png",
+        "video/Straße.PNG",
+        "video/é.png",
+        "video/test.PNG",
+        "video/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "a//b///",
+          "finalName": "b",
+          "virtualPath": "video/b",
+          "reasons": [
+            "已移除原始路径"
+          ]
+        },
+        {
+          "originalName": "a//b///",
+          "finalName": "b-2",
+          "virtualPath": "video/b-2",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "video",
+      "filenames": [
+        " . ",
+        " . "
+      ],
+      "existing": [
+        "video/plain.png",
+        "video/Straße.PNG",
+        "video/é.png",
+        "video/test.PNG",
+        "video/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": " . ",
+          "finalName": "asset. ",
+          "virtualPath": "video/asset. ",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "空文件名已使用安全名称"
+          ]
+        },
+        {
+          "originalName": " . ",
+          "finalName": "asset-2. ",
+          "virtualPath": "video/asset-2. ",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "空文件名已使用安全名称",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "video",
+      "filenames": [
+        "..hidden",
+        "..hidden"
+      ],
+      "existing": [
+        "video/plain.png",
+        "video/Straße.PNG",
+        "video/é.png",
+        "video/test.PNG",
+        "video/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "..hidden",
+          "finalName": "..hidden",
+          "virtualPath": "video/..hidden",
+          "reasons": []
+        },
+        {
+          "originalName": "..hidden",
+          "finalName": ".-2.hidden",
+          "virtualPath": "video/.-2.hidden",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "video",
+      "filenames": [
+        "Straße.PNG",
+        "Straße.PNG"
+      ],
+      "existing": [
+        "video/plain.png",
+        "video/Straße.PNG",
+        "video/é.png",
+        "video/test.PNG",
+        "video/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "Straße.PNG",
+          "finalName": "Straße-2.PNG",
+          "virtualPath": "video/Straße-2.PNG",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "Straße.PNG",
+          "finalName": "Straße-3.PNG",
+          "virtualPath": "video/Straße-3.PNG",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "video",
+      "filenames": [
+        "STRASSE.png",
+        "STRASSE.png"
+      ],
+      "existing": [
+        "video/plain.png",
+        "video/Straße.PNG",
+        "video/é.png",
+        "video/test.PNG",
+        "video/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "STRASSE.png",
+          "finalName": "STRASSE-2.png",
+          "virtualPath": "video/STRASSE-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "STRASSE.png",
+          "finalName": "STRASSE-3.png",
+          "virtualPath": "video/STRASSE-3.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "video",
+      "filenames": [
+        "é.png",
+        "é.png"
+      ],
+      "existing": [
+        "video/plain.png",
+        "video/Straße.PNG",
+        "video/é.png",
+        "video/test.PNG",
+        "video/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "é.png",
+          "finalName": "é-2.png",
+          "virtualPath": "video/é-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "é.png",
+          "finalName": "é-3.png",
+          "virtualPath": "video/é-3.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "video",
+      "filenames": [
+        "é.png",
+        "é.png"
+      ],
+      "existing": [
+        "video/plain.png",
+        "video/Straße.PNG",
+        "video/é.png",
+        "video/test.PNG",
+        "video/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "é.png",
+          "finalName": "é-2.png",
+          "virtualPath": "video/é-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "é.png",
+          "finalName": "é-3.png",
+          "virtualPath": "video/é-3.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "video",
+      "filenames": [
+        "bad%#?&<>:\"|*.png",
+        "bad%#?&<>:\"|*.png"
+      ],
+      "existing": [
+        "video/plain.png",
+        "video/Straße.PNG",
+        "video/é.png",
+        "video/test.PNG",
+        "video/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "bad%#?&<>:\"|*.png",
+          "finalName": "bad-.png",
+          "virtualPath": "video/bad-.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "bad%#?&<>:\"|*.png",
+          "finalName": "bad--2.png",
+          "virtualPath": "video/bad--2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "video",
+      "filenames": [
+        "control\u0000\u001f.png",
+        "control\u0000\u001f.png"
+      ],
+      "existing": [
+        "video/plain.png",
+        "video/Straße.PNG",
+        "video/é.png",
+        "video/test.PNG",
+        "video/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "control\u0000\u001f.png",
+          "finalName": "control-.png",
+          "virtualPath": "video/control-.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "control\u0000\u001f.png",
+          "finalName": "control--2.png",
+          "virtualPath": "video/control--2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "video",
+      "filenames": [
+        "space  name.png",
+        "space  name.png"
+      ],
+      "existing": [
+        "video/plain.png",
+        "video/Straße.PNG",
+        "video/é.png",
+        "video/test.PNG",
+        "video/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "space  name.png",
+          "finalName": "space name.png",
+          "virtualPath": "video/space name.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "space  name.png",
+          "finalName": "space name-2.png",
+          "virtualPath": "video/space name-2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "video",
+      "filenames": [
+        "a---b.png",
+        "a---b.png"
+      ],
+      "existing": [
+        "video/plain.png",
+        "video/Straße.PNG",
+        "video/é.png",
+        "video/test.PNG",
+        "video/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "a---b.png",
+          "finalName": "a-b.png",
+          "virtualPath": "video/a-b.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "a---b.png",
+          "finalName": "a-b-2.png",
+          "virtualPath": "video/a-b-2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "video",
+      "filenames": [
+        "trailing.png. ",
+        "trailing.png. "
+      ],
+      "existing": [
+        "video/plain.png",
+        "video/Straße.PNG",
+        "video/é.png",
+        "video/test.PNG",
+        "video/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "trailing.png. ",
+          "finalName": "trailing.png",
+          "virtualPath": "video/trailing.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "trailing.png. ",
+          "finalName": "trailing-2.png",
+          "virtualPath": "video/trailing-2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "video",
+      "filenames": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png"
+      ],
+      "existing": [
+        "video/plain.png",
+        "video/Straße.PNG",
+        "video/é.png",
+        "video/test.PNG",
+        "video/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png",
+          "finalName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "virtualPath": "video/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "reasons": []
+        },
+        {
+          "originalName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png",
+          "finalName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-2",
+          "virtualPath": "video/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-2",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "video",
+      "filenames": [
+        "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭.png",
+        "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭.png"
+      ],
+      "existing": [
+        "video/plain.png",
+        "video/Straße.PNG",
+        "video/é.png",
+        "video/test.PNG",
+        "video/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭.png",
+          "finalName": "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭",
+          "virtualPath": "video/🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭",
+          "reasons": []
+        },
+        {
+          "originalName": "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭.png",
+          "finalName": "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭-2",
+          "virtualPath": "video/🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭-2",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "video",
+      "filenames": [
+        ".profile",
+        ".profile"
+      ],
+      "existing": [
+        "video/plain.png",
+        "video/Straße.PNG",
+        "video/é.png",
+        "video/test.PNG",
+        "video/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": ".profile",
+          "finalName": ".profile",
+          "virtualPath": "video/.profile",
+          "reasons": []
+        },
+        {
+          "originalName": ".profile",
+          "finalName": ".profile-2",
+          "virtualPath": "video/.profile-2",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "video",
+      "filenames": [
+        ".profile.png",
+        ".profile.png"
+      ],
+      "existing": [
+        "video/plain.png",
+        "video/Straße.PNG",
+        "video/é.png",
+        "video/test.PNG",
+        "video/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": ".profile.png",
+          "finalName": ".profile.png",
+          "virtualPath": "video/.profile.png",
+          "reasons": []
+        },
+        {
+          "originalName": ".profile.png",
+          "finalName": ".profile-2.png",
+          "virtualPath": "video/.profile-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "video",
+      "filenames": [
+        "name.tar.gz",
+        "name.tar.gz"
+      ],
+      "existing": [
+        "video/plain.png",
+        "video/Straße.PNG",
+        "video/é.png",
+        "video/test.PNG",
+        "video/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "name.tar.gz",
+          "finalName": "name.tar.gz",
+          "virtualPath": "video/name.tar.gz",
+          "reasons": []
+        },
+        {
+          "originalName": "name.tar.gz",
+          "finalName": "name.tar-2.gz",
+          "virtualPath": "video/name.tar-2.gz",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "video",
+      "filenames": [
+        "two..dots.png",
+        "two..dots.png"
+      ],
+      "existing": [
+        "video/plain.png",
+        "video/Straße.PNG",
+        "video/é.png",
+        "video/test.PNG",
+        "video/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "two..dots.png",
+          "finalName": "two..dots.png",
+          "virtualPath": "video/two..dots.png",
+          "reasons": []
+        },
+        {
+          "originalName": "two..dots.png",
+          "finalName": "two..dots-2.png",
+          "virtualPath": "video/two..dots-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "video",
+      "filenames": [
+        "one\ntwo.png",
+        "one\ntwo.png"
+      ],
+      "existing": [
+        "video/plain.png",
+        "video/Straße.PNG",
+        "video/é.png",
+        "video/test.PNG",
+        "video/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "one\ntwo.png",
+          "finalName": "one-two.png",
+          "virtualPath": "video/one-two.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "one\ntwo.png",
+          "finalName": "one-two-2.png",
+          "virtualPath": "video/one-two-2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "video",
+      "filenames": [
+        "\u001casset.png",
+        "\u001casset.png"
+      ],
+      "existing": [
+        "video/plain.png",
+        "video/Straße.PNG",
+        "video/é.png",
+        "video/test.PNG",
+        "video/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "\u001casset.png",
+          "finalName": "-asset.png",
+          "virtualPath": "video/-asset.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "\u001casset.png",
+          "finalName": "-asset-2.png",
+          "virtualPath": "video/-asset-2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "video",
+      "filenames": [
+        "./same.png",
+        "./same.png"
+      ],
+      "existing": [
+        "video/plain.png",
+        "video/Straße.PNG",
+        "video/é.png",
+        "video/test.PNG",
+        "video/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "./same.png",
+          "finalName": "same.png",
+          "virtualPath": "video/same.png",
+          "reasons": [
+            "已移除原始路径"
+          ]
+        },
+        {
+          "originalName": "./same.png",
+          "finalName": "same-2.png",
+          "virtualPath": "video/same-2.png",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "video",
+      "filenames": [
+        "trailing/.",
+        "trailing/."
+      ],
+      "existing": [
+        "video/plain.png",
+        "video/Straße.PNG",
+        "video/é.png",
+        "video/test.PNG",
+        "video/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "trailing/.",
+          "finalName": "trailing",
+          "virtualPath": "video/trailing",
+          "reasons": [
+            "已移除原始路径"
+          ]
+        },
+        {
+          "originalName": "trailing/.",
+          "finalName": "trailing-2",
+          "virtualPath": "video/trailing-2",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "font",
+      "filenames": [
+        "plain.png",
+        "plain.png"
+      ],
+      "existing": [
+        "fonts/plain.png",
+        "fonts/Straße.PNG",
+        "fonts/é.png",
+        "fonts/test.PNG",
+        "fonts/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "plain.png",
+          "finalName": "plain-2.png",
+          "virtualPath": "fonts/plain-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "plain.png",
+          "finalName": "plain-3.png",
+          "virtualPath": "fonts/plain-3.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "font",
+      "filenames": [
+        "folder/test.PNG",
+        "folder/test.PNG"
+      ],
+      "existing": [
+        "fonts/plain.png",
+        "fonts/Straße.PNG",
+        "fonts/é.png",
+        "fonts/test.PNG",
+        "fonts/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "folder/test.PNG",
+          "finalName": "test-3.PNG",
+          "virtualPath": "fonts/test-3.PNG",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "folder/test.PNG",
+          "finalName": "test-4.PNG",
+          "virtualPath": "fonts/test-4.PNG",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "font",
+      "filenames": [
+        "folder\\test.png",
+        "folder\\test.png"
+      ],
+      "existing": [
+        "fonts/plain.png",
+        "fonts/Straße.PNG",
+        "fonts/é.png",
+        "fonts/test.PNG",
+        "fonts/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "folder\\test.png",
+          "finalName": "test-3.png",
+          "virtualPath": "fonts/test-3.png",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "folder\\test.png",
+          "finalName": "test-4.png",
+          "virtualPath": "fonts/test-4.png",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "font",
+      "filenames": [
+        "../test.png",
+        "../test.png"
+      ],
+      "existing": [
+        "fonts/plain.png",
+        "fonts/Straße.PNG",
+        "fonts/é.png",
+        "fonts/test.PNG",
+        "fonts/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "../test.png",
+          "finalName": "test-3.png",
+          "virtualPath": "fonts/test-3.png",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "../test.png",
+          "finalName": "test-4.png",
+          "virtualPath": "fonts/test-4.png",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "font",
+      "filenames": [
+        "",
+        ""
+      ],
+      "existing": [
+        "fonts/plain.png",
+        "fonts/Straße.PNG",
+        "fonts/é.png",
+        "fonts/test.PNG",
+        "fonts/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "",
+          "finalName": "asset",
+          "virtualPath": "fonts/asset",
+          "reasons": [
+            "空文件名已使用安全名称"
+          ]
+        },
+        {
+          "originalName": "",
+          "finalName": "asset-2",
+          "virtualPath": "fonts/asset-2",
+          "reasons": [
+            "空文件名已使用安全名称",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "font",
+      "filenames": [
+        ".",
+        "."
+      ],
+      "existing": [
+        "fonts/plain.png",
+        "fonts/Straße.PNG",
+        "fonts/é.png",
+        "fonts/test.PNG",
+        "fonts/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": ".",
+          "finalName": "asset",
+          "virtualPath": "fonts/asset",
+          "reasons": [
+            "已移除原始路径",
+            "空文件名已使用安全名称"
+          ]
+        },
+        {
+          "originalName": ".",
+          "finalName": "asset-2",
+          "virtualPath": "fonts/asset-2",
+          "reasons": [
+            "已移除原始路径",
+            "空文件名已使用安全名称",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "font",
+      "filenames": [
+        "..",
+        ".."
+      ],
+      "existing": [
+        "fonts/plain.png",
+        "fonts/Straße.PNG",
+        "fonts/é.png",
+        "fonts/test.PNG",
+        "fonts/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "..",
+          "finalName": "asset",
+          "virtualPath": "fonts/asset",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "空文件名已使用安全名称"
+          ]
+        },
+        {
+          "originalName": "..",
+          "finalName": "asset-2",
+          "virtualPath": "fonts/asset-2",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "空文件名已使用安全名称",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "font",
+      "filenames": [
+        "/",
+        "/"
+      ],
+      "existing": [
+        "fonts/plain.png",
+        "fonts/Straße.PNG",
+        "fonts/é.png",
+        "fonts/test.PNG",
+        "fonts/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "/",
+          "finalName": "asset",
+          "virtualPath": "fonts/asset",
+          "reasons": [
+            "已移除原始路径",
+            "空文件名已使用安全名称"
+          ]
+        },
+        {
+          "originalName": "/",
+          "finalName": "asset-2",
+          "virtualPath": "fonts/asset-2",
+          "reasons": [
+            "已移除原始路径",
+            "空文件名已使用安全名称",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "font",
+      "filenames": [
+        "a//b///",
+        "a//b///"
+      ],
+      "existing": [
+        "fonts/plain.png",
+        "fonts/Straße.PNG",
+        "fonts/é.png",
+        "fonts/test.PNG",
+        "fonts/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "a//b///",
+          "finalName": "b",
+          "virtualPath": "fonts/b",
+          "reasons": [
+            "已移除原始路径"
+          ]
+        },
+        {
+          "originalName": "a//b///",
+          "finalName": "b-2",
+          "virtualPath": "fonts/b-2",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "font",
+      "filenames": [
+        " . ",
+        " . "
+      ],
+      "existing": [
+        "fonts/plain.png",
+        "fonts/Straße.PNG",
+        "fonts/é.png",
+        "fonts/test.PNG",
+        "fonts/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": " . ",
+          "finalName": "asset. ",
+          "virtualPath": "fonts/asset. ",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "空文件名已使用安全名称"
+          ]
+        },
+        {
+          "originalName": " . ",
+          "finalName": "asset-2. ",
+          "virtualPath": "fonts/asset-2. ",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "空文件名已使用安全名称",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "font",
+      "filenames": [
+        "..hidden",
+        "..hidden"
+      ],
+      "existing": [
+        "fonts/plain.png",
+        "fonts/Straße.PNG",
+        "fonts/é.png",
+        "fonts/test.PNG",
+        "fonts/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "..hidden",
+          "finalName": "..hidden",
+          "virtualPath": "fonts/..hidden",
+          "reasons": []
+        },
+        {
+          "originalName": "..hidden",
+          "finalName": ".-2.hidden",
+          "virtualPath": "fonts/.-2.hidden",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "font",
+      "filenames": [
+        "Straße.PNG",
+        "Straße.PNG"
+      ],
+      "existing": [
+        "fonts/plain.png",
+        "fonts/Straße.PNG",
+        "fonts/é.png",
+        "fonts/test.PNG",
+        "fonts/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "Straße.PNG",
+          "finalName": "Straße-2.PNG",
+          "virtualPath": "fonts/Straße-2.PNG",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "Straße.PNG",
+          "finalName": "Straße-3.PNG",
+          "virtualPath": "fonts/Straße-3.PNG",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "font",
+      "filenames": [
+        "STRASSE.png",
+        "STRASSE.png"
+      ],
+      "existing": [
+        "fonts/plain.png",
+        "fonts/Straße.PNG",
+        "fonts/é.png",
+        "fonts/test.PNG",
+        "fonts/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "STRASSE.png",
+          "finalName": "STRASSE-2.png",
+          "virtualPath": "fonts/STRASSE-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "STRASSE.png",
+          "finalName": "STRASSE-3.png",
+          "virtualPath": "fonts/STRASSE-3.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "font",
+      "filenames": [
+        "é.png",
+        "é.png"
+      ],
+      "existing": [
+        "fonts/plain.png",
+        "fonts/Straße.PNG",
+        "fonts/é.png",
+        "fonts/test.PNG",
+        "fonts/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "é.png",
+          "finalName": "é-2.png",
+          "virtualPath": "fonts/é-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "é.png",
+          "finalName": "é-3.png",
+          "virtualPath": "fonts/é-3.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "font",
+      "filenames": [
+        "é.png",
+        "é.png"
+      ],
+      "existing": [
+        "fonts/plain.png",
+        "fonts/Straße.PNG",
+        "fonts/é.png",
+        "fonts/test.PNG",
+        "fonts/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "é.png",
+          "finalName": "é-2.png",
+          "virtualPath": "fonts/é-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        },
+        {
+          "originalName": "é.png",
+          "finalName": "é-3.png",
+          "virtualPath": "fonts/é-3.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "font",
+      "filenames": [
+        "bad%#?&<>:\"|*.png",
+        "bad%#?&<>:\"|*.png"
+      ],
+      "existing": [
+        "fonts/plain.png",
+        "fonts/Straße.PNG",
+        "fonts/é.png",
+        "fonts/test.PNG",
+        "fonts/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "bad%#?&<>:\"|*.png",
+          "finalName": "bad-.png",
+          "virtualPath": "fonts/bad-.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "bad%#?&<>:\"|*.png",
+          "finalName": "bad--2.png",
+          "virtualPath": "fonts/bad--2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "font",
+      "filenames": [
+        "control\u0000\u001f.png",
+        "control\u0000\u001f.png"
+      ],
+      "existing": [
+        "fonts/plain.png",
+        "fonts/Straße.PNG",
+        "fonts/é.png",
+        "fonts/test.PNG",
+        "fonts/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "control\u0000\u001f.png",
+          "finalName": "control-.png",
+          "virtualPath": "fonts/control-.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "control\u0000\u001f.png",
+          "finalName": "control--2.png",
+          "virtualPath": "fonts/control--2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "font",
+      "filenames": [
+        "space  name.png",
+        "space  name.png"
+      ],
+      "existing": [
+        "fonts/plain.png",
+        "fonts/Straße.PNG",
+        "fonts/é.png",
+        "fonts/test.PNG",
+        "fonts/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "space  name.png",
+          "finalName": "space name.png",
+          "virtualPath": "fonts/space name.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "space  name.png",
+          "finalName": "space name-2.png",
+          "virtualPath": "fonts/space name-2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "font",
+      "filenames": [
+        "a---b.png",
+        "a---b.png"
+      ],
+      "existing": [
+        "fonts/plain.png",
+        "fonts/Straße.PNG",
+        "fonts/é.png",
+        "fonts/test.PNG",
+        "fonts/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "a---b.png",
+          "finalName": "a-b.png",
+          "virtualPath": "fonts/a-b.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "a---b.png",
+          "finalName": "a-b-2.png",
+          "virtualPath": "fonts/a-b-2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "font",
+      "filenames": [
+        "trailing.png. ",
+        "trailing.png. "
+      ],
+      "existing": [
+        "fonts/plain.png",
+        "fonts/Straße.PNG",
+        "fonts/é.png",
+        "fonts/test.PNG",
+        "fonts/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "trailing.png. ",
+          "finalName": "trailing.png",
+          "virtualPath": "fonts/trailing.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "trailing.png. ",
+          "finalName": "trailing-2.png",
+          "virtualPath": "fonts/trailing-2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "font",
+      "filenames": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png"
+      ],
+      "existing": [
+        "fonts/plain.png",
+        "fonts/Straße.PNG",
+        "fonts/é.png",
+        "fonts/test.PNG",
+        "fonts/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png",
+          "finalName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "virtualPath": "fonts/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "reasons": []
+        },
+        {
+          "originalName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.png",
+          "finalName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-2",
+          "virtualPath": "fonts/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-2",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "font",
+      "filenames": [
+        "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭.png",
+        "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭.png"
+      ],
+      "existing": [
+        "fonts/plain.png",
+        "fonts/Straße.PNG",
+        "fonts/é.png",
+        "fonts/test.PNG",
+        "fonts/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭.png",
+          "finalName": "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭",
+          "virtualPath": "fonts/🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭",
+          "reasons": []
+        },
+        {
+          "originalName": "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭.png",
+          "finalName": "🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭-2",
+          "virtualPath": "fonts/🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭🧭-2",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "font",
+      "filenames": [
+        ".profile",
+        ".profile"
+      ],
+      "existing": [
+        "fonts/plain.png",
+        "fonts/Straße.PNG",
+        "fonts/é.png",
+        "fonts/test.PNG",
+        "fonts/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": ".profile",
+          "finalName": ".profile",
+          "virtualPath": "fonts/.profile",
+          "reasons": []
+        },
+        {
+          "originalName": ".profile",
+          "finalName": ".profile-2",
+          "virtualPath": "fonts/.profile-2",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "font",
+      "filenames": [
+        ".profile.png",
+        ".profile.png"
+      ],
+      "existing": [
+        "fonts/plain.png",
+        "fonts/Straße.PNG",
+        "fonts/é.png",
+        "fonts/test.PNG",
+        "fonts/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": ".profile.png",
+          "finalName": ".profile.png",
+          "virtualPath": "fonts/.profile.png",
+          "reasons": []
+        },
+        {
+          "originalName": ".profile.png",
+          "finalName": ".profile-2.png",
+          "virtualPath": "fonts/.profile-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "font",
+      "filenames": [
+        "name.tar.gz",
+        "name.tar.gz"
+      ],
+      "existing": [
+        "fonts/plain.png",
+        "fonts/Straße.PNG",
+        "fonts/é.png",
+        "fonts/test.PNG",
+        "fonts/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "name.tar.gz",
+          "finalName": "name.tar.gz",
+          "virtualPath": "fonts/name.tar.gz",
+          "reasons": []
+        },
+        {
+          "originalName": "name.tar.gz",
+          "finalName": "name.tar-2.gz",
+          "virtualPath": "fonts/name.tar-2.gz",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "font",
+      "filenames": [
+        "two..dots.png",
+        "two..dots.png"
+      ],
+      "existing": [
+        "fonts/plain.png",
+        "fonts/Straße.PNG",
+        "fonts/é.png",
+        "fonts/test.PNG",
+        "fonts/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "two..dots.png",
+          "finalName": "two..dots.png",
+          "virtualPath": "fonts/two..dots.png",
+          "reasons": []
+        },
+        {
+          "originalName": "two..dots.png",
+          "finalName": "two..dots-2.png",
+          "virtualPath": "fonts/two..dots-2.png",
+          "reasons": [
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "font",
+      "filenames": [
+        "one\ntwo.png",
+        "one\ntwo.png"
+      ],
+      "existing": [
+        "fonts/plain.png",
+        "fonts/Straße.PNG",
+        "fonts/é.png",
+        "fonts/test.PNG",
+        "fonts/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "one\ntwo.png",
+          "finalName": "one-two.png",
+          "virtualPath": "fonts/one-two.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "one\ntwo.png",
+          "finalName": "one-two-2.png",
+          "virtualPath": "fonts/one-two-2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "font",
+      "filenames": [
+        "\u001casset.png",
+        "\u001casset.png"
+      ],
+      "existing": [
+        "fonts/plain.png",
+        "fonts/Straße.PNG",
+        "fonts/é.png",
+        "fonts/test.PNG",
+        "fonts/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "\u001casset.png",
+          "finalName": "-asset.png",
+          "virtualPath": "fonts/-asset.png",
+          "reasons": [
+            "已替换控制字符或保留符号"
+          ]
+        },
+        {
+          "originalName": "\u001casset.png",
+          "finalName": "-asset-2.png",
+          "virtualPath": "fonts/-asset-2.png",
+          "reasons": [
+            "已替换控制字符或保留符号",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "font",
+      "filenames": [
+        "./same.png",
+        "./same.png"
+      ],
+      "existing": [
+        "fonts/plain.png",
+        "fonts/Straße.PNG",
+        "fonts/é.png",
+        "fonts/test.PNG",
+        "fonts/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "./same.png",
+          "finalName": "same.png",
+          "virtualPath": "fonts/same.png",
+          "reasons": [
+            "已移除原始路径"
+          ]
+        },
+        {
+          "originalName": "./same.png",
+          "finalName": "same-2.png",
+          "virtualPath": "fonts/same-2.png",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    },
+    {
+      "category": "font",
+      "filenames": [
+        "trailing/.",
+        "trailing/."
+      ],
+      "existing": [
+        "fonts/plain.png",
+        "fonts/Straße.PNG",
+        "fonts/é.png",
+        "fonts/test.PNG",
+        "fonts/test-2.PNG"
+      ],
+      "expected": [
+        {
+          "originalName": "trailing/.",
+          "finalName": "trailing",
+          "virtualPath": "fonts/trailing",
+          "reasons": [
+            "已移除原始路径"
+          ]
+        },
+        {
+          "originalName": "trailing/.",
+          "finalName": "trailing-2",
+          "virtualPath": "fonts/trailing-2",
+          "reasons": [
+            "已移除原始路径",
+            "同名文件已追加序号"
+          ]
+        }
+      ]
+    }
+  ]
+}
