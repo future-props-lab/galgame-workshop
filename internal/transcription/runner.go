@@ -117,7 +117,8 @@ func (r *Runner) Process(ctx context.Context, owner, id string) (resultErr error
 		return err
 	}
 	var content []byte
-	if absent(err) || record.Status == "prepared" && record.Envelope.ResourceID == "" {
+	var permit *dispatch.IssuePermit
+	if absent(err) {
 		file, input, readErr := r.Business.ASROriginal(ctx, work)
 		if readErr != nil {
 			return r.failBeforeIssue(ctx, work, readErr)
@@ -141,7 +142,7 @@ func (r *Runner) Process(ctx context.Context, owner, id string) (resultErr error
 			return err
 		}
 		fingerprint := sha256.Sum256(raw)
-		record, err = r.Business.RememberASRInput(ctx, work, input, envelope, hex.EncodeToString(fingerprint[:]))
+		record, permit, err = r.Business.RememberASRInput(ctx, r.Dispatch, work, input, envelope, hex.EncodeToString(fingerprint[:]))
 		if err != nil {
 			return err
 		}
@@ -150,7 +151,11 @@ func (r *Runner) Process(ctx context.Context, owner, id string) (resultErr error
 		if err := work.Intent.Authorization.Refresh(ctx, r.Core, work.Credential); err != nil {
 			return err
 		}
-		record, err = runner.Start(ctx, work.Credential, owner, id, record.Fingerprint, record.Envelope, content)
+		if permit != nil {
+			record, err = runner.StartOwned(ctx, work.Credential, permit, content)
+		} else {
+			record, err = runner.Reconcile(ctx, work.Credential, owner, id)
+		}
 		if err != nil {
 			return err
 		}

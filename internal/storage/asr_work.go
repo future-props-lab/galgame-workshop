@@ -173,9 +173,8 @@ func (s *Store) ASROriginal(ctx context.Context, work ASRWork) (*os.File, ASRExa
 
 // RememberASRInput binds the original and dispatch admission in one source
 // transaction before Core sees any upload or task submission.
-func (s *Store) RememberASRInput(ctx context.Context, work ASRWork, input ASRExactInput, envelope dispatch.Envelope, fingerprint string) (dispatch.Record, error) {
-	var record dispatch.Record
-	err := sqlite.Transaction(ctx, s.db, func(tx *sql.Tx) error {
+func (s *Store) RememberASRInput(ctx context.Context, calls *dispatch.Store, work ASRWork, input ASRExactInput, envelope dispatch.Envelope, fingerprint string) (dispatch.Record, *dispatch.IssuePermit, error) {
+	return calls.AdmitOwned(ctx, work.Owner, work.Task.ID, fingerprint, envelope, func(tx *sql.Tx, _ dispatch.Record) error {
 		current, err := readASRWork(ctx, tx, work.Owner, work.Task.ID)
 		if err != nil {
 			return err
@@ -209,13 +208,19 @@ func (s *Store) RememberASRInput(ctx context.Context, work ASRWork, input ASRExa
 		if err != nil {
 			return err
 		}
-		if _, err := tx.ExecContext(ctx, "UPDATE galgame_asr_dispatches SET input=? WHERE owner_user_id=? AND task_id=?", string(raw), work.Owner, work.Task.ID); err != nil {
+		written, err := tx.ExecContext(ctx, "UPDATE galgame_asr_dispatches SET input=? WHERE owner_user_id=? AND task_id=?", string(raw), work.Owner, work.Task.ID)
+		if err != nil {
 			return err
 		}
-		record, _, err = dispatch.AdmitTx(ctx, tx, work.Owner, work.Task.ID, fingerprint, envelope)
-		return err
+		count, err := written.RowsAffected()
+		if err != nil {
+			return err
+		}
+		if count != 1 {
+			return fault.New(503, "asr_input_unconfirmed", "识别输入未确认保存，不启动识别")
+		}
+		return nil
 	})
-	return record, err
 }
 
 func (s *Store) SettleASR(ctx context.Context, work ASRWork, result ASRResult) error {
