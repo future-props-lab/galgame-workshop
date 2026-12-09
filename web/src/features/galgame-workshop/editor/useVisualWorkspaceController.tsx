@@ -314,8 +314,27 @@ export function useVisualWorkspaceController({
     };
   };
 
-  const bindFile = (fileId: string, filename: string) => {
+  const captureBinding = () => ({
+    target: pickerTarget,
+    sceneId: selectedScene?.id,
+    layerId: selectedLayer?.id,
+    cgId: selectedCg?.id,
+    variantId: selectedVariant?.id,
+  });
+  const bindFile = (fileId: string, filename: string, binding = captureBinding()) => {
+    const pickerTarget = binding.target;
     if (!pickerTarget) return;
+    const selectedScene = scenes.find(scene => scene.id === binding.sceneId);
+    const selectedCg = cgs.find(cg => cg.id === binding.cgId);
+    const layers = selectedScene?.layers ?? [];
+    const variants = selectedCg?.variants ?? [];
+    const selectedLayer = layers.find(layer => layer.id === binding.layerId);
+    const selectedVariant = variants.find(variant => variant.id === binding.variantId);
+    if ((pickerTarget.kind === "scene-layer" && (!selectedScene || (pickerTarget.mode === "replace" && !selectedLayer))) ||
+        (pickerTarget.kind === "cg-variant" && (!selectedCg || (pickerTarget.mode === "replace" && !selectedVariant)))) {
+      onNotice("上传目标已删除，图片已保留在项目素材中。");
+      return;
+    }
     const { assetId, assets } = ensureStoryAsset(fileId, pickerTarget.kind);
     if (pickerTarget.kind === "scene-layer" && selectedScene) {
       const label = cleanLabel(filename, `图层 ${layers.length + 1}`);
@@ -405,6 +424,7 @@ export function useVisualWorkspaceController({
   };
 
   const upload = useMutation({
+    onMutate: () => captureBinding(),
     mutationFn: ({ file, target }: { file: File; target: PickerTarget }) =>
       runTransfer((onProgress) =>
         uploadGalgameProjectAsset(
@@ -414,8 +434,8 @@ export function useVisualWorkspaceController({
           { onProgress },
         ),
       ),
-    onSuccess: (asset) => {
-      bindFile(asset.id, asset.display_name);
+    onSuccess: (asset, _input, binding) => {
+      bindFile(asset.id, asset.display_name, binding);
       void invalidateGalgameAssetQueries(client, projectId);
     },
     onError: () => onNotice("图片上传失败，请检查格式和文件大小。"),
