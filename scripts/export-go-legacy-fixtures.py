@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT=Path(__file__).resolve().parents[1]
-SCHEMAS=ROOT/'python/fpl_galgame/business/schemas'
+SCHEMAS=ROOT/'maintenance/reference-python/python/fpl_galgame/business/schemas'
 
 def declaration(path,name):
     tree=ast.parse(path.read_text())

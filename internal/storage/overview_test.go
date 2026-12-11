@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
-	"github.com/future-props-lab/fpl-core/apphost/assets"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/assets"
 	"github.com/future-props-lab/galgame-workshop/internal/contracts"
 	"github.com/future-props-lab/galgame-workshop/internal/document"
 	"github.com/future-props-lab/galgame-workshop/internal/packaging"

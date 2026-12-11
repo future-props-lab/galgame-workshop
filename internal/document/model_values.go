@@ -3,7 +3,7 @@ package document
 import (
 	"strings"
 
-	"github.com/future-props-lab/fpl-kit/textutil"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/textutil"
 	"golang.org/x/text/cases"
 )
 

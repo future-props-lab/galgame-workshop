@@ -4,8 +4,8 @@ import (
 	"context"
 	"os"
 
-	"github.com/future-props-lab/fpl-core/apphost/assets"
-	"github.com/future-props-lab/fpl-kit/fault"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/assets"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
 )
 
 func (s *Store) VideoContent(ctx context.Context, owner, projectID, id string) (*os.File, assets.Asset, error) {

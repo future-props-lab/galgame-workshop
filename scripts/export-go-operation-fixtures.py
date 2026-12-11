@@ -21,7 +21,7 @@ def main():
     operations=importlib.import_module('fpl_galgame.business.schemas.operations')
     entity=importlib.import_module('fpl_galgame.runtime.entity_edits')
     OperationError=importlib.import_module('fpl_galgame.runtime.operation_errors').OperationError
-    source=ROOT/'python/fpl_galgame/business/story/operation_values.py';raw=source.read_bytes();tree=ast.parse(raw)
+    source=ROOT/'maintenance/reference-python/python/fpl_galgame/business/story/operation_values.py';raw=source.read_bytes();tree=ast.parse(raw)
     functions=[node for node in tree.body if isinstance(node,ast.FunctionDef)]
     namespace={'GalgameStoryDocumentPutIn':story.GalgameStoryDocumentPutIn,'OperationError':OperationError,'edit':entity.edit,'find':entity.find}
     exec(compile(ast.Module(body=functions,type_ignores=[]),str(source),'exec'),namespace)

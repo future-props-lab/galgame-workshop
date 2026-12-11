@@ -13,12 +13,12 @@ def main():
     models=importlib.import_module('fpl_galgame.business.schemas.annotation_import')
     blocks=importlib.import_module('fpl_galgame.business.schemas.blocks')
     story=importlib.import_module('fpl_galgame.business.schemas.story')
-    source_path=ROOT/'python/fpl_galgame/contracts/galgame_workshop/galgame_annotation_source.py'
+    source_path=ROOT/'maintenance/reference-python/python/fpl_galgame/contracts/galgame_workshop/galgame_annotation_source.py'
     tree=ast.parse(source_path.read_bytes());tree.body=[n for n in tree.body if isinstance(n,ast.ClassDef)]
     declarations={'BaseModel':BaseModel,'ConfigDict':ConfigDict,'Field':Field,'ID':r'[A-Za-z0-9_-]{1,128}'}
     exec(compile(tree,str(source_path),'exec'),declarations)
     for name in ('Speaker','LocalizedText','Segment','AnnotationSource','AudioDigest'):declarations[name].model_rebuild(_types_namespace=declarations)
-    preview_path=ROOT/'python/fpl_galgame/business/assets/annotation_preview.py'
+    preview_path=ROOT/'maintenance/reference-python/python/fpl_galgame/business/assets/annotation_preview.py'
     tree=ast.parse(preview_path.read_bytes());tree.body=[n for n in tree.body if isinstance(n,ast.FunctionDef)]
     namespace={name:getattr(models,name) for name in ('GalgameAnnotationImportIssue','GalgameAnnotationImportPreviewOut','GalgameAnnotationImportSegmentOut')}
     namespace['GalgameStoryDialogueBlock']=blocks.GalgameStoryDialogueBlock

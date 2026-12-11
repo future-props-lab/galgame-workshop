@@ -3,10 +3,10 @@ package storage
 import (
 	"context"
 	"database/sql"
-	"github.com/future-props-lab/fpl-core/apphost/assets"
-	"github.com/future-props-lab/fpl-core/apphost/mediatools"
-	"github.com/future-props-lab/fpl-kit/fault"
-	"github.com/future-props-lab/fpl-kit/sqlite"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/assets"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/mediatools"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/sqlite"
 )
 
 func (s *Store) ScanMetadata(ctx context.Context, owner, id string, tools mediatools.Tools, authorize func(context.Context) error) ([]CatalogAsset, error) {

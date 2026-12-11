@@ -11,7 +11,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/future-props-lab/fpl-core/apphost/projectarchive"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/projectarchive"
 	"github.com/future-props-lab/galgame-workshop/internal/document"
 )
 

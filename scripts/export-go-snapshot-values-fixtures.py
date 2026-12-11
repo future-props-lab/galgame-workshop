@@ -14,7 +14,7 @@ def main():
     story=importlib.import_module('fpl_galgame.business.schemas.story')
     base=importlib.import_module('fpl_galgame.business.schemas.base')
     asr=importlib.import_module('fpl_galgame.business.schemas.asr')
-    source=ROOT/'python/fpl_galgame/business/snapshot_values.py';raw=source.read_bytes();tree=ast.parse(raw)
+    source=ROOT/'maintenance/reference-python/python/fpl_galgame/business/snapshot_values.py';raw=source.read_bytes();tree=ast.parse(raw)
     selected={'copy_title','story_file_ids','SnapshotMediaMetadata','_validated_assets','SnapshotValues','validate_snapshot'}
     tree.body=[node for node in tree.body if isinstance(node,(ast.FunctionDef,ast.ClassDef)) and node.name in selected or isinstance(node,ast.Assign)]
     tree.body.insert(0,ast.ImportFrom(module='__future__',names=[ast.alias(name='annotations')],level=0));ast.fix_missing_locations(tree)

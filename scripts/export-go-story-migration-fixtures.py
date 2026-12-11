@@ -11,7 +11,7 @@ def main():
     schemas=importlib.import_module('fpl_galgame.business.schemas.story')
     class Invalid(Exception):pass
     namespace={'GalgameStoryProject':schemas.GalgameStoryProject,'GalgameStoryDocumentInvalidError':Invalid,'ValidationError':ValidationError,'LEGACY_STORY_VERSIONS':{None,'1.0','1.1','1.2','1.3'}}
-    values=ROOT/'python/fpl_galgame/business/story/document_values.py';inventory=ROOT/'python/fpl_galgame/business/story/migration_inventory.py'
+    values=ROOT/'maintenance/reference-python/python/fpl_galgame/business/story/document_values.py';inventory=ROOT/'maintenance/reference-python/python/fpl_galgame/business/story/migration_inventory.py'
     for source,names in [(values,{'default_story_document','normalize_story_document'}),(inventory,{'inspect_story_migration'})]:
         tree=ast.parse(source.read_bytes());tree.body=[node for node in tree.body if isinstance(node,ast.FunctionDef) and node.name in names or isinstance(node,ast.ImportFrom) and node.module=='__future__'];exec(compile(tree,str(source),'exec'),namespace)
     corpus=json.loads((ROOT/'internal/document/testdata/python-documents.json').read_text());inputs=[(row['name'],row['input']) for row in corpus['cases']]

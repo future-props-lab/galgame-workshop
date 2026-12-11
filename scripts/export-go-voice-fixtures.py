@@ -12,7 +12,7 @@ def main():
     maintenance=importlib.util.module_from_spec(spec);spec.loader.exec_module(maintenance)
     story=importlib.import_module('fpl_galgame.business.schemas.story')
     models=importlib.import_module('fpl_galgame.business.schemas.asr')
-    source=ROOT/'python/fpl_galgame/business/assets/voice_matching.py';raw=source.read_bytes();tree=ast.parse(raw)
+    source=ROOT/'maintenance/reference-python/python/fpl_galgame/business/assets/voice_matching.py';raw=source.read_bytes();tree=ast.parse(raw)
     tree.body=[node for node in tree.body if isinstance(node,ast.FunctionDef)]
     namespace={'re':re,'unicodedata':unicodedata,'SequenceMatcher':SequenceMatcher,'ProjectAssetFile':object,'GalgameVoiceMatchItem':models.GalgameVoiceMatchItem}
     exec(compile(tree,str(source),'exec'),namespace)

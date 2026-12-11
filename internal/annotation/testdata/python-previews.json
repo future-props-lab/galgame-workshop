@@ -1,8 +1,8 @@
 {
   "source_sha256": {
-    "python/fpl_galgame/business/assets/annotation_preview.py": "23b7cead2ccc7343a5e57c542c8b1459836850857f05f91dc95bab1a5d750fb8",
-    "python/fpl_galgame/contracts/galgame_workshop/galgame_annotation_source.py": "42d7873e9cc6b443d025a7bbbf4d78d175e275454abc7125f27b50ce46215d4d",
-    "python/fpl_galgame/business/schemas/annotation_import.py": "4f554db77ce7eee49958e47abe8f3d59edbf0b2a037de5eaaf591addfaf42971"
+    "maintenance/reference-python/python/fpl_galgame/business/assets/annotation_preview.py": "23b7cead2ccc7343a5e57c542c8b1459836850857f05f91dc95bab1a5d750fb8",
+    "maintenance/reference-python/python/fpl_galgame/contracts/galgame_workshop/galgame_annotation_source.py": "42d7873e9cc6b443d025a7bbbf4d78d175e275454abc7125f27b50ce46215d4d",
+    "maintenance/reference-python/python/fpl_galgame/business/schemas/annotation_import.py": "4f554db77ce7eee49958e47abe8f3d59edbf0b2a037de5eaaf591addfaf42971"
   },
   "cases": [
     {

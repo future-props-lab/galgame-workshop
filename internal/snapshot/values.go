@@ -10,9 +10,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/future-props-lab/fpl-core/apphost/projectarchive"
-	"github.com/future-props-lab/fpl-kit/fault"
-	"github.com/future-props-lab/fpl-kit/textutil"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/projectarchive"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/textutil"
 	"github.com/future-props-lab/galgame-workshop/internal/contracts"
 	"github.com/future-props-lab/galgame-workshop/internal/document"
 )

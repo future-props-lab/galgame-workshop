@@ -15,11 +15,11 @@ def main():
         module=importlib.import_module('fpl_galgame.business.schemas.'+name)
         namespace.update({key:getattr(module,key) for key in dir(module) if key.startswith('Galgame')})
     namespace['iso_utc']=importlib.import_module('fpl_galgame.runtime.time').iso_utc
-    support=ROOT/'python/fpl_galgame/business/assets/asset_support.py'
+    support=ROOT/'maintenance/reference-python/python/fpl_galgame/business/assets/asset_support.py'
     support_tree=ast.parse(support.read_bytes())
     support_tree.body=[node for node in support_tree.body if (isinstance(node,ast.FunctionDef) and node.name in {'_default_category','_default_virtual_path','galgame_asset_out'}) or (isinstance(node,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='CATEGORY_DIRECTORIES' for t in node.targets))]
     exec(compile(support_tree,str(support),'exec'),namespace)
-    source=ROOT/'python/fpl_galgame/business/assets/asset_analysis.py';raw=source.read_bytes();tree=ast.parse(raw)
+    source=ROOT/'maintenance/reference-python/python/fpl_galgame/business/assets/asset_analysis.py';raw=source.read_bytes();tree=ast.parse(raw)
     cls=next(node for node in tree.body if isinstance(node,ast.ClassDef))
     overview=next(node for node in cls.body if isinstance(node,ast.AsyncFunctionDef) and node.name=='overview')
     start=next(i for i,node in enumerate(overview.body) if isinstance(node,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='rows' for t in node.targets))

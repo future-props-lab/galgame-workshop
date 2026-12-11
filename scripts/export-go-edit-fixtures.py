@@ -20,7 +20,7 @@ def main():
     story=importlib.import_module('fpl_galgame.business.schemas.story')
     blocks=importlib.import_module('fpl_galgame.business.schemas.blocks')
     edits=importlib.import_module('fpl_galgame.business.schemas.story_edits')
-    source=ROOT/'python/fpl_galgame/business/story/edit_values.py';raw=source.read_bytes();tree=ast.parse(raw)
+    source=ROOT/'maintenance/reference-python/python/fpl_galgame/business/story/edit_values.py';raw=source.read_bytes();tree=ast.parse(raw)
     namespace={'Any':Any,'ValidationError':ValidationError,'GalgameStoryDocumentInvalidError':ValueError,'GalgameStoryProject':story.GalgameStoryProject}
     for module in (blocks,edits):
         namespace.update({key:getattr(module,key) for key in dir(module) if key.startswith('GalgameStory')})

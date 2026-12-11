@@ -21,7 +21,7 @@ def main():
     namespace = {"deque": deque, "STORY_TERMINATOR_TYPES": frozenset({"endChapter", "returnToEntry"})}
     for module in modules:
         namespace.update({name: getattr(module, name) for name in dir(module) if name.startswith("GalgameStory")})
-    source = ROOT / "python/fpl_galgame/business/story/route_report.py"
+    source = ROOT / "maintenance/reference-python/python/fpl_galgame/business/story/route_report.py"
     raw = source.read_bytes()
     tree = ast.parse(raw)
     exec(compile(ast.Module(body=[node for node in tree.body if isinstance(node, ast.FunctionDef)], type_ignores=[]), str(source), "exec"), namespace)

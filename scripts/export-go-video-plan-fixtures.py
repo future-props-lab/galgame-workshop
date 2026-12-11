@@ -12,7 +12,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def main():
     spec=importlib.util.spec_from_file_location('galgame_schema_export',ROOT/'scripts/export-go-document-contract.py');maintenance=importlib.util.module_from_spec(spec);spec.loader.exec_module(maintenance)
     schemas=importlib.import_module('fpl_galgame.business.schemas.video_export');story_schema=importlib.import_module('fpl_galgame.business.schemas.story')
-    sources=[ROOT/'python/fpl_galgame/rendering/local/galgame/timing.py',ROOT/'python/fpl_galgame/business/video/video_export_planning.py',ROOT/'python/fpl_galgame/business/video/export_preview.py']
+    sources=[ROOT/'maintenance/reference-python/python/fpl_galgame/rendering/local/galgame/timing.py',ROOT/'maintenance/reference-python/python/fpl_galgame/business/video/video_export_planning.py',ROOT/'maintenance/reference-python/python/fpl_galgame/business/video/export_preview.py']
     module=ModuleType('pure_video_plan_oracle');sys.modules[module.__name__]=module
     module.__dict__.update(Any=Any,dataclass=dataclass,field=field,re=re,json=json,hashlib=hashlib,TIMED_ROUTE_BOUNDARY_TYPES={'endChapter','returnToEntry','branch'},**{name:getattr(schemas,name) for name in dir(schemas) if name.startswith('Galgame')})
     for source in sources:

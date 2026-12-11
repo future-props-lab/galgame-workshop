@@ -18,7 +18,7 @@ from pydantic import BaseModel, Field, TypeAdapter
 from pydantic_core import PydanticUndefined
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "python"
+SOURCE = ROOT / "maintenance/reference-python/python"
 sys.path.insert(0, str(SOURCE))
 # Avoid the aggregate schema facade; load only the declarations below and
 # their pure schema dependencies.

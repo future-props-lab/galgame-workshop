@@ -4,11 +4,12 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"github.com/future-props-lab/fpl-core/apphost"
-	"github.com/future-props-lab/fpl-core/apphost/assetapi"
-	"github.com/future-props-lab/fpl-core/apphost/assets"
-	"github.com/future-props-lab/fpl-core/apphost/dispatch"
-	"github.com/future-props-lab/fpl-core/apphost/mediatools"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/assetapi"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/assets"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/dispatch"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/mediatools"
+	"github.com/future-props-lab/fpl-core/packages/go/embedded"
 	"github.com/future-props-lab/galgame-workshop/internal/annotation"
 	"github.com/future-props-lab/galgame-workshop/internal/exporting"
 	"github.com/future-props-lab/galgame-workshop/internal/httpapi"
@@ -26,7 +27,8 @@ import (
 
 func definition() apphost.Definition {
 	return apphost.Definition{
-		ApplicationID: "dsh-galgame-workshop", Version: "0.6.0-dev", Port: 9363,
+		ApplicationID: "dsh-galgame-workshop", Version: "0.6.0-dev", Port: 9365,
+		DisplayName: "Galgame 工坊", HomePath: "/apps/galgame-workshop", Editors: true, Embedded: embedded.Provider{}, Upgrade: schema.Upgrade,
 		Initialize: func(ctx context.Context, root string) error {
 			if err := schema.Initialize(ctx, root); err != nil {
 				return err
@@ -108,7 +110,9 @@ func definition() apphost.Definition {
 			asr := transcription.Runner{Business: store, Dispatch: calls, Core: runtime.Core}
 			group.Go(func() { asr.Run(workers) })
 			closeApplication := func() error { cancel(); group.Wait(); return cleanup() }
+			runtime.Editors.Configure(httpapi.EditorFlush, (storage.StopChecks{Business: db, Files: filesDB, Rendering: renderDB, References: store.References, Dispatch: calls}).Blockers)
 			mux := http.NewServeMux()
+			(apphost.ProjectFileBrowser{Projects: store.FileProjects}).Install(mux)
 			tools := mediatools.Discover()
 			renderer := video.NewRenderer(os.Getenv("FPL_GALGAME_ENGINE_PYTHON"), os.Getenv("FPL_GALGAME_ENGINE_SCRIPT"), staging, tools.FFmpeg, tools.FFprobe)
 			exports := exporting.Runner{Business: store, Jobs: jobs, Renderer: renderer, Authority: runtime.Core, Tools: tools}

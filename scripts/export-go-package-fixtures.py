@@ -21,17 +21,17 @@ def main():
     for name in ("story", "base", "blocks", "assets", "reports"):
         module = importlib.import_module("fpl_galgame.business.schemas." + name)
         namespace.update({key: getattr(module, key) for key in dir(module) if key.startswith("Galgame")})
-    source = ROOT / "python/fpl_galgame/business/assets/asset_analysis.py"
+    source = ROOT / "maintenance/reference-python/python/fpl_galgame/business/assets/asset_analysis.py"
     raw = source.read_bytes()
     tree = ast.parse(raw)
     cls = next(node for node in tree.body if isinstance(node, ast.ClassDef))
     cls.body = [node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name in {"_story_references_by_file", "_package_manifest_from"}]
     exec(compile(ast.Module(body=[cls], type_ignores=[]), str(source), "exec"), namespace)
-    support = ROOT / "python/fpl_galgame/business/assets/asset_support.py"
+    support = ROOT / "maintenance/reference-python/python/fpl_galgame/business/assets/asset_support.py"
     namespace.update({"Path": Path, "CATEGORY_DIRECTORIES": {"other": "assets", "video": "video", "font": "fonts"}})
     helpers = [node for node in ast.parse(support.read_bytes()).body if isinstance(node, ast.FunctionDef) and node.name in {"_default_category", "_default_virtual_path"}]
     exec(compile(ast.Module(body=helpers, type_ignores=[]), str(support), "exec"), namespace)
-    readiness = ROOT / "python/fpl_galgame/business/story/readiness_values.py"
+    readiness = ROOT / "maintenance/reference-python/python/fpl_galgame/business/story/readiness_values.py"
     helpers = [node for node in ast.parse(readiness.read_bytes()).body if isinstance(node, ast.FunctionDef)]
     exec(compile(ast.Module(body=helpers, type_ignores=[]), str(readiness), "exec"), namespace)
     worker = namespace["GalgameAssetAnalysisMixin"]()

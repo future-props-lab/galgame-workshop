@@ -1,8 +1,8 @@
 package assetmeta
 
 import (
-	"github.com/future-props-lab/fpl-kit/fault"
-	"github.com/future-props-lab/fpl-kit/textutil"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/textutil"
 	"slices"
 	"strings"
 	"unicode/utf8"

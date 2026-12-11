@@ -12,7 +12,7 @@ def main():
     spec=importlib.util.spec_from_file_location('galgame_schema_export',ROOT/'scripts/export-go-document-contract.py')
     maintenance=importlib.util.module_from_spec(spec);spec.loader.exec_module(maintenance)
     models=importlib.import_module('fpl_galgame.business.schemas.assets')
-    source=ROOT/'python/fpl_galgame/business/assets/asset_support.py';raw=source.read_bytes();tree=ast.parse(raw)
+    source=ROOT/'maintenance/reference-python/python/fpl_galgame/business/assets/asset_support.py';raw=source.read_bytes();tree=ast.parse(raw)
     tree.body=[node for node in tree.body if (isinstance(node,ast.FunctionDef) and node.name in {'_default_category','_default_virtual_path','asset_edit_values'}) or (isinstance(node,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='CATEGORY_DIRECTORIES' for t in node.targets))]
     namespace={'Path':Path,'PurePosixPath':PurePosixPath,'AssetError':AssetError,'ProjectAssetFile':SimpleNamespace}
     exec(compile(tree,str(source),'exec'),namespace)

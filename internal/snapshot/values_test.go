@@ -7,7 +7,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/future-props-lab/fpl-core/apphost/projectarchive"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/projectarchive"
 )
 
 func TestPortableValuesMatchFrozenProvider(t *testing.T) {

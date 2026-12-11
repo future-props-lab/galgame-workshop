@@ -18,7 +18,7 @@ def main():
     story=importlib.import_module('fpl_galgame.business.schemas.story')
     models=importlib.import_module('fpl_galgame.business.schemas.maintenance')
     namespace={key:getattr(models,key) for key in dir(models) if key.startswith('GalgamePortrait')}
-    source=ROOT/'python/fpl_galgame/business/story/portrait_values.py';raw=source.read_bytes();tree=ast.parse(raw)
+    source=ROOT/'maintenance/reference-python/python/fpl_galgame/business/story/portrait_values.py';raw=source.read_bytes();tree=ast.parse(raw)
     preview=next(node for node in tree.body if isinstance(node,ast.AsyncFunctionDef))
     start=next(i for i,node in enumerate(preview.body) if isinstance(node,ast.Assign) and isinstance(node.targets[0],ast.Name) and node.targets[0].id=='canvas_height')
     preview.body=preview.body[start:]

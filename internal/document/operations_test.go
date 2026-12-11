@@ -8,7 +8,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/future-props-lab/fpl-kit/fault"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
 )
 
 func TestProviderEntityOperationAndFingerprintOracles(t *testing.T) {

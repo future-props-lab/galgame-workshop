@@ -17,7 +17,7 @@ def main():
     loader=importlib.util.spec_from_file_location('galgame_schema_export',ROOT/'scripts/export-go-document-contract.py')
     maintenance=importlib.util.module_from_spec(loader);loader.loader.exec_module(maintenance)
     story=importlib.import_module('fpl_galgame.business.schemas.story')
-    source=ROOT/'python/fpl_galgame/business/story/document_values.py'
+    source=ROOT/'maintenance/reference-python/python/fpl_galgame/business/story/document_values.py'
     raw=source.read_bytes();tree=ast.parse(raw)
     functions=[node for node in tree.body if isinstance(node,ast.FunctionDef) and node.name in ('default_story_document','normalize_story_document')]
     namespace={'GalgameStoryProject':story.GalgameStoryProject,'ValidationError':ValidationError,

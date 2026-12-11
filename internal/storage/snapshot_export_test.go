@@ -8,9 +8,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/future-props-lab/fpl-core/apphost/assets"
-	"github.com/future-props-lab/fpl-core/apphost/mediatools"
-	"github.com/future-props-lab/fpl-core/apphost/projectarchive"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/assets"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/mediatools"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/projectarchive"
 )
 
 func TestSnapshotExportsOwnedOriginalAndTranscriptWithoutHistoryOrCredentials(t *testing.T) {

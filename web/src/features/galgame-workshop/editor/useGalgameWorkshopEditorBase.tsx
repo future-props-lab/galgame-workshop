@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useEditorSave } from "@fpl/core-ui/lifecycle";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ApiError } from "@platform/api/client";
 import { publishResourceRevision } from "@platform/sync/resourceBroadcast";
@@ -142,7 +143,12 @@ export function useGalgameWorkshopEditorBase({
   const [selectedFragmentId, setSelectedFragmentId] = useState("main");
   const [selectedBlockId, setSelectedBlockId] = useState<string>();
   const [selectedTimelineGapId, setSelectedTimelineGapId] = useState<string>();
-  const [saveState, setSaveState] = useState<SaveState>("saved");
+  const [saveState, publishSaveState] = useState<SaveState>("saved");
+  const saveStateRef = useRef<SaveState>("saved");
+  const setSaveState = useCallback((state: SaveState) => {
+    saveStateRef.current = state;
+    publishSaveState(state);
+  }, []);
   const [saveMessage, setSaveMessage] = useState("");
   const [notice, setNotice] = useState("");
   const [conflict, setConflict] = useState<GalgameStoryDocument>();
@@ -333,7 +339,7 @@ export function useGalgameWorkshopEditorBase({
 
   useEffect(() => {
     const beforeUnload = (event: BeforeUnloadEvent) => {
-      if (saveState === "saved") return;
+      if (saveStateRef.current === "saved" && !autoSave.current) return;
       event.preventDefault();
     };
     window.addEventListener("beforeunload", beforeUnload);
@@ -419,6 +425,24 @@ export function useGalgameWorkshopEditorBase({
     },
     [enqueueSave],
   );
+  useEditorSave(async (signal) => {
+    if (!initialized.current || !documentRef.current)
+      throw new Error("剧情仍在加载，请稍后重试。");
+    for (;;) {
+      signal.throwIfAborted();
+      if (conflictRef.current) throw new Error("剧情存在保存冲突，请先选择要保留的版本。");
+      if (autoSave.current) {
+        clearTimeout(autoSave.current);
+        autoSave.current = undefined;
+        void enqueueSave(documentRef.current);
+      }
+      const queued = saveQueue.current;
+      await queued;
+      if (queued === saveQueue.current && !autoSave.current) break;
+    }
+    if (conflictRef.current || saveStateRef.current !== "saved")
+      throw new Error("剧情尚未保存，请处理保存错误或版本冲突后重试。");
+  });
   const commitFastPreviewEdit = useCallback(
     async (
       next: GalgameStoryProject,

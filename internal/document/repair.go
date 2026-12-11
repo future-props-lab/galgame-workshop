@@ -1,6 +1,6 @@
 package document
 
-import "github.com/future-props-lab/fpl-kit/fault"
+import "github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
 
 func (d Document) RepairFile(storyAssetID, fileID, kind string) (Document, error) {
 	payload, err := detached(d.Value)

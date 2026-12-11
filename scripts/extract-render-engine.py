@@ -4,7 +4,7 @@ import ast, hashlib, json, shutil
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-SOURCE=ROOT/'python/fpl_galgame'
+SOURCE=ROOT/'maintenance/reference-python/python/fpl_galgame'
 TARGET=ROOT/'engines/rendering/fpl_render_engine'
 SEEDS=('rendering.local.galgame.compiler','rendering.local.galgame.lip_sync','rendering.local.galgame.export_output','rendering.local.frame_renderer','rendering.local.render_engine','rendering.local.render_capacity')
 

@@ -10,10 +10,10 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,required=True);args=parser.parse_args()
-    declarations=ROOT/'python/fpl_galgame/contracts/asset_library/project_snapshots.py'
+    declarations=ROOT/'maintenance/reference-python/python/fpl_galgame/contracts/asset_library/project_snapshots.py'
     spec=importlib.util.spec_from_file_location('portable_snapshot_declarations',declarations)
     models=importlib.util.module_from_spec(spec);sys.modules[spec.name]=models;spec.loader.exec_module(models)
-    source=ROOT/'python/fpl_galgame/runtime/files/project_archives.py';raw=source.read_bytes();tree=ast.parse(raw)
+    source=ROOT/'maintenance/reference-python/python/fpl_galgame/runtime/files/project_archives.py';raw=source.read_bytes();tree=ast.parse(raw)
     selected={'ProjectSnapshotError','SnapshotAssetSource','_safe_download_name','_write_json','_write_export'}
     tree.body=[node for node in tree.body if (isinstance(node,(ast.FunctionDef,ast.ClassDef)) and node.name in selected) or (isinstance(node,ast.ImportFrom) and node.module=='__future__')]
     module=ModuleType('portable_snapshot_oracle');sys.modules[module.__name__]=module
