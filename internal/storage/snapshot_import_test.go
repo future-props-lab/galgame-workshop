@@ -15,10 +15,16 @@ import (
 	"github.com/future-props-lab/galgame-workshop/internal/document"
 )
 
-func portableSnapshot(t *testing.T) (*projectarchive.Archive, string, func(context.Context, string) (*os.File, func(), error)) {
+func portableSnapshot(t *testing.T) (*projectarchive.Archive, string, string) {
 	t.Helper()
 	ctx := context.Background()
-	directory := t.TempDir()
+	directory, err := filepath.EvalSymlinks(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Chmod(directory, 0700); err != nil {
+		t.Fatal(err)
+	}
 	body := []byte(`{"generated":"保留原件"}`)
 	path := filepath.Join(directory, "original.json")
 	if err := os.WriteFile(path, body, 0600); err != nil {
@@ -45,20 +51,7 @@ func portableSnapshot(t *testing.T) (*projectarchive.Archive, string, func(conte
 		t.Fatal(err)
 	}
 	sum := sha256.Sum256(packageBytes)
-	open := func(ctx context.Context, id string) (*os.File, func(), error) {
-		member, err := os.CreateTemp(directory, "member-")
-		if err != nil {
-			return nil, nil, err
-		}
-		cleanup := func() { os.Remove(member.Name()) }
-		if err := archive.Copy(ctx, id, member); err != nil {
-			member.Close()
-			cleanup()
-			return nil, nil, err
-		}
-		return member, cleanup, nil
-	}
-	return archive, hex.EncodeToString(sum[:]), open
+	return archive, hex.EncodeToString(sum[:]), directory
 }
 func noSnapshotModel(context.Context, any) (*string, error) { return nil, nil }
 func snapshotAuthorized(context.Context) error              { return nil }
@@ -66,8 +59,8 @@ func snapshotAuthorized(context.Context) error              { return nil }
 func TestSnapshotImportPublishesWholeCopyWithMetadataAndSafeModelWarning(t *testing.T) {
 	s, db, adb := fixture(t)
 	ctx := context.Background()
-	archive, digest, open := portableSnapshot(t)
-	result, err := s.ImportSnapshot(ctx, "owner", digest, archive, open, noSnapshotModel, snapshotAuthorized)
+	archive, digest, staging := portableSnapshot(t)
+	result, err := s.ImportSnapshot(ctx, "owner", digest, archive, staging, noSnapshotModel, snapshotAuthorized)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -99,11 +92,11 @@ func TestSnapshotImportPublishesWholeCopyWithMetadataAndSafeModelWarning(t *test
 func TestSnapshotSourceProjectionFailureRecoversKnownPublicationWithoutInputs(t *testing.T) {
 	s, db, adb := fixture(t)
 	ctx := context.Background()
-	archive, digest, open := portableSnapshot(t)
+	archive, digest, staging := portableSnapshot(t)
 	if _, err := db.Exec("CREATE TRIGGER synthetic_import_failure BEFORE INSERT ON galgame_asset_metadata BEGIN SELECT RAISE(ABORT,'synthetic'); END"); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := s.ImportSnapshot(ctx, "owner", digest, archive, open, noSnapshotModel, snapshotAuthorized); err == nil {
+	if _, err := s.ImportSnapshot(ctx, "owner", digest, archive, staging, noSnapshotModel, snapshotAuthorized); err == nil {
 		t.Fatal("source projection failure not exercised")
 	}
 	if count(t, db, "SELECT count(*) FROM galgame_workshop_projects") != 0 || count(t, db, "SELECT count(*) FROM galgame_story_documents") != 0 || count(t, db, "SELECT count(*) FROM galgame_asset_settings") != 0 || count(t, db, "SELECT count(*) FROM galgame_snapshot_import_batches WHERE state='commit'") != 1 || count(t, adb, "SELECT count(*) FROM asset_galgame_archive_batches WHERE state='published'") != 1 {
@@ -177,11 +170,11 @@ func TestConcurrentIdenticalSnapshotsShareOnlyTheActiveAdmission(t *testing.T) {
 func TestSnapshotDecisionRejectsAlteredBindingsBeforeOriginalPublication(t *testing.T) {
 	s, db, adb := fixture(t)
 	ctx := context.Background()
-	archive, digest, open := portableSnapshot(t)
+	archive, digest, staging := portableSnapshot(t)
 	if _, err := adb.Exec("CREATE TRIGGER synthetic_archive_publication_failure BEFORE INSERT ON visual_assets BEGIN SELECT RAISE(ABORT,'synthetic'); END"); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := s.ImportSnapshot(ctx, "owner", digest, archive, open, noSnapshotModel, snapshotAuthorized); err == nil {
+	if _, err := s.ImportSnapshot(ctx, "owner", digest, archive, staging, noSnapshotModel, snapshotAuthorized); err == nil {
 		t.Fatal("publication failure not exercised")
 	}
 	var id, original string

@@ -180,7 +180,7 @@ func Validate(raw json.RawMessage, manifest projectarchive.Manifest) (Values, er
 		status, _ := record["transcript_status"].(string)
 		source := record["transcript_source"]
 		if id == "" || ids[id] || declared[id].ID == "" || filename == "" || name == "" || !valid || count < 1 || !validRevision || revision < 0 ||
-			!slices.Contains([]string{"image", "video", "audio", "font", "document"}, kind) || text(record["mime_type"]) == "" ||
+			!projectarchive.ValidMediaKind(kind) || text(record["mime_type"]) == "" ||
 			!slices.Contains([]string{"character", "scene", "cg", "bgm", "ambient", "sfx", "voice", "video", "font", "other"}, category) ||
 			!slices.Contains([]string{"auto", "include", "exclude"}, policy) || !slices.Contains([]string{"pending", "queued", "running", "ready", "failed"}, status) ||
 			(source != nil && source != "asr" && source != "manual") || strings.HasPrefix(virtual, "/") || slices.Contains(parts(virtual), "..") || len(parts(virtual)) < 2 || paths[textutil.Fold(virtual)] {

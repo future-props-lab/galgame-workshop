@@ -6,7 +6,6 @@ import (
 	"database/sql"
 	"encoding/json"
 	"errors"
-	"os"
 	"strings"
 	"time"
 
@@ -98,9 +97,9 @@ func (s *Store) reserveSnapshot(ctx context.Context, owner, digest string) (snap
 
 // ImportSnapshot records a source decision before originals are published, then
 // creates the whole business project in a single transaction after publication.
-// open supplies one verified private member at a time and its cleanup function.
-func (s *Store) ImportSnapshot(ctx context.Context, owner, digest string, archive *projectarchive.Archive, open func(context.Context, string) (*os.File, func(), error), resolve func(context.Context, any) (*string, error), authorize func(context.Context) error) (out SnapshotImport, err error) {
-	if owner == "" || archive == nil || open == nil || resolve == nil || authorize == nil || !validSnapshotSHA(digest) {
+// The caller owns the isolated staging directory for this import.
+func (s *Store) ImportSnapshot(ctx context.Context, owner, digest string, archive *projectarchive.Archive, staging string, resolve func(context.Context, any) (*string, error), authorize func(context.Context) error) (out SnapshotImport, err error) {
+	if owner == "" || archive == nil || staging == "" || resolve == nil || authorize == nil || !validSnapshotSHA(digest) {
 		return out, fault.New(422, "invalid_project_snapshot", "项目快照导入范围无效")
 	}
 	values, err := snapshot.Validate(archive.Project, archive.Manifest)
@@ -137,10 +136,6 @@ func (s *Store) ImportSnapshot(ctx context.Context, owner, digest string, archiv
 	if err != nil {
 		return out, err
 	}
-	manifestAssets := map[string]projectarchive.Asset{}
-	for _, a := range archive.Manifest.Assets {
-		manifestAssets[a.ID] = a
-	}
 	identities := map[string]string{}
 	required := map[string]bool{}
 	for _, id := range fileIDs(document.Document{Value: values.Document}) {
@@ -150,23 +145,21 @@ func (s *Store) ImportSnapshot(ctx context.Context, owner, digest string, archiv
 	result := snapshotImportResult{Assets: []snapshotImportMetadata{}, Settings: snapshotImportSettings{Model: model, Language: values.Language, Concurrency: values.Concurrency}}
 	for ordinal, record := range values.Assets {
 		source := record["id"].(string)
-		member := manifestAssets[source]
+		member, ok := archive.Asset(source)
+		if !ok {
+			return out, fault.New(422, "invalid_project_snapshot", "项目快照缺少素材")
+		}
 		mime, valid := record["mime_type"].(string)
 		if !valid {
 			return out, fault.New(422, "invalid_project_snapshot", "项目快照素材类型描述无效")
 		}
 		d := assets.SnapshotArchiveDescription{ArchiveDescription: assets.ArchiveDescription{Filename: record["original_filename"].(string), MIME: mime, Bytes: member.Bytes, SHA: member.SHA}, DisplayName: record["display_name"].(string)}
-		file, cleanup, e := open(ctx, source)
+		file, e := archive.StageAsset(ctx, staging, source)
 		if e != nil {
 			return out, e
 		}
-		if cleanup == nil {
-			file.Close()
-			return out, snapshotPending()
-		}
 		staged, e := s.files.StageGalgameArchive(ctx, owner, batch.Key, ordinal, d, file, authorize)
-		file.Close()
-		cleanup()
+		projectarchive.Discard(file)
 		if e != nil {
 			return out, e
 		}
@@ -221,6 +214,11 @@ func (s *Store) ImportSnapshot(ctx context.Context, owner, digest string, archiv
 		return out, err
 	}
 	err = sqlite.Transaction(ctx, s.db, func(tx *sql.Tx) error {
+		// The writer may have waited behind another transaction. Recheck before
+		// recording the durable decision that recovery must finish unconditionally.
+		if err := authorize(ctx); err != nil {
+			return err
+		}
 		written, e := tx.ExecContext(ctx, "UPDATE galgame_snapshot_import_batches SET state='commit',manifest_sha256=?,result=?,updated_at=? WHERE owner_user_id=? AND batch_id=? AND source_sha256=? AND state='staging'", fp, string(raw), now(), owner, batch.Key.BatchID, digest)
 		if e != nil {
 			return e
