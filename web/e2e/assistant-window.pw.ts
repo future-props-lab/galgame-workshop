@@ -65,9 +65,12 @@ for (const width of [1280, 390]) {
       let running = false;
       let packageReads = 0;
       let runtimeReads = 0;
+      let downloads = 0;
       function response(path: string) {
-        if (path === "/v1/automation/runtime")
-          return { local_browser: ++runtimeReads === 1 };
+        if (path === "/v1/automation/runtime") {
+          runtimeReads++;
+          return { local_browser: true };
+        }
         if (path === "/v1/code-agents")
           return {
             items: [
@@ -111,6 +114,10 @@ for (const width of [1280, 390]) {
             body: '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48"><circle cx="24" cy="24" r="16" fill="#d86749"/></svg>',
           });
         if (!url.pathname.startsWith("/v1/")) return route.continue();
+        if (url.pathname === "/v1/amadeus/conversations/c/files/outputs/large.txt") {
+          downloads++;
+          return route.fulfill({ contentType: "text/plain", body: "test file" });
+        }
         if (request.method() === "POST") writes.push(url.pathname);
         return route.fulfill({ json: response(url.pathname) });
       });
@@ -157,8 +164,13 @@ for (const width of [1280, 390]) {
       const folder = page.getByRole("button", { name: "在访达中打开目录" });
       const preview = page.getByRole("button", { name: "预览", exact: true });
       await files.click();
-      await folder.click();
-      expect(runtimeReads).toBe(1);
+      await expect(preview).toBeVisible();
+      expect(runtimeReads).toBe(0);
+      await expect(folder).toHaveCount(0);
+      const download = page.waitForEvent("download");
+      await page.getByRole("button", { name: "下载", exact: true }).click();
+      expect((await download).suggestedFilename()).toBe("large.txt");
+      expect(downloads).toBe(1);
       await preview.click();
       await expect(page.getByText("预览文件不能超过 1 MiB")).toBeVisible();
       running = true;
@@ -173,10 +185,9 @@ for (const width of [1280, 390]) {
       await stop.click();
       await files.click();
       await expect(preview).toBeVisible();
-      await expect.poll(() => runtimeReads).toBe(2);
+      expect(runtimeReads).toBe(0);
       await expect(folder).toHaveCount(0);
       expect(writes).toEqual([
-        "/v1/amadeus/conversations/c/files/open-folder",
         "/v1/amadeus/conversations/c/runs/running/cancel",
       ]);
       expect(outside).toEqual([]);
