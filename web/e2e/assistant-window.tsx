@@ -6,7 +6,7 @@ import {
   AmadeusPageContext,
   createPageBridge,
 } from "@features/amadeus/PageContext";
-import "@app/styles.css";
+import "@fpl/theme/studio.css";
 
 document.documentElement.dataset.theme = matchMedia(
   "(prefers-color-scheme: dark)",

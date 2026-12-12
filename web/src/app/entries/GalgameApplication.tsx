@@ -1,10 +1,10 @@
-import { WorkshopUtilities } from "@app/layout/StudioGlobalHeader";
+import { WorkshopUtilities } from "@fpl/theme/workshop-utilities";
 import { lazy } from "react";
 import { useStudioSession } from "@app/StudioAuthGate";
 import { WorkshopShell } from "@fpl/core-ui/shell";
 import { ResponsiveImage } from "@shared/ui/ResponsiveImage";
 import "@fpl/core-ui/shell.css";
-import "@app/layout/workshop-shell.css";
+import "@fpl/controls/workshop-shell.css";
 import { AmadeusPageProvider } from "@features/amadeus/PageProvider";
 import { GALGAME_WORKSHOP_MODULE as galgame } from "@features/galgame-workshop/module";
 import { useAccountPermission } from "@platform/auth/AccountAccess";
