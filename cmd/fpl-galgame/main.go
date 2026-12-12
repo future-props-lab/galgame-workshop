@@ -8,6 +8,7 @@ import (
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/assetapi"
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/assets"
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/dispatch"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/mediarender"
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/mediatools"
 	"github.com/future-props-lab/fpl-core/packages/go/embedded"
 	"github.com/future-props-lab/galgame-workshop/internal/annotation"
@@ -119,7 +120,10 @@ func definition() apphost.Definition {
 			group.Go(func() { exports.Run(workers) })
 			(httpapi.Projects{Store: store, Staging: staging, Tools: tools, Models: runtime.Core, Renderer: renderer, Reveal: mediatools.RevealFolder, Annotation: &annotation.Client{Core: runtime.Core}}).Install(mux)
 			(assetapi.Library{Store: files}).Install(mux)
-			(assetapi.Content{Store: files}).Install(mux)
+			(assetapi.Content{Store: files, Renderer: mediarender.FromEnvironment(os.Getenv)}).Install(mux)
+			if err := httpapi.InstallAssistantOperations(mux, runtime.Peers); err != nil {
+				return nil, nil, errors.Join(err, closeApplication())
+			}
 			return mux, closeApplication, nil
 		},
 	}

@@ -5,10 +5,11 @@ import { WorkshopShell } from "@fpl/core-ui/shell";
 import { ResponsiveImage } from "@shared/ui/ResponsiveImage";
 import "@fpl/core-ui/shell.css";
 import "@fpl/controls/workshop-shell.css";
-import { AmadeusPageProvider } from "@features/amadeus/PageProvider";
+import { WorkshopAssistant } from "@fpl/assistant-runtime/workshop-entry";
+import * as assistantLayout from "@features/amadeus/PageProvider";
 import { GALGAME_WORKSHOP_MODULE as galgame } from "@features/galgame-workshop/module";
 import { useAccountPermission } from "@platform/auth/AccountAccess";
-import { useWorkshopNavigation, NavigationProtection } from "@fpl/navigation";
+import { useWorkshopNavigation } from "@fpl/navigation";
 import { ApplicationUpdate } from "./ApplicationUpdate";
 import { ApplicationPage } from "@app/layout/ApplicationPage";
 
@@ -24,7 +25,7 @@ const ReadOnly = lazy(() =>
 
 function GalgameWorkspace() {
   const writable = useAccountPermission("content.write");
-  const { route, navigate } = useWorkshopNavigation(galgame, "/v1/app/core?target=home");
+  const { route, navigate } = useWorkshopNavigation(galgame);
   const openProjects = () => navigate("galgame-workshop-projects");
   const openOverview = (id: string) =>
     navigate("galgame-workshop-overview", id);
@@ -84,13 +85,14 @@ function GalgameWorkspace() {
 export default function GalgameApplication() {
   const session = useStudioSession();
   return (
-    <AmadeusPageProvider key={session.me.user.id} session={session}>
-      <NavigationProtection>
-        <ApplicationUpdate />
-        <ApplicationPage>
-          <GalgameWorkspace />
-        </ApplicationPage>
-      </NavigationProtection>
-    </AmadeusPageProvider>
+    <WorkshopAssistant
+      layout={assistantLayout}
+      session={session}
+      update={<ApplicationUpdate />}
+    >
+      <ApplicationPage>
+        <GalgameWorkspace />
+      </ApplicationPage>
+    </WorkshopAssistant>
   );
 }

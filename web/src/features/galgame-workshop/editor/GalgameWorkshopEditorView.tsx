@@ -1,3 +1,4 @@
+import { cutoutAsset } from "@platform/programAsset";
 import {
   assistantElementSource,
   useAssistantElements,
@@ -296,7 +297,7 @@ export function GalgameWorkshopEditorView({
               <ArrowLeft aria-hidden />
             </button>
             <ResponsiveImage
-              src="/brand/galgame-workshop-mark-cutout.png"
+              src={cutoutAsset}
               alt=""
               aria-hidden
             />
