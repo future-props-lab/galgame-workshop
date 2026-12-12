@@ -24,7 +24,11 @@ export function useEditorSegmentPreviewController(model: EditorPageViewModel) {
 
   const openSegmentPreview = () => {
     if (!ready) return;
-    const { playbackFollow, selectedFragment, timelinePreviewMs } = ready;
+    const {
+      selection: { selectedFragment },
+      playback: { playbackFollow },
+      timeline: { timelinePreviewMs },
+    } = ready;
     const durationMs = selectedFragment?.timeline?.durationMs;
     if (!selectedFragment || durationMs == null) return;
     const playheadMs =
@@ -58,18 +62,18 @@ export function useEditorSegmentPreviewController(model: EditorPageViewModel) {
     setVideoExportSeed(selection);
     setSegmentPreviewOpen(false);
     setFastPreview(undefined);
-    ready.setPreviewMode("edit");
-    ready.setVideoExportOpen(true);
+    ready.playback.setPreviewMode("edit");
+    ready.playback.setVideoExportOpen(true);
   };
 
   const dialog = ready ? (
     <EditorSegmentPreviewDialog
       open={segmentPreviewOpen}
-      fragment={ready.selectedFragment}
-      selectedBlockIndex={ready.selectedIndex}
+      fragment={ready.selection.selectedFragment}
+      selectedBlockIndex={ready.selection.selectedIndex}
       selection={segmentSelection}
       renderDisabledReason={
-        ready.conflict
+        ready.conflict.active
           ? "存在版本冲突，解决后才能渲染"
           : ready.saveState === "saving"
             ? "故事仍在保存，保存完成后才能渲染"
@@ -86,9 +90,9 @@ export function useEditorSegmentPreviewController(model: EditorPageViewModel) {
           createEditorFastPreviewSession({
             document: ready.document,
             scope: "range",
-            chapter: ready.chapter,
-            selectedFragment: ready.selectedFragment,
-            selectedIndex: ready.selectedIndex,
+            chapter: ready.selection.chapter,
+            selectedFragment: ready.selection.selectedFragment,
+            selectedIndex: ready.selection.selectedIndex,
             playbackRange: {
               ...segmentSelection,
               loop: false,

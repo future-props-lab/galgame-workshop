@@ -46,9 +46,7 @@ import {
 } from "@features/galgame-workshop/editor/model";
 import type { FastPreviewDialogueEdit } from "@features/galgame-workshop/editor/fastPreviewDialogueEdit";
 import type { FastPreviewStoryEdit } from "@features/galgame-workshop/editor/fastPreviewEdits";
-import { invalidateGalgameAssetQueries } from "@features/galgame-workshop/queryKeys";
 import type { FastPreviewStageExpressionEdit } from "@features/galgame-workshop/editor/fastPreviewStageExpressionEdit";
-import type { StoryPlayerHandle } from "@features/galgame-workshop/editor/StoryPlayer";
 import {
   projectFragmentTimeline,
   timelineGaps,
@@ -92,10 +90,7 @@ export function useGalgameWorkshopEditorBase({
   const autoSave = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const conflictRef = useRef(false);
   const initialized = useRef(false);
-  const playerRef = useRef<StoryPlayerHandle>(null);
-  const previewRef = useRef<HTMLDivElement>(null);
   const editorGridRef = useRef<HTMLDivElement>(null);
-  const playheadAddMenuRef = useRef<HTMLDetailsElement>(null);
   const resizeCleanupRef = useRef<(() => void) | undefined>(undefined);
   const pendingCardFocusRef = useRef<string | undefined>(undefined);
   const [workspace, setWorkspace] = useState<EditorWorkspace>("script");
@@ -115,11 +110,6 @@ export function useGalgameWorkshopEditorBase({
   }>();
   const [previewMode, setPreviewMode] = useState<"edit" | "play">("edit");
   const [previewReloadKey, setPreviewReloadKey] = useState(0);
-  const [previewStart, setPreviewStart] = useState<{
-    chapterId: string;
-    fragmentId: string;
-    blockIndex?: number;
-  }>();
   const [scriptLayout, setScriptLayout] =
     useState<ScriptLayoutPreferences>(loadScriptLayout);
   const [playbackFollow, setPlaybackFollow] = useState<{
@@ -588,7 +578,6 @@ export function useGalgameWorkshopEditorBase({
         setDocument(next);
         client.setQueryData(STORY_KEY(projectId), updated);
         void client.invalidateQueries({ queryKey: REPORT_KEY(projectId) });
-        void invalidateGalgameAssetQueries(client, projectId);
         setSaveState("saved");
         setNotice("缺失素材已重新绑定并保存。");
         return true;
@@ -608,9 +597,34 @@ export function useGalgameWorkshopEditorBase({
     },
     [client, commitDocument, projectId],
   );
-  const previewTimelinePosition = useCallback((milliseconds: number | null) => {
-    setTimelinePreviewMs(milliseconds);
-  }, []);
+  const loadServerVersion = () => {
+    if (!conflict) return;
+    const next = completeStoryDocument(conflict.document);
+    const nextChapter = entryChapter(next);
+    const nextFragment = nextChapter?.fragments?.find(
+      (fragment) => fragment.id === nextChapter.entryFragmentId,
+    );
+    revisionRef.current = conflict.revision;
+    documentRef.current = next;
+    conflictRef.current = false;
+    client.setQueryData(STORY_KEY(projectId), conflict);
+    setDocument(next);
+    setSelectedChapterId(nextChapter?.id ?? "chapter-1");
+    setSelectedFragmentId(
+      nextFragment?.id ?? nextChapter?.fragments?.[0]?.id ?? "main",
+    );
+    setSelectedBlockId(undefined);
+    setConflict(undefined);
+    setSaveState("saved");
+  };
+  const overwriteServerVersion = () => {
+    if (!conflict) return;
+    revisionRef.current = conflict.revision;
+    conflictRef.current = false;
+    setConflict(undefined);
+    setConfirmOverwrite(false);
+    enqueueSave(documentRef.current!);
+  };
 
   const updateProjectTitle = async (title: string) => {
     if (!projectQuery.data) return;
@@ -696,107 +710,117 @@ export function useGalgameWorkshopEditorBase({
 
   return {
     status: "ready" as const,
-    assetSection,
-    autoMatchDialogueVoice,
-    chapter,
-    client,
-    commandOpen,
-    commitDocument,
-    commitDialogueEdit: commitFastPreviewEdit,
-    commitStageExpressionEdit: commitFastPreviewEdit,
-    commitBatchEdits: commitFastPreviewEdit,
-    confirmOverwrite,
-    conflict,
-    conflictRef,
+    storyRevision: () => revisionRef.current,
+    conflict: {
+      active: Boolean(conflict),
+      confirming: confirmOverwrite && Boolean(conflict),
+      loadServerVersion,
+      requestOverwrite: () => setConfirmOverwrite(true),
+      cancelOverwrite: () => setConfirmOverwrite(false),
+      overwriteServerVersion,
+    },
+    previewEdits: {
+      latestDocument: () => documentRef.current ?? document,
+      commit: commitFastPreviewEdit,
+    },
     document,
-    documentRef,
-    editableCgBlockId,
-    editorGridRef,
-    enqueueSave,
-    expandedChapterId,
-    focusedCharacterId,
-    focusedVisual,
-    fragments,
-    inspectorTab,
-    localizationLocale,
-    notice,
-    pendingCardFocusRef,
-    playbackFollow,
-    playerRef,
-    playheadAddMenuRef,
-    previewMode,
-    previewRef,
-    previewReloadKey,
-    previewStart,
-    previewTimelinePosition,
-    projectQuery,
-    projectedSelectedFragment,
-    refetchStory,
-    repairMissingAsset,
     replaceDocument,
-    report,
-    reportIssueCount,
-    reportOpen,
-    reportQuery,
-    reportRefreshing,
-    resizeCleanupRef,
-    revisionRef,
-    saveMessage,
     saveState,
-    savedDocument,
-    scriptLayout,
-    scriptView,
-    selectedBlock,
-    selectedBlockId,
-    selectedFragment,
-    selectedIndex,
-    selectedTimelineGap,
-    selectedTimelineGapId,
-    setAssetSection,
-    setCommandOpen,
-    setConfirmOverwrite,
-    setConflict,
-    setDocument,
-    setExpandedChapterId,
-    setFocusedCharacterId,
-    setFocusedVisual,
-    setInspectorTab,
-    setLocalizationLocale,
+    saveMessage,
+    notice,
     setNotice,
-    setPlaybackFollow,
-    setPreviewMode,
-    setPreviewReloadKey,
-    setPreviewStart,
-    setReportOpen,
-    setSaveState,
-    setScriptLayout,
-    setScriptView,
-    setSelectedBlockId,
-    setSelectedChapterId,
-    setSelectedFragmentId,
-    setSelectedTimelineGapId,
-    setStageViewportPreferences,
-    setStaleVoiceBlocks,
-    setStructureQuery,
-    setTimelinePreferences,
-    setTimelinePreviewMs,
-    setVideoExportOpen,
-    setVisualSection,
-    setWorkspace,
-    stageViewportPreferences,
-    staleVoiceBlocks,
-    structureQuery,
-    terminates,
-    timelineFragment,
-    timelinePreferences,
-    timelinePreviewMs,
-    timelineSourceFragment,
-    titleSaving,
-    updateProjectTitle,
-    upgradePortraitSizes,
-    videoExportOpen,
-    visualSection,
+    refetchStory,
     workspace,
+    setWorkspace,
+    commandOpen,
+    setCommandOpen,
+    inspectorTab,
+    setInspectorTab,
+    editorGridRef,
+    scriptLayout,
+    setScriptLayout,
+    stageViewportPreferences,
+    setStageViewportPreferences,
+    resizeCleanupRef,
+    assets: {
+      assetSection,
+      setAssetSection,
+      visualSection,
+      setVisualSection,
+      focusedVisual,
+      setFocusedVisual,
+      focusedCharacterId,
+      setFocusedCharacterId,
+      commitDocument,
+      repairMissingAsset,
+      upgradePortraitSizes,
+    },
+    reportPanel: {
+      report,
+      savedDocument,
+      reportRefreshing,
+      reportIssueCount,
+      reportOpen,
+      setReportOpen,
+      reportError: reportQuery.error,
+      refreshReport: () => void reportQuery.refetch(),
+    },
+    playback: {
+      previewMode,
+      setPreviewMode,
+      previewReloadKey,
+      setPreviewReloadKey,
+      playbackFollow,
+      setPlaybackFollow,
+      videoExportOpen,
+      setVideoExportOpen,
+    },
+    timeline: {
+      timelineFragment,
+      timelineSourceFragment,
+      timelinePreviewMs,
+      setTimelinePreviewMs,
+      timelinePreferences,
+      setTimelinePreferences,
+      selectedTimelineGap,
+      selectedTimelineGapId,
+      setSelectedTimelineGapId,
+    },
+    structure: {
+      fragments,
+      expandedChapterId,
+      setExpandedChapterId,
+      structureQuery,
+      setStructureQuery,
+    },
+    selection: {
+      chapter,
+      selectedFragment,
+      projectedSelectedFragment,
+      selectedBlock,
+      selectedBlockId,
+      setSelectedBlockId,
+      setSelectedChapterId,
+      setSelectedFragmentId,
+      selectedIndex,
+      editableCgBlockId,
+    },
+    script: {
+      scriptView,
+      setScriptView,
+      localizationLocale,
+      setLocalizationLocale,
+      staleVoiceBlocks,
+      setStaleVoiceBlocks,
+      autoMatchDialogueVoice,
+      terminates,
+      pendingCardFocusRef,
+    },
+    project: {
+      projectTitle: projectQuery.data?.title,
+      titleSaving,
+      updateProjectTitle,
+    },
   };
 }
 

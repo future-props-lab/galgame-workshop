@@ -29,23 +29,27 @@ export function GalgameEditorStructurePanel({
   const {
     addChapter,
     addFragment,
-    chapter,
     deleteChapter,
     deleteFragment,
     document,
     duplicateChapter,
     duplicateFragment,
-    expandedChapterId,
-    fragments,
     moveChapter,
     moveFragment,
     replaceDocument,
     selectChapter,
     selectFragment,
-    selectedFragment,
-    setExpandedChapterId,
-    setStructureQuery,
-    structureQuery,
+    structure: {
+      fragments,
+      expandedChapterId,
+      setExpandedChapterId,
+      structureQuery,
+      setStructureQuery,
+    },
+    selection: {
+      chapter,
+      selectedFragment,
+    },
   } = model;
   return (
     <aside className="galgame-fragment-panel">

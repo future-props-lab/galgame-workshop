@@ -19,17 +19,16 @@ export function createGalgameEditorLayout(
     | "editorGridRef"
     | "resizeCleanupRef"
     | "scriptLayout"
-    | "scriptView"
     | "setScriptLayout"
     | "setStageViewportPreferences"
     | "stageViewportPreferences"
   >,
+  scriptView: GalgameWorkshopEditorBase["script"]["scriptView"],
 ) {
   const {
     editorGridRef,
     resizeCleanupRef,
     scriptLayout,
-    scriptView,
     setScriptLayout,
     setStageViewportPreferences,
     stageViewportPreferences,
@@ -171,6 +170,11 @@ export function createGalgameEditorLayout(
   } as CSSProperties;
 
   return {
+    editorGridRef,
+    scriptLayout,
+    setScriptLayout,
+    stageViewportPreferences,
+    setStageViewportPreferences,
     startStageResize,
     setStageCollapsed,
     startSidebarResize,

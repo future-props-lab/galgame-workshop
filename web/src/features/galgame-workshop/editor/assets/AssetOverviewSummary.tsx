@@ -8,9 +8,9 @@ import {
 import { useAssetOverviewController } from "@features/galgame-workshop/editor/assets/useAssetOverviewController";
 
 export function AssetOverviewSummary({
-  controller,
+  summary,
 }: {
-  controller: ReturnType<typeof useAssetOverviewController>;
+  summary: ReturnType<typeof useAssetOverviewController>["summary"];
 }) {
   const {
     summaryOpen,
@@ -22,14 +22,14 @@ export function AssetOverviewSummary({
     reduction,
     savedBytes,
     skippedCount,
-    manifest,
+    issues,
     setSelection,
     typeStats,
     setKind,
     largest,
     topBytes,
-    overview,
-  } = controller;
+    moduleHealth,
+  } = summary;
   return (
     <>
       {summaryOpen ? (
@@ -71,13 +71,13 @@ export function AssetOverviewSummary({
                 </span>
               </footer>
             </div>
-            {(manifest.data?.issues?.length ?? 0) > 0 ? (
+            {(issues?.length ?? 0) > 0 ? (
               <div className="galgame-assets-issues">
                 <strong>
-                  <AlertTriangle aria-hidden /> {manifest.data?.issues?.length}{" "}
+                  <AlertTriangle aria-hidden /> {issues?.length}{" "}
                   个打包阻断项
                 </strong>
-                {manifest.data?.issues?.slice(0, 3).map((issue, index) => (
+                {issues?.slice(0, 3).map((issue, index) => (
                   <button
                     key={`${issue.code}-${index}`}
                     type="button"
@@ -166,7 +166,7 @@ export function AssetOverviewSummary({
                 const orphans = matching.filter((item) => item.orphaned).length;
                 const missing = module.categories.some(
                   (category) =>
-                    overview.data?.moduleHealth?.[category] === "error",
+                    moduleHealth?.[category] === "error",
                 );
                 const Icon = module.icon;
                 return (

@@ -462,16 +462,47 @@ export function useAssetOverviewController({
     (file) => !storyAsset || file.media_kind === storyAsset.type,
   );
 
+  const repairSelected = async () => {
+    if (!selectedMissing || !repairReplacement) return;
+    setRepairPending(true);
+    try {
+      const saved = await onRepairMissingAsset(
+        selectedMissing.story_asset_id,
+        repairReplacement,
+      );
+      if (saved) {
+        await invalidateAssets();
+        setSelection(undefined);
+      }
+    } finally {
+      setRepairPending(false);
+    }
+  };
+
   return {
     transferProgress: activeTransferProgress,
-    projectId,
-    document,
+    summary: {
+      summaryOpen,
+      summaryRef,
+      items,
+      statusCounts,
+      totalBytes,
+      packageBytes,
+      reduction,
+      savedBytes,
+      skippedCount,
+      issues: manifest.data?.issues,
+      moduleHealth: overview.data?.moduleHealth,
+      setSelection,
+      setKind,
+      typeStats,
+      largest,
+      topBytes,
+    },
+    repairSelected,
     onLocate,
-    onNotice,
-    onRepairMissingAsset,
     fileInput,
     workbenchRef,
-    summaryRef,
     search,
     setSearch,
     status,
@@ -482,7 +513,6 @@ export function useAssetOverviewController({
     setDirectory,
     view,
     setView,
-    summaryOpen,
     setSummaryOpen,
     summaryHeight,
     setSummaryHeight,
@@ -491,7 +521,19 @@ export function useAssetOverviewController({
     selection,
     setSelection,
     expandedDirectories,
-    setExpandedDirectories,
+    toggleDirectory: (path: string) =>
+      setExpandedDirectories((current) => {
+        const next = new Set(current);
+        if (next.has(path)) next.delete(path);
+        else next.add(path);
+        return next;
+      }),
+    clearFilters: () => {
+      setSearch("");
+      setStatus("all");
+      setKind("all");
+      setDirectory("");
+    },
     deleteCandidate,
     setDeleteCandidate,
     importOpen,
@@ -503,39 +545,22 @@ export function useAssetOverviewController({
     repairReplacement,
     setRepairReplacement,
     repairPending,
-    setRepairPending,
     editDraft,
     setEditDraft,
     maximumSummaryHeight,
-    clampSummaryHeight,
     startSummaryResize,
     resizeSummaryWithKeyboard,
     overview,
-    files,
-    manifest,
-    items,
-    invalidateAssets,
     tree,
     kindCounts,
-    statusCounts,
     filtered,
     selected,
     selectedMissing,
-    typeStats,
-    largest,
-    topBytes,
-    totalBytes,
-    packageBytes,
-    savedBytes,
-    packageIds,
-    skippedCount,
-    reduction,
     refresh,
     patch,
     remove,
     importPreview,
     importUpload,
-    storyAsset,
     replacementFiles,
   };
 }

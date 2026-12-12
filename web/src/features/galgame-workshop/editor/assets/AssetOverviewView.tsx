@@ -42,8 +42,9 @@ export function AssetOverviewView({
   controller: ReturnType<typeof useAssetOverviewController>;
 }) {
   const {
+    summary: { items, statusCounts, packageBytes, summaryOpen },
     onLocate,
-    onRepairMissingAsset,
+    repairSelected,
     fileInput,
     workbenchRef,
     search,
@@ -56,7 +57,6 @@ export function AssetOverviewView({
     setDirectory,
     view,
     setView,
-    summaryOpen,
     setSummaryOpen,
     summaryHeight,
     setSummaryHeight,
@@ -65,7 +65,8 @@ export function AssetOverviewView({
     selection,
     setSelection,
     expandedDirectories,
-    setExpandedDirectories,
+    toggleDirectory,
+    clearFilters,
     deleteCandidate,
     setDeleteCandidate,
     importOpen,
@@ -77,22 +78,17 @@ export function AssetOverviewView({
     repairReplacement,
     setRepairReplacement,
     repairPending,
-    setRepairPending,
     editDraft,
     setEditDraft,
     maximumSummaryHeight,
     startSummaryResize,
     resizeSummaryWithKeyboard,
     overview,
-    items,
-    invalidateAssets,
     tree,
     kindCounts,
-    statusCounts,
     filtered,
     selected,
     selectedMissing,
-    packageBytes,
     refresh,
     patch,
     remove,
@@ -225,14 +221,7 @@ export function AssetOverviewView({
               expanded={expandedDirectories}
               depth={0}
               onSelect={setDirectory}
-              onToggle={(path) =>
-                setExpandedDirectories((current) => {
-                  const next = new Set(current);
-                  if (next.has(path)) next.delete(path);
-                  else next.add(path);
-                  return next;
-                })
-              }
+              onToggle={toggleDirectory}
             />
           </ul>
         </section>
@@ -323,7 +312,7 @@ export function AssetOverviewView({
           </div>
         </header>
 
-        <AssetOverviewSummary controller={controller} />
+        <AssetOverviewSummary summary={controller.summary} />
 
         {summaryOpen ? (
           <div
@@ -353,15 +342,7 @@ export function AssetOverviewView({
               <span>· {filtered.length} 项</span>
             </div>
             {search || status !== "all" || kind !== "all" || directory ? (
-              <button
-                type="button"
-                onClick={() => {
-                  setSearch("");
-                  setStatus("all");
-                  setKind("all");
-                  setDirectory("");
-                }}
-              >
+              <button type="button" onClick={clearFilters}>
                 清除筛选
               </button>
             ) : null}
@@ -616,22 +597,7 @@ export function AssetOverviewView({
             <button
               type="button"
               disabled={!repairReplacement || repairPending}
-              onClick={async () => {
-                if (!repairReplacement) return;
-                setRepairPending(true);
-                try {
-                  const saved = await onRepairMissingAsset(
-                    selectedMissing.story_asset_id,
-                    repairReplacement,
-                  );
-                  if (saved) {
-                    await invalidateAssets();
-                    setSelection(undefined);
-                  }
-                } finally {
-                  setRepairPending(false);
-                }
-              }}
+              onClick={repairSelected}
             >
               {repairPending ? "正在重新绑定…" : "重新绑定并保存 Story"}
             </button>

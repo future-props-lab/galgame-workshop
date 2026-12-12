@@ -29,9 +29,7 @@ import {
   normalizeScriptLayout,
 } from "@features/galgame-workshop/editor/scriptLayoutPreferences";
 import {
-  completeStoryDocument,
   chapterById,
-  entryChapter,
   fragmentById,
   updateBlock,
 } from "@features/galgame-workshop/editor/model";
@@ -54,7 +52,6 @@ import {
   NarrativeMapWorkspace,
   PersonalizationWorkspace,
   ProjectSettingsWorkspace,
-  STORY_KEY,
   StoryPlayer,
   TimelineGapInspector,
   WORKSPACES,
@@ -115,10 +112,10 @@ function galgameElements(
       locate: ({ element_id }) => {
         const target = entries.find(({ block }) => block.id === element_id);
         if (!target) return false;
-        model.setSelectedChapterId(target.chapter.id);
-        model.setSelectedFragmentId(target.fragment.id);
-        model.setSelectedBlockId(target.block.id);
-        model.setSelectedTimelineGapId(undefined);
+        model.selection.setSelectedChapterId(target.chapter.id);
+        model.selection.setSelectedFragmentId(target.fragment.id);
+        model.selection.setSelectedBlockId(target.block.id);
+        model.timeline.setSelectedTimelineGapId(undefined);
         model.setWorkspace("script");
         model.setInspectorTab("properties");
         return true;
@@ -130,7 +127,7 @@ function galgameElements(
       name: BLOCK_REGISTRY[block.type].label,
       value: fragment.title,
     })),
-    model.selectedBlockId ? [model.selectedBlockId] : [],
+    model.selection.selectedBlockId ? [model.selection.selectedBlockId] : [],
   );
 }
 
@@ -144,10 +141,10 @@ export function GalgameWorkshopEditorView({
     scope: model.status === "ready" ? model.projectId : null,
     dirty:
       model.status === "ready" &&
-      (model.saveState !== "saved" || model.titleSaving),
+      (model.saveState !== "saved" || model.project.titleSaving),
     busy:
       model.status === "ready" &&
-      (model.saveState === "saving" || model.titleSaving),
+      (model.saveState === "saving" || model.project.titleSaving),
     title: "剧本尚未保存",
     description: "剧本仍有未保存的修改，离开会丢失这些修改。",
   });
@@ -173,97 +170,102 @@ export function GalgameWorkshopEditorView({
   const {
     projectId,
     onOverview,
-    client,
-    revisionRef,
-    documentRef,
-    conflictRef,
-    playerRef,
-    previewRef,
-    editorGridRef,
     workspace,
     setWorkspace,
     setCommandOpen,
-    titleSaving,
-    assetSection,
-    setAssetSection,
-    scriptView,
-    localizationLocale,
-    visualSection,
-    setVisualSection,
-    focusedVisual,
-    setFocusedVisual,
-    previewMode,
-    setPreviewMode,
-    previewReloadKey,
-    setPreviewReloadKey,
-    previewStart,
-    scriptLayout,
-    setScriptLayout,
-    playbackFollow,
-    setPlaybackFollow,
-    timelinePreviewMs,
-    setTimelinePreviewMs,
-    timelinePreferences,
-    stageViewportPreferences,
-    setStageViewportPreferences,
     inspectorTab,
     setInspectorTab,
     document,
-    setDocument,
-    setSelectedChapterId,
-    setSelectedFragmentId,
-    selectedBlockId,
-    setSelectedBlockId,
-    setSelectedTimelineGapId,
     saveState,
-    setSaveState,
     saveMessage,
     notice,
     setNotice,
     conflict,
-    setConflict,
-    confirmOverwrite,
-    setConfirmOverwrite,
-    setReportOpen,
-    videoExportOpen,
-    setVideoExportOpen,
-    staleVoiceBlocks,
-    setStaleVoiceBlocks,
-    focusedCharacterId,
-    setFocusedCharacterId,
-    projectQuery,
+    storyRevision,
     refetchStory,
-    reportQuery,
-    enqueueSave,
     replaceDocument,
-    commitDocument,
-    autoMatchDialogueVoice,
-    upgradePortraitSizes,
-    repairMissingAsset,
-    chapter,
-    selectedFragment,
-    projectedSelectedFragment,
-    selectedBlock,
-    selectedTimelineGap,
-    report,
-    savedDocument,
-    reportRefreshing,
-    reportIssueCount,
-    selectedIndex,
-    editableCgBlockId,
     selectFragment,
     moveSelected,
     deleteSelected,
     locateIssue,
     locateRoute,
-    updateProjectTitle,
-    startStageResize,
-    setStageCollapsed,
-    startSidebarResize,
-    resizeSidebarWithKeyboard,
-    resetSidebarWidth,
-    effectiveCenterRatio,
-    editorGridStyle,
+    assets: {
+      assetSection,
+      setAssetSection,
+      visualSection,
+      setVisualSection,
+      focusedVisual,
+      setFocusedVisual,
+      focusedCharacterId,
+      setFocusedCharacterId,
+      commitDocument,
+      repairMissingAsset,
+      upgradePortraitSizes,
+    },
+    reportPanel: {
+      report,
+      savedDocument,
+      reportRefreshing,
+      reportIssueCount,
+      setReportOpen,
+      reportError,
+      refreshReport,
+    },
+    playback: {
+      previewMode,
+      setPreviewMode,
+      previewReloadKey,
+      setPreviewReloadKey,
+      playbackFollow,
+      setPlaybackFollow,
+      videoExportOpen,
+      setVideoExportOpen,
+    },
+    timeline: {
+      timelinePreviewMs,
+      setTimelinePreviewMs,
+      timelinePreferences,
+      selectedTimelineGap,
+      setSelectedTimelineGapId,
+    },
+    layout: {
+      editorGridRef,
+      scriptLayout,
+      setScriptLayout,
+      stageViewportPreferences,
+      setStageViewportPreferences,
+      startStageResize,
+      setStageCollapsed,
+      startSidebarResize,
+      resizeSidebarWithKeyboard,
+      resetSidebarWidth,
+      effectiveCenterRatio,
+      editorGridStyle,
+    },
+    selection: {
+      setSelectedChapterId,
+      setSelectedFragmentId,
+      selectedBlockId,
+      setSelectedBlockId,
+      chapter,
+      selectedFragment,
+      projectedSelectedFragment,
+      selectedBlock,
+      selectedIndex,
+      editableCgBlockId,
+    },
+    script: {
+      scriptView,
+      localizationLocale,
+      staleVoiceBlocks,
+      setStaleVoiceBlocks,
+      autoMatchDialogueVoice,
+    },
+    project: {
+      titleSaving,
+      projectTitle,
+      updateProjectTitle,
+    },
   } = model;
   if (segmentPreview.fastPreview)
     return (
@@ -281,7 +283,7 @@ export function GalgameWorkshopEditorView({
       <section className="galgame-editor-page" data-mobile-panel={mobilePanel}>
         <AmadeusEditorContext
           projectId={projectId}
-          title={projectQuery.data?.title || "Galgame 工坊"}
+          title={projectTitle || "Galgame 工坊"}
           selectedBlockId={selectedBlockId}
           selectedType={selectedBlock?.type}
           saveState={saveState}
@@ -302,7 +304,7 @@ export function GalgameWorkshopEditorView({
               aria-hidden
             />
             <span>
-              <strong>{projectQuery.data?.title}</strong>
+              <strong>{projectTitle}</strong>
               <small>Galgame Workshop · Story 1.4</small>
             </span>
           </div>
@@ -516,13 +518,11 @@ export function GalgameWorkshopEditorView({
 
             <aside className="galgame-preview-panel">
               <div
-                ref={previewRef}
                 tabIndex={-1}
                 className="galgame-preview-focus"
               >
                 <StoryPlayer
                   key={previewReloadKey}
-                  ref={playerRef}
                   document={document}
                   locale={
                     scriptView === "localization"
@@ -530,7 +530,6 @@ export function GalgameWorkshopEditorView({
                       : undefined
                   }
                   includeStaleTranslations={scriptView === "localization"}
-                  startCursor={previewStart}
                   mode={previewMode}
                   collapsed={stageViewportPreferences.collapsed}
                   onCollapsedChange={setStageCollapsed}
@@ -749,13 +748,13 @@ export function GalgameWorkshopEditorView({
                     <RouteReportInspector
                       report={report}
                       document={savedDocument}
-                      error={reportQuery.error}
+                      error={reportError}
                       refreshing={reportRefreshing}
                       saving={saveState === "saving"}
                       onIssue={locateIssue}
                       onRoute={locateRoute}
                       onOpen={() => setReportOpen(true)}
-                      onRefresh={() => void reportQuery.refetch()}
+                      onRefresh={refreshReport}
                     />
                   )}
                 </Suspense>
@@ -766,7 +765,7 @@ export function GalgameWorkshopEditorView({
           <AssetCenter
             projectId={projectId}
             document={document}
-            storyRevision={revisionRef.current}
+            storyRevision={storyRevision()}
             section={assetSection}
             visualSection={visualSection}
             focusVisual={focusedVisual}
@@ -826,7 +825,7 @@ export function GalgameWorkshopEditorView({
           />
         ) : (
           <ProjectSettingsWorkspace
-            title={projectQuery.data?.title ?? ""}
+            title={projectTitle ?? ""}
             document={document}
             savingTitle={titleSaving}
             onTitle={updateProjectTitle}
@@ -836,48 +835,22 @@ export function GalgameWorkshopEditorView({
         <GalgameEditorStatusAndSearch model={model} />
 
         <StoryConflictBanner
-          open={Boolean(conflict)}
-          onLoadServer={() => {
-            if (!conflict) return;
-            const next = completeStoryDocument(conflict.document);
-            const nextChapter = entryChapter(next);
-            const nextFragment = nextChapter?.fragments?.find(
-              (fragment) => fragment.id === nextChapter.entryFragmentId,
-            );
-            revisionRef.current = conflict.revision;
-            documentRef.current = next;
-            conflictRef.current = false;
-            client.setQueryData(STORY_KEY(projectId), conflict);
-            setDocument(next);
-            setSelectedChapterId(nextChapter?.id ?? "chapter-1");
-            setSelectedFragmentId(
-              nextFragment?.id ?? nextChapter?.fragments?.[0]?.id ?? "main",
-            );
-            setSelectedBlockId(undefined);
-            setConflict(undefined);
-            setSaveState("saved");
-          }}
-          onOverwrite={() => setConfirmOverwrite(true)}
+          open={conflict.active}
+          onLoadServer={conflict.loadServerVersion}
+          onOverwrite={conflict.requestOverwrite}
         />
         <ConfirmDialog
-          open={confirmOverwrite && Boolean(conflict)}
+          open={conflict.confirming}
           title="用本地草稿覆盖服务器版本？"
           description="这会以服务器最新 revision 为基准保存当前本地草稿，服务器上的故事内容将被替换。"
           confirmLabel="确认覆盖"
-          onCancel={() => setConfirmOverwrite(false)}
-          onConfirm={() => {
-            if (!conflict) return;
-            revisionRef.current = conflict.revision;
-            conflictRef.current = false;
-            setConflict(undefined);
-            setConfirmOverwrite(false);
-            enqueueSave(documentRef.current!);
-          }}
+          onCancel={conflict.cancelOverwrite}
+          onConfirm={conflict.overwriteServerVersion}
         />
         <GalgameEditorVideoExportDialog
           open={videoExportOpen}
           projectId={projectId}
-          storyRevision={revisionRef.current}
+          storyRevision={storyRevision()}
           document={document}
           currentContext={[
             playbackFollow,

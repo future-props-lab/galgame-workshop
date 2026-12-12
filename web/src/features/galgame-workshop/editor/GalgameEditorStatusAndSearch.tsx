@@ -9,23 +9,28 @@ export function GalgameEditorStatusAndSearch({
   model: ReadyEditorPageViewModel;
 }) {
   const {
-    chapter,
     commandOpen,
     document,
     locateIssue,
     locateRoute,
     locateSearchTarget,
-    report,
-    reportIssueCount,
-    reportOpen,
-    reportQuery,
-    reportRefreshing,
     saveState,
-    savedDocument,
-    selectedFragment,
     setCommandOpen,
-    setReportOpen,
     workspace,
+    reportPanel: {
+      report,
+      savedDocument,
+      reportRefreshing,
+      reportIssueCount,
+      reportOpen,
+      setReportOpen,
+      reportError,
+      refreshReport,
+    },
+    selection: {
+      chapter,
+      selectedFragment,
+    },
   } = model;
   return (
     <>
@@ -68,7 +73,7 @@ export function GalgameEditorStatusAndSearch({
         open={reportOpen}
         report={report}
         document={savedDocument}
-        error={reportQuery.error}
+        error={reportError}
         refreshing={reportRefreshing}
         saving={saveState === "saving"}
         onClose={() => setReportOpen(false)}
@@ -80,7 +85,7 @@ export function GalgameEditorStatusAndSearch({
           setReportOpen(false);
           locateRoute(route);
         }}
-        onRefresh={() => void reportQuery.refetch()}
+        onRefresh={refreshReport}
       />
     </>
   );

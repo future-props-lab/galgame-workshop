@@ -63,9 +63,9 @@ export function EditorFastPreviewRunMenu({
       createEditorFastPreviewSession({
         document: model.document,
         scope,
-        chapter: model.chapter,
-        selectedFragment: model.selectedFragment,
-        selectedIndex: model.selectedIndex,
+        chapter: model.selection.chapter,
+        selectedFragment: model.selection.selectedFragment,
+        selectedIndex: model.selection.selectedIndex,
       }),
     );
   };
@@ -101,16 +101,16 @@ export function EditorFastPreviewRunMenu({
           </button>
           <button
             type="button"
-            disabled={!model.selectedBlock}
+            disabled={!model.selection.selectedBlock}
             onClick={() => launch("block")}
           >
             从当前 Block 开始
           </button>
           <button
             type="button"
-            disabled={!model.selectedFragment?.timeline}
+            disabled={!model.selection.selectedFragment?.timeline}
             title={
-              model.selectedFragment?.timeline
+              model.selection.selectedFragment?.timeline
                 ? undefined
                 : "当前 Fragment 没有时间轴"
             }
@@ -141,49 +141,49 @@ export function EditorFastPreviewOverlay({
   ) => void;
 }) {
   const applyDialogueEdit = async (edit: FastPreviewDialogueEdit) => {
-    const current = model.documentRef.current ?? model.document;
+    const current = model.previewEdits.latestDocument();
     const next = updateBlock(current, edit.fragmentId, edit.blockId, (block) =>
       block.type === "dialogue"
         ? applyFastPreviewDialogueEdit(block, edit)
         : block,
     );
-    if (!(await model.commitDialogueEdit(next, edit)))
+    if (!(await model.previewEdits.commit(next, edit)))
       throw new Error("保存失败或故事版本已发生冲突");
     return {
       document: next,
-      storyRevision: model.revisionRef.current,
+      storyRevision: model.storyRevision(),
     };
   };
   const applyStageExpressionEdit = async (
     edit: FastPreviewStageExpressionEdit,
   ) => {
-    const current = model.documentRef.current ?? model.document;
+    const current = model.previewEdits.latestDocument();
     const next = applyFastPreviewStageExpressionEdit(current, edit);
-    if (!(await model.commitStageExpressionEdit(next, edit)))
+    if (!(await model.previewEdits.commit(next, edit)))
       throw new Error("保存失败或故事版本已发生冲突");
     return {
       document: next,
-      storyRevision: model.revisionRef.current,
+      storyRevision: model.storyRevision(),
     };
   };
   const applyEdits = async (edits: FastPreviewStoryEdit[]) => {
-    const current = model.documentRef.current ?? model.document;
+    const current = model.previewEdits.latestDocument();
     const next = applyFastPreviewStoryEdits(current, edits);
-    const saved = await model.commitBatchEdits(next, edits);
+    const saved = await model.previewEdits.commit(next, edits);
     if (!saved) throw new Error("保存失败或故事版本已发生冲突");
     return {
       document: "document" in saved ? saved.document : next,
-      storyRevision: model.revisionRef.current,
+      storyRevision: model.storyRevision(),
     };
   };
-  const exactFrameDisabledReason = model.conflict
+  const exactFrameDisabledReason = model.conflict.active
     ? "存在版本冲突，解决后才能生成精确帧"
     : model.saveState === "saving"
       ? "故事仍在保存，保存完成后才能生成精确帧"
       : model.saveState !== "saved"
         ? "当前故事尚未成功保存"
         : undefined;
-  const renderDisabledReason = model.conflict
+  const renderDisabledReason = model.conflict.active
     ? "存在版本冲突，解决后才能渲染"
     : model.saveState === "saving"
       ? "故事仍在保存，保存完成后才能渲染"
@@ -196,7 +196,7 @@ export function EditorFastPreviewOverlay({
     >
       <FastPreviewWorkspace
         projectId={model.projectId}
-        storyRevision={model.revisionRef.current}
+        storyRevision={model.storyRevision()}
         exactFrameDisabledReason={exactFrameDisabledReason}
         document={session.document}
         startCursor={session.startCursor}
@@ -209,12 +209,12 @@ export function EditorFastPreviewOverlay({
         onOpenWindow={() =>
           openFastPreviewWindow({
             projectId: model.projectId,
-            storyRevision: model.revisionRef.current,
+            storyRevision: model.storyRevision(),
             exactFrameDisabledReason,
             document: session.document,
             startCursor: session.startCursor,
             playbackRange: session.playbackRange,
-            latestDocument: () => model.documentRef.current ?? model.document,
+            latestDocument: model.previewEdits.latestDocument,
             applyDialogueEdit,
             applyStageExpressionEdit,
             applyEdits,
@@ -223,14 +223,14 @@ export function EditorFastPreviewOverlay({
         onExit={(snapshot) => {
           onClose();
           if (!snapshot) return;
-          model.setSelectedChapterId(snapshot.chapterId);
-          model.setSelectedFragmentId(snapshot.fragmentId);
+          model.selection.setSelectedChapterId(snapshot.chapterId);
+          model.selection.setSelectedFragmentId(snapshot.fragmentId);
           const blockId =
             snapshot.frame.mode === "content"
               ? snapshot.frame.block.id
               : undefined;
-          if (blockId) model.setSelectedBlockId(blockId);
-          model.setPlaybackFollow({
+          if (blockId) model.selection.setSelectedBlockId(blockId);
+          model.playback.setPlaybackFollow({
             chapterId: snapshot.chapterId,
             fragmentId: snapshot.fragmentId,
             positionMs: snapshot.positionMs,

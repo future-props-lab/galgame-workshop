@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { BookOpenText, Braces, Clock3, Languages } from "lucide-react";
 import { TimelinePlayheadAddMenu } from "./TimelinePlayheadAddMenu";
 import { StoryJsonView } from "./StoryJsonView";
@@ -18,39 +19,46 @@ export function GalgameEditorScriptWorkspace({
   model: ReadyEditorPageViewModel;
   onOpenStructure: () => void;
 }) {
+  const playheadAddMenuRef = useRef<HTMLDetailsElement>(null);
   const {
     addAllCharactersBlock,
     addAudioBlock,
     addBlock,
-    chapter,
     deleteSelected,
     document,
     insertPreparedBlock,
-    localizationLocale,
-    pendingCardFocusRef,
-    playbackFollow,
-    playheadAddMenuRef,
-    previewMode,
-    previewTimelinePosition,
     replaceDocument,
-    scriptView,
-    selectedBlockId,
-    selectedFragment,
-    selectedTimelineGapId,
     setInspectorTab,
-    setLocalizationLocale,
-    setPreviewMode,
-    setScriptView,
-    setSelectedBlockId,
-    setSelectedTimelineGapId,
-    setStaleVoiceBlocks,
-    setTimelinePreferences,
-    setTimelinePreviewMs,
-    terminates,
-    timelineFragment,
-    timelinePreferences,
-    timelinePreviewMs,
-    timelineSourceFragment,
+    playback: {
+      previewMode,
+      setPreviewMode,
+      playbackFollow,
+    },
+    timeline: {
+      timelineFragment,
+      timelineSourceFragment,
+      timelinePreviewMs,
+      setTimelinePreviewMs,
+      timelinePreferences,
+      setTimelinePreferences,
+      selectedTimelineGapId,
+      setSelectedTimelineGapId,
+    },
+    selection: {
+      chapter,
+      selectedBlockId,
+      selectedFragment,
+      setSelectedBlockId,
+    },
+    script: {
+      localizationLocale,
+      pendingCardFocusRef,
+      scriptView,
+      setLocalizationLocale,
+      setScriptView,
+      setStaleVoiceBlocks,
+      terminates,
+    },
   } = model;
   return (
     <main className="galgame-block-panel">
@@ -196,7 +204,7 @@ export function GalgameEditorScriptWorkspace({
                   updateFragment(document, selectedFragment.id, () => fragment),
                 );
               }}
-              onPreviewPosition={previewTimelinePosition}
+              onPreviewPosition={setTimelinePreviewMs}
               preferences={timelinePreferences}
               onPreferencesChange={setTimelinePreferences}
             />
