@@ -1,4 +1,4 @@
-import { useTransferProgress } from "@platform/api/useTransferProgress";
+import { useTransferProgress } from "@fpl/transfer/react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   batchUploadGalgameProjectAssets,

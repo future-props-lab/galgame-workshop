@@ -1,4 +1,4 @@
-import { useTransferProgress } from "@platform/api/useTransferProgress";
+import { useTransferProgress } from "@fpl/transfer/react";
 import { TransferFeedback } from "@shared/ui/TransferFeedback";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";

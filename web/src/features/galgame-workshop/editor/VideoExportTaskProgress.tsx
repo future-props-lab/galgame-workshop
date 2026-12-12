@@ -1,6 +1,6 @@
 import { LoadingScene } from "@shared/ui/LoadingScene";
 import { useRef, useState } from "react";
-import { useTransferProgress } from "@platform/api/useTransferProgress";
+import { useTransferProgress } from "@fpl/transfer/react";
 import { TransferFeedback } from "@shared/ui/TransferFeedback";
 import { LoadingState } from "@shared/ui/LoadingState";
 import { ProgressBar } from "@shared/ui/LoadingState";

@@ -1,5 +1,5 @@
 import { TransferFeedback } from "@shared/ui/TransferFeedback";
-import { useTransferProgress } from "@platform/api/useTransferProgress";
+import { useTransferProgress } from "@fpl/transfer/react";
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play, Volume2 } from "lucide-react";
 import { fetchApiBlob } from "@platform/api/client";

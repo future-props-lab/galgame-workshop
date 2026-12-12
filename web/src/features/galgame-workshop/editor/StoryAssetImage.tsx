@@ -1,5 +1,5 @@
 import { TransferFeedback } from "@shared/ui/TransferFeedback";
-import { useTransferProgress } from "@platform/api/useTransferProgress";
+import { useTransferProgress } from "@fpl/transfer/react";
 import { ResponsiveImage } from "@shared/ui/ResponsiveImage";
 import {
   useEffect,
