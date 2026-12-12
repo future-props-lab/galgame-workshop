@@ -6,7 +6,7 @@ import { RuntimeAccessProvider } from "@features/accounts";
 import { AmadeusPageProvider } from "@features/amadeus/PageProvider";
 import { GALGAME_WORKSHOP_MODULE as galgame } from "@features/galgame-workshop/module";
 import { useAccountPermission } from "@platform/auth/AccountAccess";
-import { NavigationProtection } from "@shared/ui/NavigationProtection";
+import { NavigationProtection } from "@fpl/navigation";
 import { ApplicationUpdate } from "./ApplicationUpdate";
 import { useWorkshopNavigation } from "@app/routing/useWorkshopNavigation";
 import { ApplicationPage } from "@app/layout/ApplicationPage";
