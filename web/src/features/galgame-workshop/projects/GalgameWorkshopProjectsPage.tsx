@@ -4,10 +4,11 @@ import { useTransferProgress } from "@fpl/transfer/react";
 import { TransferFeedback } from "@shared/ui/TransferFeedback";
 import { ProjectCertification } from "@features/accounts";
 import { useState } from "react";
-import { Maximize2, Pencil, Plus, Search, Trash2, X } from "lucide-react";
+import { Maximize2, Plus, Search, X } from "lucide-react";
 import { ApiError } from "@platform/api/client";
 import {
   ProjectCreateRecovery,
+  ProjectEditorActions,
   ProjectEditorDialog,
   ProjectSnapshotCardActions,
   ProjectSnapshotImportButton,
@@ -183,27 +184,7 @@ export function GalgameWorkshopProjectsPage({
                   exportSnapshot={exportMutation}
                   openFolder={openFolderMutation}
                 />
-                <button
-                  aria-label="重命名"
-                  title="重命名"
-                  onClick={() =>
-                    setEditor({
-                      mode: "rename",
-                      project,
-                      title: project.title,
-                    })
-                  }
-                >
-                  <Pencil aria-hidden />
-                </button>
-                <button
-                  className="danger"
-                  aria-label="删除"
-                  title="删除"
-                  onClick={() => setEditor({ mode: "delete", project })}
-                >
-                  <Trash2 aria-hidden />
-                </button>
+                <ProjectEditorActions project={project} onEdit={setEditor} />
               </div>
             </ProjectLibraryCard>
           ))}

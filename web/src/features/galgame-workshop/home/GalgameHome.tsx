@@ -3,7 +3,11 @@ import {
   ProjectCreateRecovery,
   useProjectHome,
 } from "@fpl/project-library/management";
-import { WorkshopHomeFrame, type CoreHomeProps } from "@fpl/core-ui";
+import {
+  WorkshopHomeFrame,
+  WorkshopHomeRecent,
+  type CoreHomeProps,
+} from "@fpl/core-ui";
 import { AccountAccessProvider } from "@platform/auth/AccountAccess";
 import { ArrowRight, FolderOpen, Plus, Gamepad2 } from "lucide-react";
 import { getGalgameWorkshopProjects } from "../api";
@@ -92,94 +96,63 @@ function HomeContent({
             {error}
           </p>
         )}
-        <section
-          className="workshop-home-frame__recent"
-          aria-labelledby="home-recent-heading"
+        <WorkshopHomeRecent
+          label="项目"
+          href="/apps/galgame-workshop"
+          status={projects.status}
+          onRetry={() => void projects.refetch()}
+          emptyTitle="这里将展示你的创作项目"
+          emptyDescription={
+            writable
+              ? "从上方开始，留下你的第一份创作。"
+              : "可以访问的内容会显示在这里。"
+          }
         >
-          <div className="workshop-home-frame__section-heading">
-            <h2 id="home-recent-heading">最近项目</h2>
-            <a href="/apps/galgame-workshop">
-              全部项目
-              <ArrowRight aria-hidden />
-            </a>
-          </div>
-          {projects.isError && (
-            <div className="workshop-home-frame__notice" role="alert">
-              <span>暂时无法读取最近项目</span>
-              <button onClick={() => void projects.refetch()}>重新加载</button>
-            </div>
-          )}
-          {projects.isPending ? (
-            <div
-              className="workshop-home-frame__grid"
-              aria-label="正在读取项目"
-              aria-busy="true"
+          {recent.map((project) => (
+            <article
+              className="workshop-home-frame__project"
+              key={project.id}
             >
-              {[0, 1, 2].map((i) => (
-                <div className="workshop-home-frame__skeleton" key={i} />
-              ))}
-            </div>
-          ) : recent.length ? (
-            <div className="workshop-home-frame__grid">
-              {recent.map((project) => (
-                <article
-                  className="workshop-home-frame__project"
-                  key={project.id}
-                >
-                  <button
-                    className="workshop-home-frame__cover"
-                    aria-label={`打开 ${project.title}`}
-                    onClick={() =>
-                      window.location.assign(
-                        `/apps/galgame-workshop/projects/${encodeURIComponent(project.id)}/editor`,
-                      )
-                    }
-                  >
-                    <ProjectCoverPreview
-                      namespace="galgame"
-                      projectId={project.id}
-                      title={project.title}
-                      preview={project.preview}
-                    />
-                  </button>
-                  <div className="workshop-home-frame__project-copy">
-                    <div>
-                      <h3>
-                        <a
-                          href={`/apps/galgame-workshop/projects/${encodeURIComponent(project.id)}/editor`}
-                        >
-                          {project.title}
-                        </a>
-                      </h3>
-                      <time dateTime={project.updated_at}>
-                        {relativeTime(project.updated_at)}
-                      </time>
-                    </div>
+              <button
+                className="workshop-home-frame__cover"
+                aria-label={`打开 ${project.title}`}
+                onClick={() =>
+                  window.location.assign(
+                    `/apps/galgame-workshop/projects/${encodeURIComponent(project.id)}/editor`,
+                  )
+                }
+              >
+                <ProjectCoverPreview
+                  namespace="galgame"
+                  projectId={project.id}
+                  title={project.title}
+                  preview={project.preview}
+                />
+              </button>
+              <div className="workshop-home-frame__project-copy">
+                <div>
+                  <h3>
                     <a
-                      className="workshop-home-frame__continue"
                       href={`/apps/galgame-workshop/projects/${encodeURIComponent(project.id)}/editor`}
                     >
-                      继续创作
-                      <ArrowRight aria-hidden />
+                      {project.title}
                     </a>
-                  </div>
-                </article>
-              ))}
-            </div>
-          ) : (
-            !projects.isError && (
-              <div className="workshop-home-frame__empty">
-                <FolderOpen aria-hidden />
-                <h3>这里将展示你的创作项目</h3>
-                <p>
-                  {writable
-                    ? "从上方开始，留下你的第一份创作。"
-                    : "可以访问的内容会显示在这里。"}
-                </p>
+                  </h3>
+                  <time dateTime={project.updated_at}>
+                    {relativeTime(project.updated_at)}
+                  </time>
+                </div>
+                <a
+                  className="workshop-home-frame__continue"
+                  href={`/apps/galgame-workshop/projects/${encodeURIComponent(project.id)}/editor`}
+                >
+                  继续创作
+                  <ArrowRight aria-hidden />
+                </a>
               </div>
-            )
-          )}
-        </section>
+            </article>
+          ))}
+        </WorkshopHomeRecent>
       </WorkshopHomeFrame>
     </>
   );

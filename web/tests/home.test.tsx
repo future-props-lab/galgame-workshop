@@ -16,19 +16,6 @@ const mock = vi.hoisted(() => ({
   create: vi.fn(),
   reload: vi.fn(),
 }));
-vi.mock("@fpl/core-ui", () => ({
-  WorkshopHomeFrame: (p: any) => (
-    <section>
-      <h1>{p.title}</h1>
-      {p.links}
-      <h2>{p.headline}</h2>
-      {p.primaryAction}
-      {p.secondaryAction}
-      {p.mascot}
-      {p.children}
-    </section>
-  ),
-}));
 vi.mock("@platform/api/client", async () => ({
   ApiError: (await import("@fpl/http-errors")).ApiError,
   api: {
