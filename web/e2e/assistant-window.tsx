@@ -3,8 +3,10 @@ import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
 import type { AccountSessionContext } from "@features/accounts";
 import { AmadeusWindow } from "@features/amadeus/Window";
 import { RuntimeAccessContext } from "@features/accounts/useRuntimeAccess";
-import { AmadeusPageContext } from "@features/amadeus/PageContext";
-import { createPageBridge } from "@features/amadeus/pageBridge";
+import {
+  AmadeusPageContext,
+  createPageBridge,
+} from "@features/amadeus/PageContext";
 import "@app/styles.css";
 
 document.documentElement.dataset.theme = matchMedia(
