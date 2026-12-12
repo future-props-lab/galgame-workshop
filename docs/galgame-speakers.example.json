@@ -1,0 +1,8 @@
+{
+  "format": "fpl.galgame-speakers",
+  "version": 1,
+  "characters": [
+    { "name": "林夏", "color": "#E75B55" },
+    { "name": "星野", "color": "#4AA3DF" }
+  ]
+}

@@ -1,4 +1,14 @@
-import { ChevronRight, Plus, Search, SlidersHorizontal } from "lucide-react";
+import { useState, type CSSProperties } from "react";
+import { ConfirmDialog } from "@fpl/controls";
+import { downloadProjectSnapshot } from "@fpl/project-library/collection";
+import { speakerRoster } from "./speakerRoster";
+import {
+  ChevronRight,
+  Download,
+  Plus,
+  Search,
+  SlidersHorizontal,
+} from "lucide-react";
 import { stableId } from "@features/galgame-workshop/editor/model";
 import { CharacterAvatar } from "@features/galgame-workshop/editor/CharacterAvatar";
 import type { CharacterWorkspaceViewModel } from "@features/galgame-workshop/editor/characterWorkspaceViewModel";
@@ -11,8 +21,10 @@ export function CharacterListPanel({
 }: {
   model: CharacterWorkspaceViewModel;
 }) {
+  const [exportOpen, setExportOpen] = useState(false);
   const {
     document,
+    onNotice,
     onDocument,
     characters,
     query,
@@ -61,7 +73,51 @@ export function CharacterListPanel({
           <span aria-hidden>#</span>
           <span>属性模板</span>
         </button>
+        <button
+          type="button"
+          disabled={!filtered.length}
+          onClick={() => setExportOpen(true)}
+        >
+          <Download aria-hidden />
+          <span>导出角色名单</span>
+        </button>
       </section>
+      <ConfirmDialog
+        open={exportOpen}
+        title="导出角色名单"
+        tone="primary"
+        confirmLabel="下载 JSON"
+        confirmDisabled={!filtered.length}
+        description={
+          <>
+            <p>
+              {query ? "仅导出筛选结果" : "导出全部角色"}（{filtered.length} /{" "}
+              {characters.length}）。
+              名单只含角色名和主题色，包括已应用到列表但尚未保存的修改。
+            </p>
+            <p>
+              录音标注工坊最多容纳 64 位说话人，导入时会跳过重名、名字超过 80
+              个字符或超出容量的角色。
+            </p>
+          </>
+        }
+        onCancel={() => setExportOpen(false)}
+        onConfirm={() => {
+          setExportOpen(false);
+          try {
+            downloadProjectSnapshot({
+              blob: speakerRoster(filtered),
+              filename: "galgame-speakers.json",
+            });
+          } catch (error) {
+            onNotice(
+              error instanceof Error
+                ? error.message
+                : "角色名单下载失败，请重试。",
+            );
+          }
+        }}
+      />
       <header className="galgame-character-list-heading">
         <span>
           <strong>角色列表</strong>
@@ -228,4 +284,3 @@ export function CharacterListPanel({
     </aside>
   );
 }
-import type { CSSProperties } from "react";

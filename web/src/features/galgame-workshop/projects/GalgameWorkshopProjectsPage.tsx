@@ -8,11 +8,13 @@ import { Maximize2, Pencil, Plus, Search, Trash2, X } from "lucide-react";
 import { ApiError } from "@platform/api/client";
 import {
   ProjectEditorDialog,
-  ProjectLibraryCard,
   ProjectSnapshotCardActions,
   ProjectSnapshotImportButton,
   useProjectLibraryController,
-} from "@shared/ui/project-library";
+} from "@fpl/project-library/management";
+import { ProjectLibraryCard } from "@shared/ui/project-library/cards";
+import { LoadingScene } from "@shared/ui/LoadingScene";
+import { useAccountId } from "@platform/auth/AccountAccess";
 import {
   WorkshopAppChrome,
   WorkshopSearch,
@@ -46,26 +48,27 @@ export function GalgameWorkshopProjectsPage({
   const { run: runTransfer, progress: activeTransferProgress } =
     useTransferProgress();
 
+  const owner = useAccountId();
   const [query, setQuery] = useState("");
   const {
     projectsQuery,
-    editor,
+    editorProps,
     setEditor,
     notice,
     setNotice,
     createMutation,
-    patchMutation,
-    deleteMutation,
     importMutation,
     exportMutation,
     openFolderMutation,
-    pending,
   } = useProjectLibraryController<GalgameWorkshopProject>({
+    owner,
+    isConflict: (error) =>
+      error instanceof ApiError && error.problem.code === "revision_conflict",
     queryKey: galgameQueryKeys.projects,
     listProjects: getGalgameWorkshopProjects,
     createProject: () => createGalgameWorkshopProject("未命名工程"),
-    patchProject: ({ project, changes }) =>
-      patchGalgameWorkshopProject(project, changes),
+    renameProject: (project, title) =>
+      patchGalgameWorkshopProject(project, { title }),
     deleteProject: deleteGalgameWorkshopProject,
     importSnapshot: importGalgameWorkshopProjectSnapshot,
     exportSnapshot: (project) =>
@@ -101,6 +104,7 @@ export function GalgameWorkshopProjectsPage({
             />
 
             <ProjectSnapshotImportButton
+              loading={<LoadingScene />}
               pending={importMutation.isPending}
               onImport={(file) => importMutation.mutate(file)}
             />
@@ -172,17 +176,10 @@ export function GalgameWorkshopProjectsPage({
                   queryKey={galgameQueryKeys.projects}
                 />
                 <ProjectSnapshotCardActions
-                  title={project.title}
-                  exporting={
-                    exportMutation.isPending &&
-                    exportMutation.variables?.id === project.id
-                  }
-                  opening={
-                    openFolderMutation.isPending &&
-                    openFolderMutation.variables?.id === project.id
-                  }
-                  onExport={() => exportMutation.mutate(project)}
-                  onOpenFolder={() => openFolderMutation.mutate(project)}
+                  project={project}
+                  loading={<LoadingScene />}
+                  exportSnapshot={exportMutation}
+                  openFolder={openFolderMutation}
                 />
                 <button
                   aria-label="重命名"
@@ -231,24 +228,11 @@ export function GalgameWorkshopProjectsPage({
           <strong>没有找到匹配的工程</strong>
         </div>
       )}
-      {editor ? (
+      {editorProps ? (
         <ProjectEditorDialog
-          editor={editor}
+          {...editorProps}
           noun="工程"
-          pending={pending}
           deleteDescription="删除工程会一并移除故事文档，此操作不可恢复。"
-          onTitleChange={(title) =>
-            editor.mode === "rename" && setEditor({ ...editor, title })
-          }
-          onCancel={() => setEditor(null)}
-          onRename={() =>
-            editor.mode === "rename" &&
-            patchMutation.mutate({
-              project: editor.project,
-              changes: { title: editor.title },
-            })
-          }
-          onDelete={() => deleteMutation.mutate(editor.project)}
         />
       ) : null}
     </section>

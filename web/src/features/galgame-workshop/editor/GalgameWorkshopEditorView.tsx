@@ -1,7 +1,7 @@
 import {
   assistantElementSource,
   useAssistantElements,
-} from "@platform/assistantElements";
+} from "@fpl/assistant-runtime/elements";
 import { BLOCK_REGISTRY } from "./blockRegistry";
 import { ResponsiveImage } from "@shared/ui/ResponsiveImage";
 import { LoadingState } from "@shared/ui/LoadingState";
