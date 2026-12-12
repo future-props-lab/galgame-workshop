@@ -13,6 +13,7 @@ import (
 
 	sharedassets "github.com/future-props-lab/fpl-core/packages/go/apphost/assets"
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/dispatch"
+	pc "github.com/future-props-lab/fpl-core/packages/go/apphost/projectcertification"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/privatefile"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/sqlite"
 )
@@ -35,6 +36,7 @@ func Registries() map[string][]sqlite.Migration {
 	}
 	result["assets"] = shared
 	result["galgame"] = append(result["galgame"], dispatch.Migrations()...)
+	result["galgame"] = append(result["galgame"], sqlite.Migration{ID: "0011_galgame_project_certification_events", SQL: pc.Schema})
 	return result
 }
 func Open(ctx context.Context, root, service string) (*sql.DB, error) {

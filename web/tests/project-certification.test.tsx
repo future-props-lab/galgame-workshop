@@ -74,6 +74,7 @@ it("sends a revision-checked revocation through host OpenAPI and ignores a late 
     expect(request.method).toBe("PATCH");
     expect(request.credentials).toBe("include");
     expect(request.headers.get("X-CSRF-Token")).toBe("fixture");
+    expect(request.headers.get("X-FPL-Operation-ID")).toMatch(/^[a-zA-Z0-9_-]{1,128}$/);
     expect(await request.json()).toEqual({
       is_official: false,
       expected_revision: 9,

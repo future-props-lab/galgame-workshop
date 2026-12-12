@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"crypto/sha256"
+	"database/sql"
 	"encoding/hex"
 	"encoding/json"
 	"github.com/future-props-lab/fpl-core/packages/go/apphost"
@@ -71,7 +72,17 @@ func (a *authority) Introspect(context.Context, string) (client.Session, error) 
 	hash := sha256.Sum256([]byte("synthetic-session"))
 	return client.Session{ID: hex.EncodeToString(hash[:]), Account: protocol.Account{ID: "owner", Role: "user", Active: true}, Expires: time.Now().Add(time.Hour).Unix()}, nil
 }
-func TestGalgameHTTPUsesCurrentCoreAuthorityAndOwnedStoryTransactions(t *testing.T) {
+
+type projectHTTP struct {
+	root, staging, openedFolder string
+	csrf, operationID           string
+	db, adb                     *sql.DB
+	store                       *storage.Store
+	call                        func(string, string, any) *httptest.ResponseRecorder
+}
+
+func startProjectHTTP(t *testing.T, auth apphost.Authority, aliases map[string]string) *projectHTTP {
+	t.Helper()
 	ctx := context.Background()
 	root, err := filepath.EvalSymlinks(t.TempDir())
 	if err != nil {
@@ -85,12 +96,12 @@ func TestGalgameHTTPUsesCurrentCoreAuthorityAndOwnedStoryTransactions(t *testing
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer db.Close()
+	t.Cleanup(func() { db.Close() })
 	adb, err := schema.Open(ctx, root, "assets")
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer adb.Close()
+	t.Cleanup(func() { adb.Close() })
 	files, err := assets.New(ctx, adb, filepath.Join(root, "assets"))
 	if err != nil {
 		t.Fatal(err)
@@ -104,16 +115,14 @@ func TestGalgameHTTPUsesCurrentCoreAuthorityAndOwnedStoryTransactions(t *testing
 	if err := os.Mkdir(staging, 0700); err != nil {
 		t.Fatal(err)
 	}
-	openedFolder := ""
-	(Projects{Store: store, Staging: staging, Reveal: func(_ context.Context, path string) error { openedFolder = path; return nil }}).Install(mux)
-	auth := &authority{}
-	host, err := apphost.New(apphost.Config{Origin: "http://127.0.0.1:9363", CoreOrigin: "http://127.0.0.1:19310", Core: auth, SessionSecret: []byte(strings.Repeat("s", 32))})
+	fixture := &projectHTTP{root: root, staging: staging, db: db, adb: adb, store: store}
+	(Projects{Store: store, Staging: staging, Reveal: func(_ context.Context, path string) error { fixture.openedFolder = path; return nil }}).Install(mux)
+	host, err := apphost.New(apphost.Config{OwnerAliases: aliases, Origin: "http://127.0.0.1:9363", CoreOrigin: "http://127.0.0.1:19310", Core: auth, SessionSecret: []byte(strings.Repeat("s", 32))})
 	if err != nil {
 		t.Fatal(err)
 	}
 	handler := host.Handler(mux)
 	cookies := []*http.Cookie{}
-	csrf := ""
 	call := func(method, path string, body any) *httptest.ResponseRecorder {
 		var raw []byte
 		contentType := "application/json"
@@ -128,7 +137,10 @@ func TestGalgameHTTPUsesCurrentCoreAuthorityAndOwnedStoryTransactions(t *testing
 		r := httptest.NewRequest(method, "http://127.0.0.1:9363"+path, strings.NewReader(string(raw)))
 		r.Header.Set("Origin", "http://127.0.0.1:9363")
 		r.Header.Set("Content-Type", contentType)
-		r.Header.Set("X-CSRF-Token", csrf)
+		r.Header.Set("X-CSRF-Token", fixture.csrf)
+		if fixture.operationID != "" {
+			r.Header.Set("X-FPL-Operation-ID", fixture.operationID)
+		}
 		for _, cookie := range cookies {
 			r.AddCookie(cookie)
 		}
@@ -152,15 +164,25 @@ func TestGalgameHTTPUsesCurrentCoreAuthorityAndOwnedStoryTransactions(t *testing
 			cookies = append(cookies, cookie)
 		}
 		if strings.HasSuffix(cookie.Name, "_csrf") {
-			csrf = cookie.Value
+			fixture.csrf = cookie.Value
 		}
 	}
-	savedCSRF := csrf
-	csrf = ""
+	fixture.call = call
+	return fixture
+}
+
+func TestGalgameHTTPUsesCurrentCoreAuthorityAndOwnedStoryTransactions(t *testing.T) {
+	ctx := context.Background()
+	auth := &authority{}
+	fixture := startProjectHTTP(t, auth, nil)
+	call, root, staging, db, adb := fixture.call, fixture.root, fixture.staging, fixture.db, fixture.adb
+	const base = "/v1/galgame-workshop/projects"
+	savedCSRF := fixture.csrf
+	fixture.csrf = ""
 	if w := call("POST", base, `{"title":"Denied"}`); w.Code != 403 {
 		t.Fatal("CSRF mutation", w.Code)
 	}
-	csrf = savedCSRF
+	fixture.csrf = savedCSRF
 	created := call("POST", base, `{"title":"　Generated project　","ignored_source_field":true}`)
 	if created.Code != 200 {
 		t.Fatal("create", created.Code, created.Body.String())
@@ -171,11 +193,11 @@ func TestGalgameHTTPUsesCurrentCoreAuthorityAndOwnedStoryTransactions(t *testing
 	}
 	path := base + "/" + p.ID
 	opened := call("POST", path+"/open-folder", `{}`)
-	if opened.Code != 200 || opened.Body.String() != "{\"opened\":true}\n" || openedFolder == "" || strings.Contains(opened.Body.String(), root) {
+	if opened.Code != 200 || opened.Body.String() != "{\"opened\":true}\n" || fixture.openedFolder == "" || strings.Contains(opened.Body.String(), root) {
 		t.Fatal("owned folder reveal", opened.Code, opened.Body.String())
 	}
-	beforeFolder := openedFolder
-	if missing := call("POST", base+"/00000000-0000-4000-8000-000000000000/open-folder", `{}`); missing.Code != 404 || openedFolder != beforeFolder {
+	beforeFolder := fixture.openedFolder
+	if missing := call("POST", base+"/00000000-0000-4000-8000-000000000000/open-folder", `{}`); missing.Code != 404 || fixture.openedFolder != beforeFolder {
 		t.Fatal("missing project invoked native opener", missing.Code)
 	}
 	archiveResponse := call("GET", path+"/snapshot", nil)

@@ -9,6 +9,7 @@ import (
 
 	"github.com/future-props-lab/fpl-core/packages/go/apphost"
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/mediatools"
+	pc "github.com/future-props-lab/fpl-core/packages/go/apphost/projectcertification"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/jsonio"
 	"github.com/future-props-lab/galgame-workshop/internal/annotation"
@@ -70,6 +71,7 @@ func input(w http.ResponseWriter, r *http.Request, name string, out any) error {
 	return nil
 }
 func (a Projects) Install(mux *http.ServeMux) {
+	pc.Handler{Kind: "galgame", Apply: a.Store.CertifyProject}.Install(mux)
 	a.installImport(mux)
 	a.installAssetCatalog(mux)
 	a.installUploads(mux)
