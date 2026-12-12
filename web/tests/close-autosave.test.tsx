@@ -5,8 +5,10 @@ import {QueryClient,QueryClientProvider} from "@tanstack/react-query";
 import {afterEach,beforeEach,expect,it,vi} from "vitest";
 import {useGalgameWorkshopEditorBase} from "../src/features/galgame-workshop/editor/useGalgameWorkshopEditorBase";
 const mock=vi.hoisted(()=>({save:vi.fn(),close:undefined as undefined|((signal:AbortSignal)=>Promise<unknown>)}));
-vi.mock("@fpl/core-ui/lifecycle",()=>({useEditorSave:(save:any)=>{mock.close=save}}));
-vi.mock("@platform/sync/resourceBroadcast",()=>({publishResourceRevision:vi.fn()}));
+vi.mock("@fpl/core-ui/lifecycle", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@fpl/core-ui/lifecycle")>()),
+  useEditorSave: (save: typeof mock.close) => { mock.close = save; },
+}));
 const original={revision:1,document:{schemaVersion:"1.4",characters:[],scenes:[],audioAssets:[],cgAssets:[],videoAssets:[],chapters:[{id:"chapter-1",order:0,title:"fixture",entryFragmentId:"main",fragments:[{id:"main",title:"main",blocks:[]}]}]}};
 vi.mock("@features/galgame-workshop/api",async(importOriginal)=>({
  ...await importOriginal<any>(),

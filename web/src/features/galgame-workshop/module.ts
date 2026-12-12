@@ -1,6 +1,9 @@
-import { GALGAME_WORKSHOP_DEFINITION } from "@features/applications";
+import {
+  GALGAME_WORKSHOP_DEFINITION,
+  type ApplicationDefinition,
+} from "@features/applications";
 import { Box } from "lucide-react";
-import { defineApplicationModule } from "@features/applications";
+import type { WorkshopModule } from "@fpl/navigation";
 
 const galgameWorkshopModule = {
   definition: GALGAME_WORKSHOP_DEFINITION,
@@ -73,6 +76,5 @@ const galgameWorkshopModule = {
   },
 } as const;
 
-export const GALGAME_WORKSHOP_MODULE = defineApplicationModule(
-  galgameWorkshopModule,
-);
+export const GALGAME_WORKSHOP_MODULE =
+  galgameWorkshopModule satisfies WorkshopModule<ApplicationDefinition>;

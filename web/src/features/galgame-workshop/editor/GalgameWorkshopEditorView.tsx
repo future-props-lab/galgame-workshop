@@ -5,7 +5,7 @@ import {
 import { BLOCK_REGISTRY } from "./blockRegistry";
 import { ResponsiveImage } from "@shared/ui/ResponsiveImage";
 import { LoadingState } from "@shared/ui/LoadingState";
-import { useUnsavedNavigation } from "@shared/ui/useUnsavedNavigation";
+import { useUnsavedNavigation } from "@fpl/navigation/draft";
 import { AmadeusButton } from "@platform/AmadeusButton";
 import { CompactPanelTabs, ConfirmDialog } from "@fpl/controls";
 import "../styles/compact-workspaces.css";
@@ -140,6 +140,7 @@ export function GalgameWorkshopEditorView({
 }) {
   const [mobilePanel, setMobilePanel] = useState("script");
   const navigation = useUnsavedNavigation({
+    scope: model.status === "ready" ? model.projectId : null,
     dirty:
       model.status === "ready" &&
       (model.saveState !== "saved" || model.titleSaving),
@@ -889,7 +890,7 @@ export function GalgameWorkshopEditorView({
           }}
         />
         {segmentPreview.dialog}
-        {navigation.dialog}
+        <ConfirmDialog {...navigation} />
       </section>
     </Suspense>
   );

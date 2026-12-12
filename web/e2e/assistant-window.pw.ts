@@ -64,7 +64,10 @@ for (const width of [1280, 390]) {
       };
       let running = false;
       let packageReads = 0;
+      let runtimeReads = 0;
       function response(path: string) {
+        if (path === "/v1/automation/runtime")
+          return { local_browser: ++runtimeReads === 1 };
         if (path === "/v1/code-agents")
           return {
             items: [
@@ -155,6 +158,7 @@ for (const width of [1280, 390]) {
       const preview = page.getByRole("button", { name: "预览", exact: true });
       await files.click();
       await folder.click();
+      expect(runtimeReads).toBe(1);
       await preview.click();
       await expect(page.getByText("预览文件不能超过 1 MiB")).toBeVisible();
       running = true;
@@ -169,6 +173,7 @@ for (const width of [1280, 390]) {
       await stop.click();
       await files.click();
       await expect(preview).toBeVisible();
+      await expect.poll(() => runtimeReads).toBe(2);
       await expect(folder).toHaveCount(0);
       expect(writes).toEqual([
         "/v1/amadeus/conversations/c/files/open-folder",

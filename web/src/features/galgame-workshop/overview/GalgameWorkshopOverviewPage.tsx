@@ -120,13 +120,7 @@ export function GalgameWorkshopOverviewPage({
         </div>
         {project ? (
           <div className="galgame-overview-toolbar">
-            <AmadeusButton
-              source={{
-                application: "Galgame 工坊",
-                projectId,
-                title: project.title,
-              }}
-            />
+            <AmadeusButton />
             <button
               type="button"
               className="galgame-overview-primary"

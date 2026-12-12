@@ -14,7 +14,7 @@ const host = vi.hoisted(() => ({
     ) => send(request),
   ),
 }));
-vi.mock("@fpl/core-ui", () => host);
+vi.mock("@fpl/core-ui/lifecycle", () => host);
 
 const transport = vi.fn<typeof fetch>();
 beforeEach(() => {

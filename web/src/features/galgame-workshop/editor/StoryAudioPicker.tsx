@@ -1,7 +1,4 @@
-import {
-  LibraryBrowser,
-  readLibraryFile,
-} from "@shared/ui/LibraryAttachmentPicker";
+import { LibraryBrowser } from "@shared/ui/LibraryAttachmentPicker";
 import { uploadGalgameProjectAsset } from "@features/galgame-workshop/api";
 import { Upload, X } from "lucide-react";
 export type StoryAudioPickerSource = "project" | "library";
@@ -55,7 +52,7 @@ export function StoryAudioPicker({
           projectId={projectId}
           accept="audio/*"
           initialSource={source === "project" ? "project" : "library"}
-          onSelect={async (items, signal) => {
+          onSelect={async (items, signal, readFile) => {
             const item = items[0];
             if (!item) return;
             signal.throwIfAborted();
@@ -63,7 +60,7 @@ export function StoryAudioPicker({
               item.source === "core" ||
               (item.source === "project" && item.projectId !== projectId)
             ) {
-              const file = await readLibraryFile(item, signal);
+              const file = await readFile(item);
               signal.throwIfAborted();
               const asset = await uploadGalgameProjectAsset(projectId, file);
               signal.throwIfAborted();

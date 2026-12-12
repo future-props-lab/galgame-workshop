@@ -2,7 +2,6 @@ import { createRoot } from "react-dom/client";
 import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
 import type { AccountSessionContext } from "@features/accounts";
 import { AmadeusWindow } from "@features/amadeus/Window";
-import { RuntimeAccessContext } from "@features/accounts/useRuntimeAccess";
 import {
   AmadeusPageContext,
   createPageBridge,
@@ -16,20 +15,18 @@ document.documentElement.dataset.theme = matchMedia(
   : "light";
 const root = createRoot(document.getElementById("app")!);
 const queryClient = new QueryClient();
-function show(id: string, writable: boolean, local: boolean) {
+function show(id: string, writable: boolean) {
   const bridge = createPageBridge(id, () => {});
   const session = {
     me: { user: { id }, permission_keys: writable ? ["content.write"] : [] },
   } as AccountSessionContext;
   root.render(
     <QueryClientProvider client={queryClient}>
-      <RuntimeAccessContext.Provider value={local}>
-        <AmadeusPageContext.Provider value={bridge}>
-          <AmadeusWindow standalone session={session} />
-        </AmadeusPageContext.Provider>
-      </RuntimeAccessContext.Provider>
+      <AmadeusPageContext.Provider value={bridge}>
+        <AmadeusWindow standalone session={session} />
+      </AmadeusPageContext.Provider>
     </QueryClientProvider>,
   );
 }
-window.addEventListener("switch-account", () => show("B", false, false));
-show("A", true, true);
+window.addEventListener("switch-account", () => show("B", false));
+show("A", true);

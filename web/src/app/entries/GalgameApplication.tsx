@@ -1,14 +1,15 @@
 import { WorkshopUtilities } from "@app/layout/StudioGlobalHeader";
 import { lazy } from "react";
-import { useStudioSession } from "@app/StudioSession";
-import { WorkshopShell } from "@app/layout/WorkshopShell";
-import { RuntimeAccessProvider } from "@features/accounts";
+import { useStudioSession } from "@app/StudioAuthGate";
+import { WorkshopShell } from "@fpl/core-ui/shell";
+import { ResponsiveImage } from "@shared/ui/ResponsiveImage";
+import "@fpl/core-ui/shell.css";
+import "@app/layout/workshop-shell.css";
 import { AmadeusPageProvider } from "@features/amadeus/PageProvider";
 import { GALGAME_WORKSHOP_MODULE as galgame } from "@features/galgame-workshop/module";
 import { useAccountPermission } from "@platform/auth/AccountAccess";
-import { NavigationProtection } from "@fpl/navigation";
+import { useWorkshopNavigation, NavigationProtection } from "@fpl/navigation";
 import { ApplicationUpdate } from "./ApplicationUpdate";
-import { useWorkshopNavigation } from "@app/routing/useWorkshopNavigation";
 import { ApplicationPage } from "@app/layout/ApplicationPage";
 
 const Projects = lazy(galgame.pages.projects);
@@ -23,7 +24,7 @@ const ReadOnly = lazy(() =>
 
 function GalgameWorkspace() {
   const writable = useAccountPermission("content.write");
-  const { route, navigate, go } = useWorkshopNavigation(galgame);
+  const { route, navigate } = useWorkshopNavigation(galgame, "/v1/app/core?target=home");
   const openProjects = () => navigate("galgame-workshop-projects");
   const openOverview = (id: string) =>
     navigate("galgame-workshop-overview", id);
@@ -47,32 +48,35 @@ function GalgameWorkspace() {
 
   return (
     <WorkshopShell
+      BrandImage={ResponsiveImage}
       module={galgame}
       page={page}
       navigate={navigate}
-      onBack={() => go("/v1/app/core?target=home")}
+      onBack={() => navigate("apps")}
     >
-      {!writable ? (
-        <ReadOnly
-          key={projectId}
-          utilities={<WorkshopUtilities />}
-          projectId={projectId}
-          onOpen={openOverview}
-          onBack={openProjects}
-        />
-      ) : projectId ? (
-        <Overview
-          key={projectId}
-          projectId={projectId}
-          onProjects={openProjects}
-          onOpenEditor={() => navigate("galgame-workshop-editor", projectId)}
-        />
-      ) : (
-        <Projects
-          utilities={<WorkshopUtilities />}
-          onOpenProject={openOverview}
-        />
-      )}
+      <ApplicationPage>
+        {!writable ? (
+          <ReadOnly
+            key={projectId}
+            utilities={<WorkshopUtilities />}
+            projectId={projectId}
+            onOpen={openOverview}
+            onBack={openProjects}
+          />
+        ) : projectId ? (
+          <Overview
+            key={projectId}
+            projectId={projectId}
+            onProjects={openProjects}
+            onOpenEditor={() => navigate("galgame-workshop-editor", projectId)}
+          />
+        ) : (
+          <Projects
+            utilities={<WorkshopUtilities />}
+            onOpenProject={openOverview}
+          />
+        )}
+      </ApplicationPage>
     </WorkshopShell>
   );
 }
@@ -80,15 +84,13 @@ function GalgameWorkspace() {
 export default function GalgameApplication() {
   const session = useStudioSession();
   return (
-    <RuntimeAccessProvider>
-      <AmadeusPageProvider key={session.me.user.id} session={session}>
-        <NavigationProtection>
-          <ApplicationUpdate />
-          <ApplicationPage>
-            <GalgameWorkspace />
-          </ApplicationPage>
-        </NavigationProtection>
-      </AmadeusPageProvider>
-    </RuntimeAccessProvider>
+    <AmadeusPageProvider key={session.me.user.id} session={session}>
+      <NavigationProtection>
+        <ApplicationUpdate />
+        <ApplicationPage>
+          <GalgameWorkspace />
+        </ApplicationPage>
+      </NavigationProtection>
+    </AmadeusPageProvider>
   );
 }

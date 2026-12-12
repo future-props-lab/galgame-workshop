@@ -5,7 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, expect, it, vi } from "vitest";
 import { AccountAccessProvider } from "../src/platform/auth/AccountAccess";
 
-vi.mock("@fpl/core-ui", () => ({
+vi.mock("@fpl/core-ui/lifecycle", () => ({
   withEditorRequest: (_app: string, request: Request, send: typeof fetch) =>
     send(request),
   addApplicationBuild: (request: Request) => request,
