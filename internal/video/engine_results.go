@@ -3,13 +3,10 @@ package video
 import (
 	"bytes"
 	"context"
-	"crypto/sha256"
-	"encoding/hex"
 	"encoding/json"
 	"io"
 	"os"
 	"path/filepath"
-	"syscall"
 
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/privatefile"
 )
@@ -84,27 +81,11 @@ func (j *Jobs) recoverEngineResult(ctx context.Context, job LocalJob) (bool, err
 	if json.Unmarshal([]byte(payload), &input) != nil || input.Filename == "" {
 		return false, renderUnavailable()
 	}
-	root, err := os.OpenRoot(work)
-	if err != nil {
-		return false, err
-	}
-	defer root.Close()
-	file, err := root.OpenFile("output.mp4", os.O_RDONLY|syscall.O_NOFOLLOW|syscall.O_NONBLOCK, 0)
+	file, err := openVerifiedOutput(ctx, work, "output.mp4", output.Bytes, output.SHA)
 	if err != nil {
 		return false, err
 	}
 	defer file.Close()
-	info, err := file.Stat()
-	if err != nil || !info.Mode().IsRegular() || info.Mode().Perm()&0077 != 0 || info.Size() != output.Bytes {
-		return false, renderUnavailable()
-	}
-	hash := sha256.New()
-	if _, err := io.CopyBuffer(hash, renderContextReader{ctx, file}, make([]byte, 128<<10)); err != nil {
-		return false, err
-	}
-	if hex.EncodeToString(hash.Sum(nil)) != output.SHA {
-		return false, renderUnavailable()
-	}
 	artifact := &Artifact{File: file, Bytes: output.Bytes, SHA: output.SHA, MIME: output.MIME, Width: output.Width, Height: output.Height, Duration: output.Duration, directory: work, persistent: true}
 	_, err = j.Seal(ctx, job, artifact, input.Filename)
 	return err == nil, err

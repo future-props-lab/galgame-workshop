@@ -14,7 +14,6 @@ import (
 	"path/filepath"
 	"slices"
 	"strings"
-	"syscall"
 	"time"
 
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/engine"
@@ -371,33 +370,12 @@ func (r *Renderer) Render(ctx context.Context, operation string, request RenderR
 	if output == nil || output.Name != name || output.MIME != mime || output.Bytes < 1 || output.Bytes > maximum || !validOutputSHA(output.SHA) {
 		return nil, renderUnavailable()
 	}
-	root, err := os.OpenRoot(dir)
+	file, err := openVerifiedOutput(ctx, dir, name, output.Bytes, output.SHA)
 	if err != nil {
-		return nil, err
-	}
-	defer root.Close()
-	file, err := root.OpenFile(name, os.O_RDONLY|syscall.O_NOFOLLOW|syscall.O_NONBLOCK, 0)
-	if err != nil {
+		if ctx.Err() != nil {
+			return nil, ctx.Err()
+		}
 		return nil, renderUnavailable()
-	}
-	info, err := file.Stat()
-	if err != nil || !info.Mode().IsRegular() || info.Mode().Perm()&0077 != 0 || info.Size() != output.Bytes {
-		file.Close()
-		return nil, renderUnavailable()
-	}
-	hash := sha256.New()
-	_, err = io.CopyBuffer(hash, renderContextReader{ctx, file}, make([]byte, 128<<10))
-	if err != nil {
-		file.Close()
-		return nil, err
-	}
-	if hex.EncodeToString(hash.Sum(nil)) != output.SHA {
-		file.Close()
-		return nil, renderUnavailable()
-	}
-	if _, err := file.Seek(0, 0); err != nil {
-		file.Close()
-		return nil, err
 	}
 	if operation == "frame" {
 		config, err := png.DecodeConfig(file)
