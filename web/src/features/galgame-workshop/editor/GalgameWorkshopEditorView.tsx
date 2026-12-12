@@ -21,7 +21,7 @@ import {
   Search,
   Settings2,
 } from "lucide-react";
-import { ThemeToggle } from "@shared/ui/ThemeToggle";
+import { ThemeToggle } from "@fpl/theme/react";
 import { canMoveStoryBlockBundle } from "@features/galgame-workshop/editor/blockFlow";
 import {
   DEFAULT_SCRIPT_LAYOUT,
