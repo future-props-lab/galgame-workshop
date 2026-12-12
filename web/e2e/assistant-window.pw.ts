@@ -23,6 +23,7 @@ for (const width of [1280, 390]) {
       await page.setViewportSize({ width, height: 860 });
       await page.emulateMedia({
         colorScheme: width === 390 ? "dark" : "light",
+        reducedMotion: "reduce",
       });
       const entry = new URL(
         "e2e/assistant-window.html",
@@ -62,6 +63,7 @@ for (const width of [1280, 390]) {
         actions: [],
       };
       let running = false;
+      let packageReads = 0;
       function response(path: string) {
         if (path === "/v1/code-agents")
           return {
@@ -93,6 +95,12 @@ for (const width of [1280, 390]) {
           outside.push(request.url());
           return route.abort();
         }
+        if (url.pathname.endsWith(".fpllive2d")) {
+          packageReads++;
+          return route.fulfill({ status: 404 });
+        }
+        if (url.pathname.includes("amadeus-stage-poster"))
+          return route.fulfill({ status: 404 });
         if (url.pathname.startsWith("/brand/"))
           return route.fulfill({
             status: 200,
@@ -105,6 +113,27 @@ for (const width of [1280, 390]) {
       });
       await page.goto(entry.href);
       await expect(page.locator(".amadeus-message strong")).toHaveText("safe");
+      const portrait = page.locator(
+        '.amadeus-header [data-avatar-camera="avatar"]',
+      );
+      await expect(portrait).toHaveAccessibleName("Amadeus：待命");
+      await expect(portrait).toHaveAttribute("data-avatar-renderer", "poster");
+      expect(packageReads).toBe(0);
+      const expand = page.getByRole("button", { name: "展开数字人" });
+      await expand.press("Enter");
+      const stage = page.locator('[data-avatar-camera="stage"]');
+      await expect(stage).toHaveAttribute(
+        "data-avatar-renderer",
+        "placeholder",
+      );
+      await expect(stage).toHaveAccessibleName("Amadeus：待命");
+      await expect(stage.locator("canvas")).toHaveCount(0);
+      await expect.poll(() => packageReads).toBe(1);
+      await page.getByRole("button", { name: "折叠数字人" }).press("Space");
+      await expect(stage).toHaveCount(0);
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await expect.poll(() => packageReads).toBe(2);
+      await expect(portrait).toHaveAttribute("data-avatar-renderer", "poster");
       await expect(
         page.getByRole("link", { name: "External" }),
       ).toHaveAttribute("rel", "noreferrer");
