@@ -9,7 +9,7 @@ import {
 } from "../api";
 import { galgameQueryKeys } from "../queryKeys";
 import { relativeTime } from "@shared/lib/date";
-import { ProjectCoverPreview } from "@shared/ui/project-library/ProjectCoverPreview";
+import { ProjectCoverPreview } from "@shared/ui/project-library/cards";
 import hero from "./assets/hero.png";
 
 function HomeContent({ mascot, account }: CoreHomeProps) {

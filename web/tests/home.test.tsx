@@ -23,7 +23,7 @@ vi.mock("../src/features/galgame-workshop/api", () => ({
   getGalgameWorkshopProjects: mock.list,
   createGalgameWorkshopProject: mock.create,
 }));
-vi.mock("../src/shared/ui/project-library/ProjectCoverPreview", () => ({
+vi.mock("../src/shared/ui/project-library/cards", () => ({
   ProjectCoverPreview: () => <span data-owner={useAccountId()} />,
 }));
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });

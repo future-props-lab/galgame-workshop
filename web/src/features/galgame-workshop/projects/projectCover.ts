@@ -1,5 +1,7 @@
 import { api, unwrap } from "@platform/api/client";
-import type { ProjectPreview } from "@shared/ui/project-library/ProjectCoverPreview";
+import type { components } from "@generated/api";
+
+type ProjectPreview = components["schemas"]["ProjectPreview"];
 
 /** The existing read-only precise-frame endpoint does not enqueue a video export. */
 export async function renderGalgameCover(
