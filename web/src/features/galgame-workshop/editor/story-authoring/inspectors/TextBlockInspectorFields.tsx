@@ -1,4 +1,4 @@
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomSelect } from "@fpl/controls";
 import { DialogueVoiceBinding } from "@features/galgame-workshop/editor/DialogueVoiceBinding";
 import { DialogueInspectorFields } from "@features/galgame-workshop/editor/DialogueInspectorFields";
 import { Field } from "@features/galgame-workshop/editor/InspectorFieldControls";

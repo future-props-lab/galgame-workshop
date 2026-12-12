@@ -28,7 +28,7 @@ import {
   updateLocalizationEntry,
   type StoryTranslationUnit,
 } from "@features/galgame-workshop/editor/localization";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomSelect } from "@fpl/controls";
 
 type StoryLocalizationWorkspaceProps = {
   document: GalgameStoryProject;

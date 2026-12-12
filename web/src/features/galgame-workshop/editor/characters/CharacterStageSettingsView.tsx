@@ -14,8 +14,7 @@ import {
 } from "lucide-react";
 import { ExpressionPortrait } from "@features/galgame-workshop/editor/ExpressionPortrait";
 import { StoryAssetImage } from "@features/galgame-workshop/editor/StoryAssetImage";
-import { ConfirmDialog } from "@shared/ui/ConfirmDialog";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { ConfirmDialog, CustomSelect } from "@fpl/controls";
 
 import { useCharacterStageController } from "@features/galgame-workshop/editor/characters/useCharacterStageController";
 

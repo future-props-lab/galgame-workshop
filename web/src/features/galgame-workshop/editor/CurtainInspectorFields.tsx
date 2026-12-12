@@ -1,4 +1,4 @@
-import { CustomColorPicker } from "@shared/ui/CustomColorPicker";
+import { CustomColorPicker } from "@fpl/controls";
 import { CURTAIN_MODE_OPTIONS } from "@features/galgame-workshop/editor/blockRegistry";
 import "@features/galgame-workshop/galgameStyles";
 import type { BlockInspectorViewModel } from "@features/galgame-workshop/editor/InspectorFieldControls";

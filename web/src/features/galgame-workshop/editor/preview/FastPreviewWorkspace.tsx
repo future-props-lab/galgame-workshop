@@ -1,7 +1,7 @@
 import { LoadingState } from "@shared/ui/LoadingState";
 import { ResponsiveImage } from "@shared/ui/ResponsiveImage";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { CompactPanelTabs } from "@shared/ui/CompactPanelTabs";
+import { CompactPanelTabs } from "@fpl/controls";
 import "../fast-preview-compact.css";
 import {
   ExternalLink,

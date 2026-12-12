@@ -25,8 +25,7 @@ import type {
   GalgameStoryRichTextDocument,
   GalgameStoryRichTextNode,
 } from "@features/galgame-workshop/api";
-import { CustomColorPicker } from "@shared/ui/CustomColorPicker";
-import { TextInputDialog } from "@shared/ui/TextInputDialog";
+import { CustomColorPicker, TextInputDialog } from "@fpl/controls";
 import {
   plainRichText,
   richTextPlainText,

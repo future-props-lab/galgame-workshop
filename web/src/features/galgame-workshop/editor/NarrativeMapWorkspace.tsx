@@ -15,7 +15,7 @@ import type {
   GalgameStoryVariable,
 } from "@features/galgame-workshop/api";
 import { stableId } from "@features/galgame-workshop/editor/model";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomSelect } from "@fpl/controls";
 
 type GraphNode = {
   id: string;

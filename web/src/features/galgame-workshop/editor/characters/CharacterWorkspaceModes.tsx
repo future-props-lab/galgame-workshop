@@ -6,7 +6,7 @@ import type {
 } from "@features/galgame-workshop/api";
 import { CharacterStageSettingsWorkspace } from "@features/galgame-workshop/editor/CharacterStageSettingsWorkspace";
 import { stableId } from "@features/galgame-workshop/editor/model";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomSelect } from "@fpl/controls";
 
 export function CharacterStageWorkspace(props: {
   document: GalgameStoryProject;

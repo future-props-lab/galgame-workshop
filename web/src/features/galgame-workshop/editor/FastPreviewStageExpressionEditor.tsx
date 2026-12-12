@@ -4,7 +4,7 @@ import { FastPreviewSaveActions } from "@features/galgame-workshop/editor/FastPr
 import type { FastPreviewStageActorEditor } from "@features/galgame-workshop/editor/fastPreviewStageActors";
 import type { FastPreviewStageExpressionDraft } from "@features/galgame-workshop/editor/fastPreviewStageExpressionEdit";
 import { formatTimelineTime } from "@features/galgame-workshop/editor/storyPlayerModel";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomSelect } from "@fpl/controls";
 
 export function FastPreviewStageExpressionEditor({
   document,

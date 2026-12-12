@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import type { CharacterWorkspaceViewModel } from "@features/galgame-workshop/editor/characterWorkspaceViewModel";
 import { StoryAssetImage } from "@features/galgame-workshop/editor/StoryAssetImage";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomSelect } from "@fpl/controls";
 
 export function CharacterExpressionPresentation({
   model,

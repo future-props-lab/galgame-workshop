@@ -15,8 +15,7 @@ import { DialogueStyleInspector } from "@features/galgame-workshop/editor/Dialog
 import { DEFAULT_STORY_SETTINGS } from "@features/galgame-workshop/editor/model";
 import { stableId } from "@features/galgame-workshop/editor/model";
 import { StoryPlayer } from "@features/galgame-workshop/editor/StoryPlayer";
-import { CustomColorPicker } from "@shared/ui/CustomColorPicker";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomColorPicker, CustomSelect } from "@fpl/controls";
 
 function PersonalizationNumberField({
   ariaLabel,

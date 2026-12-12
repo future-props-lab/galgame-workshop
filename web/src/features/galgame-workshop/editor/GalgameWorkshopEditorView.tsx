@@ -7,7 +7,7 @@ import { ResponsiveImage } from "@shared/ui/ResponsiveImage";
 import { LoadingState } from "@shared/ui/LoadingState";
 import { useUnsavedNavigation } from "@shared/ui/useUnsavedNavigation";
 import { AmadeusButton } from "@platform/AmadeusButton";
-import { CompactPanelTabs } from "@shared/ui/CompactPanelTabs";
+import { CompactPanelTabs, ConfirmDialog } from "@fpl/controls";
 import "../styles/compact-workspaces.css";
 import { Suspense, useEffect, useState } from "react";
 import {
@@ -21,7 +21,6 @@ import {
   Search,
   Settings2,
 } from "lucide-react";
-import { ConfirmDialog } from "@shared/ui/ConfirmDialog";
 import { ThemeToggle } from "@shared/ui/ThemeToggle";
 import { canMoveStoryBlockBundle } from "@features/galgame-workshop/editor/blockFlow";
 import {

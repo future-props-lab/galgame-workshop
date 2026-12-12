@@ -19,7 +19,7 @@ import {
 } from "@features/galgame-workshop/queryKeys";
 import { useApiBlobUrl } from "@platform/api/useApiBlobUrl";
 import { formatFileSize } from "@shared/lib/fileSize";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomSelect } from "@fpl/controls";
 
 export function VideoWorkspace({
   projectId,

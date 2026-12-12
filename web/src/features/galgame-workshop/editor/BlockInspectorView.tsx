@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUp, Clock3, Settings2, Trash2 } from "lucide-react";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomSelect } from "@fpl/controls";
 import {
   stableId,
   updateFragment,

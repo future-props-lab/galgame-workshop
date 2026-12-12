@@ -1,4 +1,4 @@
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomSelect } from "@fpl/controls";
 import { SearchablePickerField } from "@shared/ui/SearchablePickerDialog";
 import { AudioInspectorFields } from "@features/galgame-workshop/editor/AudioInspectorFields";
 import { CurtainInspectorFields } from "@features/galgame-workshop/editor/CurtainInspectorFields";

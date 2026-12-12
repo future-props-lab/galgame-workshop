@@ -15,8 +15,7 @@ import {
 import { DialogueFontScaleField } from "@features/galgame-workshop/editor/DialogueFontScaleField";
 import { StoryAssetImage } from "@features/galgame-workshop/editor/StoryAssetImage";
 import { StoryImagePicker } from "@features/galgame-workshop/editor/StoryImagePicker";
-import { CustomColorPicker } from "@shared/ui/CustomColorPicker";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomColorPicker, CustomSelect } from "@fpl/controls";
 
 import { useDialogueStyleController } from "@features/galgame-workshop/editor/presentation/useDialogueStyleController";
 import { DialogueStageFocusSettings } from "@features/galgame-workshop/editor/presentation/DialogueStageFocusSettings";

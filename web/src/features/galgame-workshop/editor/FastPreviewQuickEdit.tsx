@@ -7,7 +7,7 @@ import { FastPreviewStageActorList } from "@features/galgame-workshop/editor/Fas
 import { FastPreviewSaveActions } from "@features/galgame-workshop/editor/FastPreviewSaveActions";
 import { DEFAULT_CHARACTER_TRANSITION } from "@features/galgame-workshop/editor/stage";
 import { formatTimelineTime } from "@features/galgame-workshop/editor/storyPlayerModel";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomSelect } from "@fpl/controls";
 
 const DISTANCE_OPTIONS = [
   { value: "far", label: "远景" },

@@ -1,6 +1,6 @@
 import { Check, FileImage, Plus, Trash2 } from "lucide-react";
 import { stableId } from "@features/galgame-workshop/editor/model";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomSelect } from "@fpl/controls";
 import type { CharacterWorkspaceViewModel } from "@features/galgame-workshop/editor/characterWorkspaceViewModel";
 export function CharacterSkinPanel({
   model,

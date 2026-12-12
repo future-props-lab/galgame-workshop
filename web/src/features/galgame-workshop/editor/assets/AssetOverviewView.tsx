@@ -18,8 +18,7 @@ import {
   Upload,
   X,
 } from "lucide-react";
-import { ConfirmDialog } from "@shared/ui/ConfirmDialog";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { ConfirmDialog, CustomSelect } from "@fpl/controls";
 import type { GalgameAssetCategory } from "@features/galgame-workshop/api";
 import { AssetOverviewPreview } from "@features/galgame-workshop/editor/AssetOverviewPreview";
 import {

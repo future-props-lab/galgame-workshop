@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CompactPanelTabs } from "@shared/ui/CompactPanelTabs";
+import { CompactPanelTabs, ConfirmDialog } from "@fpl/controls";
 import {
   Check,
   FileImage,
@@ -13,7 +13,6 @@ import {
 import { StoryImagePicker } from "@features/galgame-workshop/editor/StoryImagePicker";
 import { StoryAssetImage } from "@features/galgame-workshop/editor/StoryAssetImage";
 import { StoryAudioPicker } from "@features/galgame-workshop/editor/StoryAudioPicker";
-import { ConfirmDialog } from "@shared/ui/ConfirmDialog";
 import { InlineEditableName } from "@features/galgame-workshop/editor/EditorShared";
 import { CharacterAvatar } from "@features/galgame-workshop/editor/CharacterAvatar";
 import { characterThumbnailCropStyle } from "@features/galgame-workshop/editor/characterThumbnail";

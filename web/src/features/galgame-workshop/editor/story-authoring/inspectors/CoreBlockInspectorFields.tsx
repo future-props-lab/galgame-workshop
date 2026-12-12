@@ -1,4 +1,4 @@
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomSelect } from "@fpl/controls";
 import type { GalgameStoryBlock } from "@features/galgame-workshop/api";
 import {
   CharacterTransformFields,

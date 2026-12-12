@@ -1,6 +1,6 @@
 import { Plus, Sparkles, Trash2, Users } from "lucide-react";
 import { useId } from "react";
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomSelect } from "@fpl/controls";
 import type {
   GalgameStoryProject,
   GalgameStorySetStageCastBlock,

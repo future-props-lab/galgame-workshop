@@ -1,4 +1,4 @@
-import { CustomSelect } from "@shared/ui/CustomSelect";
+import { CustomSelect } from "@fpl/controls";
 import { Field } from "@features/galgame-workshop/editor/InspectorFieldControls";
 import type { BlockInspectorViewModel } from "@features/galgame-workshop/editor/story-authoring/inspectors/types";
 
