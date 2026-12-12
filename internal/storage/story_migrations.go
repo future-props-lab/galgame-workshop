@@ -126,23 +126,23 @@ func (s *Store) MigrateStories(ctx context.Context, owner string, limit int, aut
 		candidate := &pending[i]
 		if err := s.settleProjectStory(ctx, owner, candidate.Project); err != nil {
 			for _, prior := range pending[:prepared] {
-				s.rollback(prior.Prepared, err)
+				s.References.AbortOnError(err, prior.Prepared)
 			}
 			return result, err
 		}
 		retained, err := s.retained(ctx, candidate.Project, candidate.Document)
 		if err != nil {
 			for _, prior := range pending[:prepared] {
-				s.rollback(prior.Prepared, err)
+				s.References.AbortOnError(err, prior.Prepared)
 			}
 			return result, err
 		}
 		current := fileIDs(candidate.Document)
 		candidate.Prepared, err = s.References.PrepareAttempt(ctx, owner, assets.ReferenceChange{RequestID: uuid.NewString(), Kind: "story", ResourceID: candidate.Project, Expected: candidate.Revision, Assets: retained, MetadataAssets: &current})
 		if err != nil {
-			s.rollback(candidate.Prepared, err)
+			s.References.AbortOnError(err, candidate.Prepared)
 			for _, prior := range pending[:prepared] {
-				s.rollback(prior.Prepared, err)
+				s.References.AbortOnError(err, prior.Prepared)
 			}
 			return result, prepareError(err, candidate.Revision)
 		}
@@ -150,7 +150,7 @@ func (s *Store) MigrateStories(ctx context.Context, owner string, limit int, aut
 	}
 	if err := authorize(ctx); err != nil {
 		for _, candidate := range pending {
-			s.rollback(candidate.Prepared, err)
+			s.References.AbortOnError(err, candidate.Prepared)
 		}
 		return result, err
 	}
@@ -186,7 +186,7 @@ func (s *Store) MigrateStories(ctx context.Context, owner string, limit int, aut
 	})
 	if err != nil {
 		for _, candidate := range pending {
-			s.rollback(candidate.Prepared, err)
+			s.References.AbortOnError(err, candidate.Prepared)
 		}
 		return MigrationResult{}, err
 	}
@@ -196,7 +196,7 @@ func (s *Store) MigrateStories(ctx context.Context, owner string, limit int, aut
 				return result, err
 			}
 		} else {
-			s.rollback(candidate.Prepared, errors.New("story format CAS skipped"))
+			s.References.AbortOnError(errors.New("story format CAS skipped"), candidate.Prepared)
 		}
 	}
 	status, _, err := s.migrationInventory(ctx, owner, 0)

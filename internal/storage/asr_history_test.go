@@ -41,7 +41,7 @@ func TestASRHistoryIsOwnerScopedAndBoundedWithoutRewritingLegacyRows(t *testing.
 	if _, err := s.ASRHistory(ctx, "other", p.ID); err == nil {
 		t.Fatal("foreign ASR history exposed")
 	}
-	if err := s.DeleteProject(ctx, "owner", p.ID, 0); err == nil {
+	if err := s.DeleteProject(ctx, "owner", p.ID, 0, context.Context.Err); err == nil {
 		t.Fatal("project deletion cascaded through foreign task ownership")
 	}
 	if _, err := db.Exec("UPDATE galgame_asset_transcription_tasks SET result_segments='{' WHERE id='generated-500'"); err != nil {

@@ -22,7 +22,7 @@ func TestCompletionChecksOriginalAvailabilityAndPackagingPolicy(t *testing.T) {
 	raw, _ = json.Marshal(doc)
 	mustPut(t, s, p.ID, 0, raw)
 	completed := "completed"
-	_, err := s.Patch(ctx, "owner", p.ID, 0, nil, &completed)
+	_, err := s.Patch(ctx, "owner", p.ID, 0, nil, &completed, context.Context.Err)
 	var notReady *NotReady
 	if !errors.As(err, &notReady) || notReady.Report.Ready || len(notReady.Report.Errors) == 0 {
 		t.Fatal("missing original marked complete", err)
@@ -43,7 +43,7 @@ func TestCompletionChecksOriginalAvailabilityAndPackagingPolicy(t *testing.T) {
 	if _, err := db.Exec("INSERT INTO galgame_asset_metadata(asset_id,project_id,category,virtual_path,packaging_policy,transcript_status,transcript_revision,transcript_segments,updated_at) VALUES('original',?,'sfx','se/fixture.wav','exclude','pending',0,'[]','2026-01-01')", p.ID); err != nil {
 		t.Fatal(err)
 	}
-	_, err = s.Patch(ctx, "owner", p.ID, 0, nil, &completed)
+	_, err = s.Patch(ctx, "owner", p.ID, 0, nil, &completed, context.Context.Err)
 	if !errors.As(err, &notReady) {
 		t.Fatal("referenced exclusion marked complete", err)
 	}
@@ -57,7 +57,7 @@ func TestCompletionChecksOriginalAvailabilityAndPackagingPolicy(t *testing.T) {
 	if _, err := db.Exec("UPDATE galgame_asset_metadata SET packaging_policy='auto'"); err != nil {
 		t.Fatal(err)
 	}
-	out, err := s.Patch(ctx, "owner", p.ID, 0, nil, &completed)
+	out, err := s.Patch(ctx, "owner", p.ID, 0, nil, &completed, context.Context.Err)
 	if err != nil || out.Status != "completed" || out.Revision != 1 {
 		t.Fatal("available story cannot complete", err)
 	}
@@ -69,11 +69,11 @@ func TestCompletionChecksOriginalAvailabilityAndPackagingPolicy(t *testing.T) {
 	if err != nil || !manifest.Ready || len(manifest.Items) != 1 || manifest.Bytes != 3 {
 		t.Fatal("manifest", err)
 	}
-	if _, err := s.Patch(ctx, "other", p.ID, 1, nil, &completed); err == nil {
+	if _, err := s.Patch(ctx, "other", p.ID, 1, nil, &completed, context.Context.Err); err == nil {
 		t.Fatal("foreign completion")
 	}
 	title := "Renamed"
-	if _, err := s.Patch(ctx, "owner", p.ID, 0, &title, nil); err == nil {
+	if _, err := s.Patch(ctx, "owner", p.ID, 0, &title, nil, context.Context.Err); err == nil {
 		t.Fatal("stale project patch")
 	}
 }

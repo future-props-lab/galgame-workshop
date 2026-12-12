@@ -8,8 +8,10 @@ import {
 } from "@platform/api/client";
 import type { GalgameWorkshopProject } from "./types";
 
-export async function getGalgameWorkshopProjects() {
-  return unwrap(await api.GET("/v1/galgame-workshop/projects"));
+export async function getGalgameWorkshopProjects({
+  signal,
+}: { signal?: AbortSignal } = {}) {
+  return unwrap(await api.GET("/v1/galgame-workshop/projects", { signal }));
 }
 
 export async function getGalgameWorkshopProject(projectId: string) {
@@ -20,10 +22,16 @@ export async function getGalgameWorkshopProject(projectId: string) {
   );
 }
 
-export async function createGalgameWorkshopProject(title: string) {
+export async function createGalgameWorkshopProject(
+  title: string,
+  operationId?: string,
+) {
   return unwrap(
     await api.POST("/v1/galgame-workshop/projects", {
       body: { title },
+      ...(operationId
+        ? { headers: { "X-FPL-Operation-ID": operationId } }
+        : {}),
     }),
   );
 }

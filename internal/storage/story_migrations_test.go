@@ -12,7 +12,7 @@ import (
 
 func legacyStoredStory(t *testing.T, s *Store, owner, version string) Project {
 	t.Helper()
-	p, err := s.Create(context.Background(), owner, "Generated legacy project")
+	p, err := s.Create(context.Background(), owner, "", "Generated legacy project", context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}

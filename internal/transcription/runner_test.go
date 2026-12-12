@@ -146,7 +146,7 @@ func fixture(t *testing.T) (*Runner, *sql.DB, *storage.Store, storage.Project, s
 	if err != nil {
 		t.Fatal(err)
 	}
-	project, err := business.Create(ctx, "owner", "Generated project")
+	project, err := business.Create(ctx, "owner", "", "Generated project", context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}

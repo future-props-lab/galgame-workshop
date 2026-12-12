@@ -49,7 +49,7 @@ func fixture(t *testing.T) (*Store, *sql.DB, *sql.DB) {
 }
 func mustCreate(t *testing.T, s *Store) Project {
 	t.Helper()
-	p, err := s.Create(context.Background(), "owner", "　Generated project　")
+	p, err := s.Create(context.Background(), "owner", "", "　Generated project　", context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}

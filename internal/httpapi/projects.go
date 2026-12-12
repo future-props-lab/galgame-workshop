@@ -9,6 +9,7 @@ import (
 
 	"github.com/future-props-lab/fpl-core/packages/go/apphost"
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/mediatools"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/operations"
 	pc "github.com/future-props-lab/fpl-core/packages/go/apphost/projectcertification"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/jsonio"
@@ -141,12 +142,19 @@ func (a Projects) Install(mux *http.ServeMux) {
 		if err := input(w, r, "GalgameWorkshopProjectCreateIn", &body); err != nil {
 			return err
 		}
-		if err := p.Refresh(r.Context()); err != nil {
-			return err
-		}
-		out, err := a.Store.Create(r.Context(), p.OwnerID, body.Title)
+		request, err := operations.ProjectRequestID(r.Header)
 		if err != nil {
 			return err
+		}
+		out, err := a.Store.Create(r.Context(), p.OwnerID, request, body.Title, p.Refresh)
+		if err != nil {
+			return err
+		}
+		if err = p.Refresh(r.Context()); err != nil {
+			return err
+		}
+		if request != "" {
+			w.Header().Set("X-FPL-Operation-ID", request)
 		}
 		jsonio.Write(w, 200, out)
 		return nil
@@ -176,10 +184,7 @@ func (a Projects) Install(mux *http.ServeMux) {
 		if err := input(w, r, "GalgameWorkshopProjectPatchIn", &body); err != nil {
 			return err
 		}
-		if err := p.Refresh(r.Context()); err != nil {
-			return err
-		}
-		out, err := a.Store.Patch(r.Context(), p.OwnerID, r.PathValue("project"), int64(body.Expected), body.Title, body.Status)
+		out, err := a.Store.Patch(r.Context(), p.OwnerID, r.PathValue("project"), int64(body.Expected), body.Title, body.Status, p.Refresh)
 		if err != nil {
 			return err
 		}

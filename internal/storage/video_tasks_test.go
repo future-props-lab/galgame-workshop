@@ -136,7 +136,7 @@ func TestLegacyExportCancellationKeepsUnknownRemoteDispatch(t *testing.T) {
 	if count(t, db, "SELECT count(*) FROM galgame_video_dispatches WHERE task_id=?", task.ID) != 1 {
 		t.Fatal("legacy cancellation erased unknown remote result")
 	}
-	if err := s.DeleteProject(ctx, "owner", p.ID, 0); err == nil {
+	if err := s.DeleteProject(ctx, "owner", p.ID, 0, context.Context.Err); err == nil {
 		t.Fatal("project deletion discarded uncertain legacy render")
 	}
 }

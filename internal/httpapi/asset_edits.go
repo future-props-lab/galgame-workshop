@@ -20,10 +20,7 @@ func (a Projects) installAssetEdits(mux *http.ServeMux) {
 		if err != nil || expected < 0 {
 			return fault.New(422, "validation_error", "需要有效的项目修订版本")
 		}
-		if err := p.Refresh(r.Context()); err != nil {
-			return err
-		}
-		if err := a.Store.DeleteProject(r.Context(), p.OwnerID, r.PathValue("project"), expected); err != nil {
+		if err := a.Store.DeleteProject(r.Context(), p.OwnerID, r.PathValue("project"), expected, p.Refresh); err != nil {
 			return err
 		}
 		jsonio.Write(w, 200, map[string]bool{"deleted": true})

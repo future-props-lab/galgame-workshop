@@ -2,7 +2,9 @@ package storage
 
 import (
 	"context"
+	"crypto/sha256"
 	"database/sql"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/assets"
@@ -14,21 +16,9 @@ import (
 	"github.com/future-props-lab/galgame-workshop/internal/document"
 	"github.com/google/uuid"
 	"slices"
-	"time"
 	"unicode/utf8"
 )
 
-func (s *Store) rollback(p retention.Prepared, err error) {
-	var uncertain *sqlite.CommitError
-	if errors.As(err, &uncertain) {
-		return
-	}
-	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-	defer cancel()
-	if s.References.AbortAfterRollback(ctx, p) == nil {
-		_ = s.References.Deliver(ctx, p.Owner, p.RequestID)
-	}
-}
 func (s *Store) deliver(ctx context.Context, p retention.Prepared) error {
 	if err := s.References.Deliver(ctx, p.Owner, p.RequestID); err != nil {
 		return fault.New(503, "retention_unconfirmed", "故事已保存，素材引用回执仍待核对")
@@ -54,7 +44,17 @@ func prepareError(err error, expected int64) error {
 	}
 	return err
 }
-func (s *Store) Create(ctx context.Context, owner, title string) (Project, error) {
+
+// The legacy receipt table restricts resource_kind to "galgame". Keep the
+// creation request separate from story edits even if both use the same key.
+func creationResource(id string) string { return "create:" + id }
+
+// Create returns the original creation receipt for explicit retries.
+// Callers read Project separately for the current revision and title.
+func (s *Store) Create(ctx context.Context, owner, request, title string, fresh func(context.Context) error) (Project, error) {
+	if fresh == nil {
+		return Project{}, fault.New(503, "project_authorization_unavailable", "项目创建授权不可用")
+	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	var out Project
@@ -68,39 +68,70 @@ func (s *Store) Create(ctx context.Context, owner, title string) (Project, error
 	if title == "" {
 		return out, fault.New(422, "validation_error", "标题不能为空")
 	}
-	id := uuid.NewString()
+	if err := fresh(ctx); err != nil {
+		return out, err
+	}
+	var scope operations.Scope
+	var id, reference string
+	if request == "" {
+		id, reference = uuid.NewString(), uuid.NewString()
+	} else {
+		id = uuid.NewSHA1(uuid.NameSpaceURL, []byte("galgame-create\x00"+owner+"\x00"+request)).String()
+		reference = id
+		digest := sha256.Sum256([]byte(title))
+		scope = operations.Scope{Owner: owner, Kind: "galgame", Resource: creationResource(id), Request: request, Fingerprint: hex.EncodeToString(digest[:])}
+		raw, found, err := operations.Lookup(ctx, s.db, scope)
+		if err != nil {
+			return out, err
+		}
+		if found {
+			if json.Unmarshal(raw, &out) != nil || out.ID != id || out.Title != title || out.Revision != 0 || out.Status != "draft" {
+				return Project{}, errors.New("原项目创建回执不可读，未覆盖")
+			}
+			return out, s.settleProjectStory(ctx, owner, id)
+		}
+		if err := operations.Reserve(ctx, s.db, scope); err != nil {
+			return out, err
+		}
+	}
 	ids := []string{}
-	p, err := s.References.PrepareAttempt(ctx, owner, assets.ReferenceChange{RequestID: uuid.NewString(), Kind: "story", ResourceID: id, Expected: -1, Assets: ids, MetadataAssets: &ids})
+	p, err := s.References.PrepareAttempt(ctx, owner, assets.ReferenceChange{RequestID: reference, Kind: "story", ResourceID: id, Expected: -1, Assets: ids, MetadataAssets: &ids})
 	if err != nil {
-		s.rollback(p, err)
+		s.References.AbortOnError(err, p)
 		return out, err
 	}
 	doc := document.Default()
 	raw, err := doc.JSON()
 	if err != nil {
-		s.rollback(p, err)
+		s.References.AbortOnError(err, p)
 		return out, err
 	}
 	err = sqlite.Transaction(ctx, s.db, func(tx *sql.Tx) error {
 		stamp := now()
-		if _, err := tx.ExecContext(ctx, "INSERT INTO galgame_workshop_projects(id,owner_user_id,title,status,revision,is_official,created_at,updated_at) VALUES(?,?,?,'draft',0,0,?,?)", id, owner, title, stamp, stamp); err != nil {
+		if err := operations.RequireProjectInsert(tx.ExecContext(ctx, "INSERT INTO galgame_workshop_projects(id,owner_user_id,title,status,revision,is_official,created_at,updated_at) VALUES(?,?,?,'draft',0,0,?,?)", id, owner, title, stamp, stamp)); err != nil {
 			return err
 		}
-		if _, err := tx.ExecContext(ctx, "INSERT INTO galgame_story_documents(project_id,document,revision,updated_at) VALUES(?,?,0,?)", id, string(raw), stamp); err != nil {
+		if err := operations.RequireProjectInsert(tx.ExecContext(ctx, "INSERT INTO galgame_story_documents(project_id,document,revision,updated_at) VALUES(?,?,0,?)", id, string(raw), stamp)); err != nil {
 			return err
 		}
 		if err := s.References.Record(ctx, tx, p, 0, false); err != nil {
 			return err
 		}
 		out = Project{ID: id, Title: title, Status: "draft", CreatedAt: timestamp(stamp), UpdatedAt: timestamp(stamp)}
-		return nil
+		if request != "" {
+			if err := operations.Record(ctx, tx, scope, out); err != nil {
+				return err
+			}
+		}
+		return fresh(ctx)
 	})
 	if err != nil {
-		s.rollback(p, err)
+		s.References.AbortOnError(err, p)
 		return Project{}, err
 	}
 	return out, s.deliver(ctx, p)
 }
+
 func replay(ctx context.Context, q operations.Query, scope *operations.Scope) (Story, bool, error) {
 	if scope == nil {
 		return Story{}, false, nil
@@ -231,7 +262,7 @@ func (s *Store) save(ctx context.Context, owner, id string, expected int64, cand
 	}
 	p, err := s.References.PrepareAttempt(ctx, owner, assets.ReferenceChange{RequestID: request, Kind: "story", ResourceID: id, Expected: expected, Assets: retained, MetadataAssets: &ids})
 	if err != nil {
-		s.rollback(p, err)
+		s.References.AbortOnError(err, p)
 		return Story{}, prepareError(err, expected)
 	}
 	receipt, err := s.files.PreparedReference(ctx, owner, "galgame", p.Change)
@@ -242,12 +273,12 @@ func (s *Store) save(ctx context.Context, owner, id string, expected int64, cand
 		err = validateMedia(candidate, *receipt.Metadata)
 	}
 	if err != nil {
-		s.rollback(p, err)
+		s.References.AbortOnError(err, p)
 		return Story{}, err
 	}
 	raw, err := candidate.JSON()
 	if err != nil {
-		s.rollback(p, err)
+		s.References.AbortOnError(err, p)
 		return Story{}, err
 	}
 	var out Story
@@ -288,7 +319,7 @@ func (s *Store) save(ctx context.Context, owner, id string, expected int64, cand
 		return nil
 	})
 	if err != nil {
-		s.rollback(p, err)
+		s.References.AbortOnError(err, p)
 		return Story{}, err
 	}
 	return out, s.deliver(ctx, p)

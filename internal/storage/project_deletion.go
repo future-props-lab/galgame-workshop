@@ -83,15 +83,24 @@ func (s *Store) settleProjectStory(ctx context.Context, owner, id string) error 
 	return nil
 }
 
-func (s *Store) DeleteProject(ctx context.Context, owner, id string, expected int64) error {
+func (s *Store) DeleteProject(ctx context.Context, owner, id string, expected int64, fresh func(context.Context) error) error {
+	if fresh == nil {
+		return fault.New(503, "project_authorization_unavailable", "项目删除授权不可用")
+	}
 	if expected < 0 {
 		return fault.New(422, "validation_error", "需要有效的项目修订版本")
+	}
+	if err := fresh(ctx); err != nil {
+		return err
 	}
 	if err := s.resumeProjectUploads(ctx, owner, id); err != nil {
 		return err
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	if err := fresh(ctx); err != nil {
+		return err
+	}
 	current, err := project(ctx, s.db, owner, id)
 	if err != nil {
 		return err
@@ -115,13 +124,19 @@ func (s *Store) DeleteProject(ctx context.Context, owner, id string, expected in
 	if story.Revision == math.MaxInt64 {
 		return fault.New(422, "invalid_resource_revision", "故事版本超出存储范围")
 	}
+	if err := fresh(ctx); err != nil {
+		return err
+	}
 	removing := true
 	prepared, err := s.References.PrepareAttempt(ctx, owner, assets.ReferenceChange{RequestID: uuid.NewString(), Kind: "story", ResourceID: id, Expected: story.Revision, Assets: []string{}, ProjectRemoval: &removing})
 	if err != nil {
-		s.rollback(prepared, err)
+		s.References.AbortOnError(err, prepared)
 		return err
 	}
 	err = sqlite.Transaction(ctx, s.db, func(tx *sql.Tx) error {
+		if err := fresh(ctx); err != nil {
+			return err
+		}
 		current, err := project(ctx, tx, owner, id)
 		if err != nil {
 			return err
@@ -147,6 +162,9 @@ func (s *Store) DeleteProject(ctx context.Context, owner, id string, expected in
 		if err := operations.EraseResource(ctx, tx, owner, "galgame", id, ""); err != nil {
 			return err
 		}
+		if err := operations.EraseResource(ctx, tx, owner, "galgame", creationResource(id), ""); err != nil {
+			return err
+		}
 		if err := dispatch.EraseSessionTx(ctx, tx, owner, "dsh-galgame-workshop", ASRSession(id)); err != nil {
 			return err
 		}
@@ -161,10 +179,13 @@ func (s *Store) DeleteProject(ctx context.Context, owner, id string, expected in
 		if n != 1 {
 			return fault.New(409, "revision_conflict", "项目已变化")
 		}
-		return s.References.Record(ctx, tx, prepared, story.Revision+1, true)
+		if err := s.References.Record(ctx, tx, prepared, story.Revision+1, true); err != nil {
+			return err
+		}
+		return fresh(ctx)
 	})
 	if err != nil {
-		s.rollback(prepared, err)
+		s.References.AbortOnError(err, prepared)
 		return err
 	}
 	if err := s.References.Deliver(ctx, owner, prepared.RequestID); err != nil {

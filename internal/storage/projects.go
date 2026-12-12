@@ -4,11 +4,14 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"math"
+	"unicode/utf8"
+
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/operations"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/sqlite"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/textutil"
 	"github.com/future-props-lab/galgame-workshop/internal/document"
-	"unicode/utf8"
 )
 
 type NotReady struct{ Report document.RouteReport }
@@ -55,7 +58,11 @@ func (s *Store) List(ctx context.Context, owner string) ([]Project, error) {
 
 func (e *NotReady) Error() string { return "故事线路尚未通过工程检查" }
 func (e *NotReady) Unwrap() error { return fault.New(422, "story_not_ready", e.Error()) }
-func (s *Store) Patch(ctx context.Context, owner, id string, expected int64, title, status *string) (Project, error) {
+
+func (s *Store) Patch(ctx context.Context, owner, id string, expected int64, title, status *string, fresh func(context.Context) error) (Project, error) {
+	if fresh == nil {
+		return Project{}, fault.New(503, "project_authorization_unavailable", "项目修改授权不可用")
+	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	if expected < 0 || title == nil && status == nil {
@@ -73,23 +80,37 @@ func (s *Store) Patch(ctx context.Context, owner, id string, expected int64, tit
 	}
 	var checked *document.RouteReport
 	if status != nil && *status == "completed" {
+		if err := fresh(ctx); err != nil {
+			return Project{}, err
+		}
 		report, err := s.reportLocked(ctx, owner, id)
 		if err != nil {
 			return Project{}, err
 		}
 		if !report.Ready {
+			// The report itself contains project data. Successful checks
+			// continue to the transaction's own authorization below.
+			if err := fresh(ctx); err != nil {
+				return Project{}, err
+			}
 			return Project{}, &NotReady{report}
 		}
 		checked = &report
 	}
 	var out Project
 	err := sqlite.Transaction(ctx, s.db, func(tx *sql.Tx) error {
+		if err := fresh(ctx); err != nil {
+			return err
+		}
 		current, err := project(ctx, tx, owner, id)
 		if err != nil {
 			return err
 		}
 		if current.Revision != expected {
 			return fault.Revision(expected, current.Revision, current)
+		}
+		if current.Revision == math.MaxInt64 {
+			return fault.New(422, "invalid_resource_revision", "项目版本超出存储范围")
 		}
 		if checked != nil {
 			story, _, err := load(ctx, tx, owner, id)
@@ -107,7 +128,10 @@ func (s *Store) Patch(ctx context.Context, owner, id string, expected int64, tit
 			current.Status = *status
 		}
 		stamp := now()
-		if _, err := tx.ExecContext(ctx, "UPDATE galgame_workshop_projects SET title=?,status=?,revision=revision+1,updated_at=? WHERE owner_user_id=? AND id=? AND revision=?", current.Title, current.Status, stamp, owner, id, expected); err != nil {
+		if err := operations.RequireProjectUpdate(tx.ExecContext(ctx, "UPDATE galgame_workshop_projects SET title=?,status=?,revision=revision+1,updated_at=? WHERE owner_user_id=? AND id=? AND revision=?", current.Title, current.Status, stamp, owner, id, expected)); err != nil {
+			return err
+		}
+		if err := fresh(ctx); err != nil {
 			return err
 		}
 		current.Revision++
@@ -115,5 +139,8 @@ func (s *Store) Patch(ctx context.Context, owner, id string, expected int64, tit
 		out = current
 		return nil
 	})
-	return out, err
+	if err != nil {
+		return Project{}, err
+	}
+	return out, nil
 }

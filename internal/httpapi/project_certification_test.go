@@ -38,11 +38,11 @@ func TestProjectCertificationHTTP(t *testing.T) {
 	ctx := context.Background()
 	auth := &certificationAuthority{}
 	app := startProjectHTTP(t, auth, map[string]string{"owner": "legacy-owner"})
-	own, err := app.store.Create(ctx, "legacy-owner", "Story")
+	own, err := app.store.Create(ctx, "legacy-owner", "", "Story", context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
-	other, err := app.store.Create(ctx, "other", "Private")
+	other, err := app.store.Create(ctx, "other", "", "Private", context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}

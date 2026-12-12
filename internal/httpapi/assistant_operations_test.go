@@ -1,6 +1,7 @@
 package httpapi
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -15,11 +16,11 @@ func TestAssistantProjectReadsUseOwnerAndRejectWrites(t *testing.T) {
 
 	auth := &authority{}
 	fixture := startProjectHTTP(t, auth, nil)
-	own, err := fixture.store.Create(t.Context(), "owner", "Needle")
+	own, err := fixture.store.Create(t.Context(), "owner", "", "Needle", context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
-	foreign, err := fixture.store.Create(t.Context(), "another", "Foreign")
+	foreign, err := fixture.store.Create(t.Context(), "another", "", "Foreign", context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}

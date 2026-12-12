@@ -1,36 +1,37 @@
 import { useState } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  ProjectCreateRecovery,
+  useProjectHome,
+} from "@fpl/project-library/management";
 import { WorkshopHomeFrame, type CoreHomeProps } from "@fpl/core-ui";
 import { AccountAccessProvider } from "@platform/auth/AccountAccess";
 import { ArrowRight, FolderOpen, Plus, Gamepad2 } from "lucide-react";
-import {
-  getGalgameWorkshopProjects,
-  createGalgameWorkshopProject,
-} from "../api";
+import { getGalgameWorkshopProjects } from "../api";
+import { galgameProjectCreation } from "../projects/projectCreation";
 import { galgameQueryKeys } from "../queryKeys";
 import { relativeTime } from "@shared/lib/date";
 import { ProjectCoverPreview } from "@shared/ui/project-library/cards";
 import hero from "./assets/hero.png";
 
-function HomeContent({ mascot, account }: CoreHomeProps) {
-  const writable = account.permissions.includes("content.write");
-  const client = useQueryClient();
+function HomeContent({
+  mascot,
+  account,
+  writable,
+}: CoreHomeProps & { writable: boolean }) {
   const [error, setError] = useState("");
-  const projects = useQuery({
+  const { projects, create } = useProjectHome({
+    owner: account.id,
+    enabled: writable,
     queryKey: galgameQueryKeys.projects,
-    queryFn: getGalgameWorkshopProjects,
-    refetchOnMount: "always",
-  });
-  const create = useMutation({
-    mutationFn: () => createGalgameWorkshopProject("未命名工程"),
-    onSuccess: (project) => {
-      void client.invalidateQueries({ queryKey: galgameQueryKeys.projects });
+    listProjects: (signal) => getGalgameWorkshopProjects({ signal }),
+    ...galgameProjectCreation,
+    onOpen: (id) =>
       window.location.assign(
-        `/apps/galgame-workshop/projects/${encodeURIComponent(project.id)}/editor`,
-      );
-    },
+        `/apps/galgame-workshop/projects/${encodeURIComponent(id)}/editor`,
+      ),
     onError: (error) =>
       setError(error instanceof Error ? error.message : "创建失败，请重试。"),
+    onUnconfirmed: () => setError(""),
   });
   const recent = [...(projects.data?.items ?? [])]
     .sort(
@@ -66,7 +67,7 @@ function HomeContent({ mascot, account }: CoreHomeProps) {
                 setError("");
                 create.mutate();
               }}
-              disabled={create.isPending}
+              disabled={create.isPending || create.needsReview}
             >
               <Plus aria-hidden />
               {create.isPending ? "正在创建…" : "新建项目"}
@@ -85,6 +86,7 @@ function HomeContent({ mascot, account }: CoreHomeProps) {
         illustration={{ src: hero, alt: "Galgame 工坊的创作场景插画" }}
         mascot={mascot}
       >
+        <ProjectCreateRecovery create={create} />
         {error && (
           <p className="workshop-home-frame__notice" role="alert">
             {error}
@@ -183,12 +185,17 @@ function HomeContent({ mascot, account }: CoreHomeProps) {
   );
 }
 export default function GalgameHome(props: CoreHomeProps) {
+  const writable = props.account.permissions.includes("content.write");
   return (
     <AccountAccessProvider
       userId={props.account.id}
       permissions={props.account.permissions}
     >
-      <HomeContent {...props} />
+      <HomeContent
+        key={`${props.account.id}:${writable}`}
+        {...props}
+        writable={writable}
+      />
     </AccountAccessProvider>
   );
 }

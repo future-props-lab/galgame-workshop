@@ -7,6 +7,7 @@ import { useState } from "react";
 import { Maximize2, Pencil, Plus, Search, Trash2, X } from "lucide-react";
 import { ApiError } from "@platform/api/client";
 import {
+  ProjectCreateRecovery,
   ProjectEditorDialog,
   ProjectSnapshotCardActions,
   ProjectSnapshotImportButton,
@@ -20,7 +21,6 @@ import {
   WorkshopSearch,
 } from "@shared/ui/WorkshopAppChrome";
 import {
-  createGalgameWorkshopProject,
   deleteGalgameWorkshopProject,
   exportGalgameWorkshopProjectSnapshot,
   getGalgameWorkshopProjects,
@@ -29,6 +29,7 @@ import {
   patchGalgameWorkshopProject,
   type GalgameWorkshopProject,
 } from "@features/galgame-workshop/api";
+import { galgameProjectCreation } from "./projectCreation";
 import "@features/galgame-workshop/galgameStyles";
 import { galgameQueryKeys } from "@features/galgame-workshop/queryKeys";
 
@@ -66,7 +67,7 @@ export function GalgameWorkshopProjectsPage({
       error instanceof ApiError && error.problem.code === "revision_conflict",
     queryKey: galgameQueryKeys.projects,
     listProjects: getGalgameWorkshopProjects,
-    createProject: () => createGalgameWorkshopProject("未命名工程"),
+    createProject: galgameProjectCreation,
     renameProject: (project, title) =>
       patchGalgameWorkshopProject(project, { title }),
     deleteProject: deleteGalgameWorkshopProject,
@@ -110,7 +111,7 @@ export function GalgameWorkshopProjectsPage({
             />
             <button
               className="workshop-primary"
-              disabled={createMutation.isPending}
+              disabled={createMutation.isPending || createMutation.needsReview}
               onClick={() => createMutation.mutate()}
             >
               <Plus aria-hidden />
@@ -119,6 +120,7 @@ export function GalgameWorkshopProjectsPage({
           </>
         }
       />
+      <ProjectCreateRecovery create={createMutation} />
       {notice ? (
         <div className="workshop-notice" role="status">
           {notice}
@@ -215,7 +217,7 @@ export function GalgameWorkshopProjectsPage({
           <p>新建空白工程后将进入工程概览。</p>
           <button
             className="workshop-primary"
-            disabled={createMutation.isPending}
+            disabled={createMutation.isPending || createMutation.needsReview}
             onClick={() => createMutation.mutate()}
           >
             <Plus aria-hidden />

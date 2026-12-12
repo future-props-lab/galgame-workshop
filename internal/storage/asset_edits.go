@@ -195,7 +195,7 @@ func (s *Store) PatchAsset(ctx context.Context, owner, projectID, id string, bod
 	}
 	prepared, err := s.References.PrepareAttempt(ctx, owner, assets.ReferenceChange{RequestID: uuid.NewString(), Kind: "file-name", ResourceID: id, Expected: body.Expected, Assets: []string{}, FileMutation: &assets.GalgameFileMutation{ProjectID: projectID, DisplayName: newName}})
 	if err != nil {
-		s.rollback(prepared, err)
+		s.References.AbortOnError(err, prepared)
 		return out, s.fileError(ctx, owner, projectID, id, body.Expected, err)
 	}
 	err = sqlite.Transaction(ctx, s.db, func(tx *sql.Tx) error {
@@ -231,7 +231,7 @@ func (s *Store) PatchAsset(ctx context.Context, owner, projectID, id string, bod
 		return s.References.Record(ctx, tx, prepared, body.Expected+1, false)
 	})
 	if err != nil {
-		s.rollback(prepared, err)
+		s.References.AbortOnError(err, prepared)
 		return out, err
 	}
 	if err := s.References.Deliver(ctx, owner, prepared.RequestID); err != nil {
@@ -258,7 +258,7 @@ func (s *Store) DeleteAsset(ctx context.Context, owner, projectID, id string, ex
 	}
 	prepared, err := s.References.PrepareAttempt(ctx, owner, assets.ReferenceChange{RequestID: uuid.NewString(), Kind: "file-removal", ResourceID: id, Expected: expected, Assets: []string{}, FileMutation: &assets.GalgameFileMutation{ProjectID: projectID}})
 	if err != nil {
-		s.rollback(prepared, err)
+		s.References.AbortOnError(err, prepared)
 		return s.fileError(ctx, owner, projectID, id, expected, err)
 	}
 	err = sqlite.Transaction(ctx, s.db, func(tx *sql.Tx) error {
@@ -279,7 +279,7 @@ func (s *Store) DeleteAsset(ctx context.Context, owner, projectID, id string, ex
 		return s.References.Record(ctx, tx, prepared, expected+1, true)
 	})
 	if err != nil {
-		s.rollback(prepared, err)
+		s.References.AbortOnError(err, prepared)
 		return err
 	}
 	if err := s.References.Deliver(ctx, owner, prepared.RequestID); err != nil {

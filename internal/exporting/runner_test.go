@@ -107,7 +107,7 @@ func fixture(t *testing.T) *rig {
 	auth := &authority{}
 	auth.sid.Store("generated-session-1")
 	renderer := &countedRenderer{actual: video.NewRenderer(python, script, staging, "/opt/homebrew/bin/ffmpeg", "/opt/homebrew/bin/ffprobe")}
-	p, err := source.Create(ctx, "owner", "Generated export fixture")
+	p, err := source.Create(ctx, "owner", "", "Generated export fixture", context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
