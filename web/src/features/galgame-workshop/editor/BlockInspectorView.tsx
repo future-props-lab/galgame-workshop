@@ -21,12 +21,6 @@ import {
   Field,
   TimecodeField,
 } from "@features/galgame-workshop/editor/InspectorFieldControls";
-export {
-  Field,
-  ChapterCast,
-  FragmentOverviewInspector,
-} from "@features/galgame-workshop/editor/InspectorFieldControls";
-export type { BlockInspectorViewModel } from "@features/galgame-workshop/editor/story-authoring/inspectors/types";
 
 export function BlockInspectorView({
   model,

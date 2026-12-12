@@ -1,10 +1,4 @@
-import {
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type ReactNode,
-} from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { BookOpenText, Clock3, Settings2 } from "lucide-react";
 import type {
   GalgameStoryChapter,
@@ -15,20 +9,7 @@ import { StoryAssetImage } from "@features/galgame-workshop/editor/StoryAssetIma
 import { formatTimecode } from "@features/galgame-workshop/editor/timeline";
 import { characterExpressionAssetId } from "@features/galgame-workshop/editor/richText";
 
-export function Field({
-  label,
-  children,
-}: {
-  label: string;
-  children: ReactNode;
-}) {
-  return (
-    <label className="galgame-field">
-      <span>{label}</span>
-      {children}
-    </label>
-  );
-}
+export { Field } from "./EditorField";
 
 export function InlineEditableName({
   value,
