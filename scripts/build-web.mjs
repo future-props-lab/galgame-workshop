@@ -3,4 +3,5 @@ import { resolve } from "node:path";
 
 await buildWorkshopWeb(resolve(import.meta.dirname, ".."), {
   local: process.argv.includes("--local"),
+  brand: { mark: "galgame-workshop-mark.png", requiredFiles: ["galgame-workshop-mark-cutout.png"] },
 });
