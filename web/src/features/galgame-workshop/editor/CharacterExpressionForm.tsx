@@ -13,6 +13,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { CharacterExpressionPresentation } from "@features/galgame-workshop/editor/CharacterExpressionPresentation";
+import type { GalgameStoryAsset } from "@features/galgame-workshop/api";
 import { stableId } from "@features/galgame-workshop/editor/model";
 import { StoryAssetImage } from "@features/galgame-workshop/editor/StoryAssetImage";
 import { ExpressionPortrait } from "@features/galgame-workshop/editor/ExpressionPortrait";
@@ -54,6 +55,45 @@ export function CharacterExpressionForm({
     selectedFootprintWidth,
   } = model;
   if (!selectedExpression) return null;
+  const bindIndependentAvatar = (source: GalgameStoryAsset) => {
+    const avatarAssetId = stableId();
+    onDocument({
+      ...document,
+      assets: [
+        ...(document.assets ?? []),
+        {
+          id: avatarAssetId,
+          type: "image",
+          role: "dialogueAvatar",
+          fileId: source.fileId,
+          status: "ready",
+        },
+      ],
+      characters: characters.map((character) =>
+        character.id === selectedCharacter.id
+          ? {
+              ...character,
+              expressions: (character.expressions ?? []).map((expression) =>
+                expression.id === selectedExpression.id
+                  ? {
+                      ...expression,
+                      dialogueAvatar: {
+                        source: "independent",
+                        assetId: avatarAssetId,
+                        crop: expression.dialogueAvatar?.crop ?? {
+                          x: 50,
+                          y: 25,
+                          scale: 1.8,
+                        },
+                      },
+                    }
+                  : expression,
+              ),
+            }
+          : character,
+      ),
+    });
+  };
   return (
     <div
       className="galgame-expression-form"
@@ -366,45 +406,7 @@ export function CharacterExpressionForm({
                     return;
                   }
                   if (!activeAsset || activeAsset.type !== "image") return;
-                  const avatarAssetId = stableId();
-                  onDocument({
-                    ...document,
-                    assets: [
-                      ...(document.assets ?? []),
-                      {
-                        id: avatarAssetId,
-                        type: "image",
-                        role: "dialogueAvatar",
-                        fileId: activeAsset.fileId,
-                        status: "ready",
-                      },
-                    ],
-                    characters: characters.map((character) =>
-                      character.id === selectedCharacter.id
-                        ? {
-                            ...character,
-                            expressions: (character.expressions ?? []).map(
-                              (expression) =>
-                                expression.id === selectedExpression.id
-                                  ? {
-                                      ...expression,
-                                      dialogueAvatar: {
-                                        source: "independent",
-                                        assetId: avatarAssetId,
-                                        crop: expression.dialogueAvatar
-                                          ?.crop ?? {
-                                          x: 50,
-                                          y: 25,
-                                          scale: 1.8,
-                                        },
-                                      },
-                                    }
-                                  : expression,
-                            ),
-                          }
-                        : character,
-                    ),
-                  });
+                  bindIndependentAvatar(activeAsset);
                 }}
                 options={[
                   {
@@ -426,45 +428,7 @@ export function CharacterExpressionForm({
                       (asset) => asset.id === value,
                     );
                     if (!source || source.type !== "image") return;
-                    const avatarAssetId = stableId();
-                    onDocument({
-                      ...document,
-                      assets: [
-                        ...(document.assets ?? []),
-                        {
-                          id: avatarAssetId,
-                          type: "image",
-                          role: "dialogueAvatar",
-                          fileId: source.fileId,
-                          status: "ready",
-                        },
-                      ],
-                      characters: characters.map((character) =>
-                        character.id === selectedCharacter.id
-                          ? {
-                              ...character,
-                              expressions: (character.expressions ?? []).map(
-                                (expression) =>
-                                  expression.id === selectedExpression.id
-                                    ? {
-                                        ...expression,
-                                        dialogueAvatar: {
-                                          source: "independent",
-                                          assetId: avatarAssetId,
-                                          crop: expression.dialogueAvatar
-                                            ?.crop ?? {
-                                            x: 50,
-                                            y: 25,
-                                            scale: 1.8,
-                                          },
-                                        },
-                                      }
-                                    : expression,
-                              ),
-                            }
-                          : character,
-                      ),
-                    });
+                    bindIndependentAvatar(source);
                   }}
                   options={[
                     { value: "", label: "选择已有图片" },
