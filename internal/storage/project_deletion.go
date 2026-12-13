@@ -169,15 +169,8 @@ func (s *Store) DeleteProject(ctx context.Context, owner, id string, expected in
 			return err
 		}
 		result, err := tx.ExecContext(ctx, "DELETE FROM galgame_workshop_projects WHERE owner_user_id=? AND id=? AND revision=?", owner, id, expected)
-		if err != nil {
+		if err := sqlite.RequireOne(result, err, fault.New(409, "revision_conflict", "项目已变化")); err != nil {
 			return err
-		}
-		n, err := result.RowsAffected()
-		if err != nil {
-			return err
-		}
-		if n != 1 {
-			return fault.New(409, "revision_conflict", "项目已变化")
 		}
 		if err := s.References.Record(ctx, tx, prepared, story.Revision+1, true); err != nil {
 			return err

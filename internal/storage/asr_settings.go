@@ -49,7 +49,7 @@ func (s *Store) ensureASRSettings(ctx context.Context, owner, id string) (ASRSet
 		if err != sql.ErrNoRows {
 			return err
 		}
-		if _, err := tx.ExecContext(ctx, "INSERT INTO galgame_asset_settings(project_id,asr_model_id,default_language,concurrency,revision,updated_at) VALUES(?,NULL,'auto',2,0,?)", id, now()); err != nil {
+		if err := requireMetadataWrite(tx.ExecContext(ctx, "INSERT INTO galgame_asset_settings(project_id,asr_model_id,default_language,concurrency,revision,updated_at) VALUES(?,NULL,'auto',2,0,?)", id, now())); err != nil {
 			return err
 		}
 		out = ASRSettings{Language: "auto", Concurrency: 2}
@@ -125,19 +125,18 @@ func (s *Store) PatchASRSettings(ctx context.Context, owner, id string, body ASR
 		if _, err := project(ctx, tx, owner, id); err != nil {
 			return err
 		}
+		if err := authorize(ctx); err != nil {
+			return err
+		}
 		result, err := tx.ExecContext(ctx, "UPDATE galgame_asset_settings SET asr_model_id=CASE WHEN ? THEN ? ELSE asr_model_id END,default_language=COALESCE(?,default_language),concurrency=COALESCE(?,concurrency),revision=?,updated_at=? WHERE project_id=? AND revision=?", len(body.Model) > 0, explicitModel, body.Language, body.Concurrency, body.Expected+1, now(), id, body.Expected)
-		if err != nil {
+		if err := sqlite.RequireOne(result, err, asrRevisionChanged); err != nil {
 			return err
-		}
-		n, err := result.RowsAffected()
-		if err != nil {
-			return err
-		}
-		if n != 1 {
-			return asrRevisionChanged
 		}
 		out, err = readASRSettings(ctx, tx, id)
-		return err
+		if err != nil {
+			return err
+		}
+		return authorize(ctx)
 	})
 	s.mu.Unlock()
 	if errors.Is(err, asrRevisionChanged) {

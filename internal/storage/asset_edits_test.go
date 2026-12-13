@@ -45,7 +45,7 @@ func TestProjectAssetEditsUseOriginalCASAndPreserveIndependentBusinessFacts(t *t
 	for range 8 {
 		group.Go(func() {
 			name := "Renamed"
-			out, err := s.PatchAsset(ctx, "owner", p.ID, a.ID, assetmeta.Edit{Expected: 0, Name: &name})
+			out, err := s.PatchAsset(ctx, "owner", p.ID, a.ID, assetmeta.Edit{Expected: 0, Name: &name}, context.Context.Err)
 			if err == nil {
 				if out.DisplayName != name || out.Revision != 1 || out.Path != "assets/Renamed.json" || out.TranscriptRevision != 4 || out.Transcript == nil || *out.Transcript != "Preserved" || out.SHA == nil || *out.SHA != *a.SHA {
 					t.Error("asset edit lost independent metadata")
@@ -80,14 +80,14 @@ func TestProjectAssetEditsUseOriginalCASAndPreserveIndependentBusinessFacts(t *t
 		t.Fatal("rename changed original bytes", err)
 	}
 	category, policy := "voice", "exclude"
-	out, err := s.PatchAsset(ctx, "owner", p.ID, a.ID, assetmeta.Edit{Expected: 1, Category: &category, Policy: &policy})
+	out, err := s.PatchAsset(ctx, "owner", p.ID, a.ID, assetmeta.Edit{Expected: 1, Category: &category, Policy: &policy}, context.Context.Err)
 	if err != nil || out.DisplayName != "Renamed" || out.Revision != 2 || out.Path != "voice/Renamed.json" || out.Policy != "exclude" {
 		t.Fatal("metadata-only edit failed", out, err)
 	}
 	if count(t, adb, "SELECT count(*) FROM asset_prepared_pins") != 0 {
 		t.Fatal("edit kept original reserved")
 	}
-	if err := s.DeleteAsset(ctx, "owner", p.ID, a.ID, 2); err != nil {
+	if err := s.DeleteAsset(ctx, "owner", p.ID, a.ID, 2, context.Context.Err); err != nil {
 		t.Fatal(err)
 	}
 	if count(t, db, "SELECT count(*) FROM galgame_asset_metadata") != 0 || count(t, adb, "SELECT count(*) FROM visual_assets") != 0 || count(t, adb, "SELECT count(*) FROM asset_file_deletions") != 1 {
@@ -106,7 +106,7 @@ func TestProjectAssetPathReservationsAndHistoryProtection(t *testing.T) {
 	a := uploadDocument(t, s, p, "Generated.json")
 	b := uploadDocument(t, s, p, "Other.json")
 	collision := "assets/Other.json"
-	if _, err := s.PatchAsset(ctx, "owner", p.ID, a.ID, assetmeta.Edit{Path: &collision}); err == nil {
+	if _, err := s.PatchAsset(ctx, "owner", p.ID, a.ID, assetmeta.Edit{Path: &collision}, context.Context.Err); err == nil {
 		t.Fatal("existing virtual path collision accepted")
 	}
 	member, _ := signedInput(t, "Reserved.json", `{}`)
@@ -114,15 +114,15 @@ func TestProjectAssetPathReservationsAndHistoryProtection(t *testing.T) {
 		t.Fatal(err)
 	}
 	reserved := "assets/Reserved.json"
-	if _, err := s.PatchAsset(ctx, "owner", p.ID, a.ID, assetmeta.Edit{Path: &reserved}); err == nil {
+	if _, err := s.PatchAsset(ctx, "owner", p.ID, a.ID, assetmeta.Edit{Path: &reserved}, context.Context.Err); err == nil {
 		t.Fatal("pending upload path reservation bypassed")
 	}
 	name := "Renamed"
-	if _, err := s.PatchAsset(ctx, "other", p.ID, a.ID, assetmeta.Edit{Name: &name}); err == nil {
+	if _, err := s.PatchAsset(ctx, "other", p.ID, a.ID, assetmeta.Edit{Name: &name}, context.Context.Err); err == nil {
 		t.Fatal("foreign edit accepted")
 	}
 	other := mustCreate(t, s)
-	if err := s.DeleteAsset(ctx, "owner", other.ID, b.ID, 0); err == nil {
+	if err := s.DeleteAsset(ctx, "owner", other.ID, b.ID, 0, context.Context.Err); err == nil {
 		t.Fatal("other project original deleted")
 	}
 	addFile(t, adb, "retained", "owner")
@@ -132,7 +132,7 @@ func TestProjectAssetPathReservationsAndHistoryProtection(t *testing.T) {
 	if _, err := s.Put(ctx, "owner", p.ID, 0, assetDoc(t, "retained"), context.Context.Err); err != nil {
 		t.Fatal(err)
 	}
-	err := s.DeleteAsset(ctx, "owner", p.ID, "retained", 0)
+	err := s.DeleteAsset(ctx, "owner", p.ID, "retained", 0, context.Context.Err)
 	var inUse *AssetUseError
 	if !errors.As(err, &inUse) || len(inUse.References) == 0 {
 		t.Fatal("declared original lost reference diagnostics", err)
@@ -151,7 +151,7 @@ func TestCommittedAssetEditSettlesAfterReceiverFailureWithoutRepeatingSource(t *
 		t.Fatal(err)
 	}
 	name := "Committed once"
-	_, err := s.PatchAsset(ctx, "owner", p.ID, a.ID, assetmeta.Edit{Name: &name})
+	_, err := s.PatchAsset(ctx, "owner", p.ID, a.ID, assetmeta.Edit{Name: &name}, context.Context.Err)
 	var problem *fault.Error
 	if !errors.As(err, &problem) || problem.Status != 503 {
 		t.Fatal("delivery failure was not reported as unconfirmed", err)
@@ -193,7 +193,7 @@ func TestRolledBackAssetMetadataReleasesReservationAndAllowsExplicitRetry(t *tes
 		t.Fatal(err)
 	}
 	name := "New name"
-	if _, err := s.PatchAsset(ctx, "owner", p.ID, a.ID, assetmeta.Edit{Name: &name}); err == nil {
+	if _, err := s.PatchAsset(ctx, "owner", p.ID, a.ID, assetmeta.Edit{Name: &name}, context.Context.Err); err == nil {
 		t.Fatal("failed source write returned success")
 	}
 	if count(t, adb, "SELECT count(*) FROM visual_assets WHERE display_name='Generated' AND revision=0") != 1 || count(t, adb, "SELECT count(*) FROM asset_prepared_pins") != 0 || count(t, db, "SELECT count(*) FROM galgame_asset_metadata WHERE virtual_path='assets/Generated.json'") != 1 {
@@ -202,7 +202,7 @@ func TestRolledBackAssetMetadataReleasesReservationAndAllowsExplicitRetry(t *tes
 	if _, err := db.Exec("DROP TRIGGER synthetic_file_metadata_failure"); err != nil {
 		t.Fatal(err)
 	}
-	out, err := s.PatchAsset(ctx, "owner", p.ID, a.ID, assetmeta.Edit{Name: &name})
+	out, err := s.PatchAsset(ctx, "owner", p.ID, a.ID, assetmeta.Edit{Name: &name}, context.Context.Err)
 	if err != nil || out.Revision != 1 || out.DisplayName != name {
 		t.Fatal("explicit retry after known rollback failed", err)
 	}
@@ -235,12 +235,48 @@ func TestReceivedOriginalCannotBeEditedBeforeReservedMetadataSettles(t *testing.
 		t.Fatal(err)
 	}
 	name := "Later name"
-	out, err := s.PatchAsset(ctx, "owner", p.ID, receipt[0].ID, assetmeta.Edit{Name: &name})
+	out, err := s.PatchAsset(ctx, "owner", p.ID, receipt[0].ID, assetmeta.Edit{Name: &name}, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
 	replay, err := s.SettleUpload(ctx, "owner", pending.ID, receipt)
 	if err != nil || replay[0].Path != out.Path || replay[0].DisplayName != name || replay[0].Revision != 1 {
 		t.Fatal("late upload receipt overwrote later metadata", err)
+	}
+}
+
+func TestSkippedMetadataChangeCannotPublishOriginalEdit(t *testing.T) {
+	for _, action := range []string{"UPDATE", "DELETE"} {
+		t.Run(action, func(t *testing.T) {
+			s, db, adb := fixture(t)
+			p := mustCreate(t, s)
+			ctx := t.Context()
+			a := uploadDocument(t, s, p, "Original.json")
+			if _, err := db.Exec("CREATE TRIGGER skip_edit BEFORE " + action + " ON galgame_asset_metadata BEGIN SELECT RAISE(IGNORE); END"); err != nil {
+				t.Fatal(err)
+			}
+			edit := func() error {
+				if action == "DELETE" {
+					return s.DeleteAsset(ctx, "owner", p.ID, a.ID, a.Revision, context.Context.Err)
+				}
+				name := "Edited"
+				_, err := s.PatchAsset(ctx, "owner", p.ID, a.ID, assetmeta.Edit{Name: &name, Expected: a.Revision}, context.Context.Err)
+				return err
+			}
+			if err := edit(); err == nil {
+				t.Fatal("ignored metadata write published an edit")
+			}
+			if count(t, db, "SELECT count(*) FROM galgame_asset_metadata WHERE asset_id=?", a.ID) != 1 ||
+				count(t, adb, "SELECT count(*) FROM visual_assets WHERE id=? AND revision=?", a.ID, a.Revision) != 1 ||
+				count(t, adb, "SELECT count(*) FROM asset_prepared_pins") != 0 {
+				t.Fatal("rollback changed the original or retained a prepared reference")
+			}
+			if _, err := db.Exec("DROP TRIGGER skip_edit"); err != nil {
+				t.Fatal(err)
+			}
+			if err := edit(); err != nil {
+				t.Fatal("explicit retry failed", err)
+			}
+		})
 	}
 }

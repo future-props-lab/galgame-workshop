@@ -15,6 +15,7 @@ import (
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/jsonio"
 	"github.com/future-props-lab/galgame-workshop/internal/annotation"
+	"github.com/future-props-lab/galgame-workshop/internal/contracts"
 	"github.com/future-props-lab/galgame-workshop/internal/document"
 	"github.com/future-props-lab/galgame-workshop/internal/storage"
 	"github.com/future-props-lab/galgame-workshop/internal/video"
@@ -36,6 +37,14 @@ func handle(next func(http.ResponseWriter, *http.Request) error) http.HandlerFun
 		if err := next(w, r); err != nil {
 			var inUse *storage.AssetUseError
 			if errors.As(err, &inUse) {
+				p, accessErr := principal(r, true)
+				if accessErr == nil {
+					accessErr = p.Refresh(r.Context())
+				}
+				if accessErr != nil {
+					fault.WriteProblem(w, r, accessErr)
+					return
+				}
 				jsonio.Write(w, 409, map[string]any{"detail": map[string]any{"code": "asset_in_use", "message": inUse.Message, "references": inUse.References}})
 				return
 			}
@@ -72,6 +81,25 @@ func input(w http.ResponseWriter, r *http.Request, name string, out any) error {
 	}
 	return nil
 }
+
+// Keep generated output projection independent of read and write policy.
+func projectResponse(model string, value any, operationErr error) (json.RawMessage, error) {
+	if operationErr != nil {
+		return nil, operationErr
+	}
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return nil, err
+	}
+	out, err := contracts.Project(model, raw)
+	if err != nil {
+		// The request was already accepted. Never report an invalid response as
+		// a client input rejection, which could prompt a second submission.
+		return nil, fault.New(500, "internal_error", "返回内容暂时无法读取")
+	}
+	return out, nil
+}
+
 func (a Projects) Install(mux *http.ServeMux) {
 	pc.Handler{Kind: "galgame", Apply: a.Store.CertifyProject}.Install(mux)
 	a.installImport(mux)

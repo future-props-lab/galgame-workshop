@@ -220,17 +220,7 @@ func (s *Store) ImportSnapshot(ctx context.Context, owner, digest string, archiv
 			return err
 		}
 		written, e := tx.ExecContext(ctx, "UPDATE galgame_snapshot_import_batches SET state='commit',manifest_sha256=?,result=?,updated_at=? WHERE owner_user_id=? AND batch_id=? AND source_sha256=? AND state='staging'", fp, string(raw), now(), owner, batch.Key.BatchID, digest)
-		if e != nil {
-			return e
-		}
-		n, e := written.RowsAffected()
-		if e != nil {
-			return e
-		}
-		if n != 1 {
-			return snapshotPending()
-		}
-		return nil
+		return sqlite.RequireOne(written, e, snapshotPending())
 	})
 	var uncertain *sqlite.CommitError
 	if errors.As(err, &uncertain) {

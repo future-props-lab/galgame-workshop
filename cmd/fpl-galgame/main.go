@@ -76,10 +76,6 @@ func definition() apphost.Definition {
 				cleanup()
 				return nil, nil, err
 			}
-			if err := files.RecoverGalgameUploadsExclusive(ctx); err != nil {
-				cleanup()
-				return nil, nil, err
-			}
 			if err := store.RecoverUploadsExclusive(ctx); err != nil {
 				cleanup()
 				return nil, nil, err

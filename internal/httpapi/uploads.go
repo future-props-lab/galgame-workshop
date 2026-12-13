@@ -5,12 +5,6 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
-	"errors"
-	"github.com/future-props-lab/fpl-core/packages/go/apphost/assets"
-	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
-	"github.com/future-props-lab/fpl-core/packages/go/toolkit/jsonio"
-	"github.com/future-props-lab/fpl-core/packages/go/toolkit/privatefile"
-	"github.com/future-props-lab/galgame-workshop/internal/contracts"
 	"io"
 	"math"
 	"mime"
@@ -18,7 +12,12 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
-	"time"
+
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/assets"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/projecthttp"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/privatefile"
+	"github.com/future-props-lab/galgame-workshop/internal/storage"
 )
 
 type intakeFile struct {
@@ -194,54 +193,34 @@ func (a Projects) installUploads(mux *http.ServeMux) {
 			for i, file := range files {
 				members[i] = file.Member
 			}
-			mode := "single"
-			if route.batch {
-				mode = "batch"
-			}
-			pending, err := a.Store.ReserveUpload(r.Context(), p.OwnerID, project, category, mode, members, p.Refresh)
-			if err != nil {
-				return err
-			}
 			root, err := os.OpenRoot(dir)
 			if err != nil {
 				return err
 			}
 			defer root.Close()
-			receipt, err := a.Store.UploadFiles(r.Context(), pending, func(ctx context.Context, index int) (*os.File, error) {
-				if err := ctx.Err(); err != nil {
-					return nil, err
-				}
-				return root.Open(files[index].Name)
-			}, maximum, a.Tools, p.Refresh)
+			items, plans, err := a.Store.ImportAssets(r.Context(), p.OwnerID, project, storage.AssetImport{
+				Category: category, Batch: route.batch, Members: members, Maximum: maximum, Tools: a.Tools,
+				Open: func(ctx context.Context, index int) (*os.File, error) {
+					if err := ctx.Err(); err != nil {
+						return nil, err
+					}
+					return root.Open(files[index].Name)
+				},
+			}, p.Refresh)
 			if err != nil {
-				var public *fault.Error
-				if errors.As(err, &public) && public.Status >= 400 && public.Status < 500 {
-					cleanup, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-					defer cancel()
-					_ = a.Store.RejectUpload(cleanup, p.OwnerID, pending.ID)
-				}
 				return err
 			}
-			items, err := a.Store.SettleUpload(r.Context(), p.OwnerID, pending.ID, receipt)
-			if err != nil {
-				return fault.New(503, "upload_unconfirmed", "素材已保存，项目元数据仍待确认")
-			}
-			value := any(map[string]any{"items": items, "importItems": pending.Plans})
+			value := any(map[string]any{"items": items, "importItems": plans})
 			model := "GalgameAssetBatchUploadOut"
 			if !route.batch {
 				value = items[0]
 				model = "GalgameProjectAssetOut"
 			}
-			raw, err := json.Marshal(value)
+			raw, err := projectResponse(model, value, nil)
 			if err != nil {
-				return err
+				return fault.New(503, "upload_unconfirmed", "素材已保存，请在资源总览核对导入结果")
 			}
-			raw, err = contracts.Project(model, raw)
-			if err != nil {
-				return err
-			}
-			jsonio.Write(w, 200, json.RawMessage(raw))
-			return nil
+			return projecthttp.WriteEdit(w, r, p, raw, nil)
 		}))
 	}
 }

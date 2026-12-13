@@ -209,17 +209,7 @@ func (s *Store) RememberASRInput(ctx context.Context, calls *dispatch.Store, wor
 			return err
 		}
 		written, err := tx.ExecContext(ctx, "UPDATE galgame_asr_dispatches SET input=? WHERE owner_user_id=? AND task_id=?", string(raw), work.Owner, work.Task.ID)
-		if err != nil {
-			return err
-		}
-		count, err := written.RowsAffected()
-		if err != nil {
-			return err
-		}
-		if count != 1 {
-			return fault.New(503, "asr_input_unconfirmed", "识别输入未确认保存，不启动识别")
-		}
-		return nil
+		return sqlite.RequireOne(written, err, fault.New(503, "asr_input_unconfirmed", "识别输入未确认保存，不启动识别"))
 	})
 }
 

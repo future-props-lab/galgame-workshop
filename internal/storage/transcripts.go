@@ -93,17 +93,7 @@ func (s *Store) PatchTranscript(ctx context.Context, owner, projectID, assetID s
 			out.Language = &language.String
 		}
 		result, err := tx.ExecContext(ctx, "UPDATE galgame_asset_metadata SET transcript=?,transcript_language=?,transcript_status='ready',transcript_source='manual',transcript_revision=?,transcript_segments='[]',updated_at=? WHERE project_id=? AND asset_id=? AND transcript_revision=?", out.Text, out.Language, out.Revision, now(), projectID, assetID, revision)
-		if err != nil {
-			return err
-		}
-		n, err := result.RowsAffected()
-		if err != nil {
-			return err
-		}
-		if n != 1 {
-			return fault.New(409, "revision_conflict", "转录版本已变更")
-		}
-		return nil
+		return sqlite.RequireOne(result, err, fault.New(409, "revision_conflict", "转录版本已变更"))
 	})
 	if err != nil {
 		return Transcript{}, err

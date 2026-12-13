@@ -3,11 +3,12 @@ package storage
 import (
 	"context"
 	"errors"
+	"os"
+	"testing"
+
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/assets"
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/mediatools"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
-	"os"
-	"testing"
 )
 
 func TestMetadataScanPreservesTranscriptAndRollsBackWholeProjection(t *testing.T) {
@@ -107,5 +108,40 @@ func TestMetadataScanInitializesOnlyExistingProjectOriginals(t *testing.T) {
 	}
 	if count(t, db, "SELECT count(*) FROM galgame_asset_metadata") != 1 {
 		t.Fatal("unrelated metadata created")
+	}
+}
+
+func TestMetadataScanVerifiesWriteAndAccessBeforeCommit(t *testing.T) {
+	s, db, _ := fixture(t)
+	ctx := t.Context()
+	p := mustCreate(t, s)
+	item := uploadDocument(t, s, p, "Scan.json")
+	if _, err := db.Exec("UPDATE galgame_asset_metadata SET checksum_sha256='before' WHERE asset_id=?", item.ID); err != nil {
+		t.Fatal(err)
+	}
+	denied := fault.New(401, "unauthorized", "synthetic")
+	calls := 0
+	result, err := s.ScanMetadata(ctx, "owner", p.ID, mediatools.Tools{}, func(ctx context.Context) error {
+		calls++
+		if calls > 1 {
+			return denied
+		}
+		return nil
+	})
+	if !errors.Is(err, denied) || result != nil || count(t, db, "SELECT count(*) FROM galgame_asset_metadata WHERE checksum_sha256='before'") != 1 {
+		t.Errorf("late rejection returned %d rows, calls=%d, error=%v", len(result), calls, err)
+	}
+	if _, err := db.Exec("CREATE TRIGGER skip_scan BEFORE UPDATE ON galgame_asset_metadata BEGIN SELECT RAISE(IGNORE); END"); err != nil {
+		t.Fatal(err)
+	}
+	if result, err := s.ScanMetadata(ctx, "owner", p.ID, mediatools.Tools{}, context.Context.Err); err == nil || result != nil {
+		t.Error("reported a successful scan without saving the inspection")
+	}
+	if _, err := db.Exec("DROP TRIGGER skip_scan"); err != nil {
+		t.Fatal(err)
+	}
+	result, err = s.ScanMetadata(ctx, "owner", p.ID, mediatools.Tools{}, context.Context.Err)
+	if err != nil || len(result) != 1 || result[0].SHA == nil || item.SHA == nil || *result[0].SHA != *item.SHA {
+		t.Fatalf("retry: %v %+v", err, result)
 	}
 }

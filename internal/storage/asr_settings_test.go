@@ -82,10 +82,13 @@ func TestASRSettingsConcurrentWinnerAndUnspecifiedColumnsKeepMatchingVersion(t *
 		t.Fatal("ASR CAS winner count incorrect", wins)
 	}
 	language := "ja"
-	out, err := s.PatchASRSettings(ctx, "owner", p.ID, ASRSettingsPatch{Expected: 2, Language: &language}, ready, func(context.Context) error {
+	// Interleave one competing update before the transaction. Later session
+	// checks run inside the transaction and must not re-enter this database.
+	advance := sync.OnceValue(func() error {
 		_, err := db.Exec("UPDATE galgame_asset_settings SET asr_model_id='generated-model',concurrency=7,revision=2 WHERE project_id=?", p.ID)
 		return err
 	})
+	out, err := s.PatchASRSettings(ctx, "owner", p.ID, ASRSettingsPatch{Expected: 2, Language: &language}, ready, func(context.Context) error { return advance() })
 	if err != nil || out.Model == nil || *out.Model != "generated-model" || out.Concurrency != 7 || out.Language != "ja" || out.Revision != 3 || !out.Ready {
 		t.Fatal("patch overwrote columns from the matching version", out, err)
 	}

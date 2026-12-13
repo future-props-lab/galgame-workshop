@@ -1,15 +1,12 @@
 package httpapi
 
 import (
-	"encoding/json"
 	"net/http"
 	"strconv"
 
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/projecthttp"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
-	"github.com/future-props-lab/fpl-core/packages/go/toolkit/jsonio"
 	"github.com/future-props-lab/galgame-workshop/internal/assetmeta"
-	"github.com/future-props-lab/galgame-workshop/internal/contracts"
 )
 
 func (a Projects) installAssetEdits(mux *http.ServeMux) {
@@ -38,20 +35,9 @@ func (a Projects) installAssetEdits(mux *http.ServeMux) {
 		if err := p.Refresh(r.Context()); err != nil {
 			return err
 		}
-		out, err := a.Store.PatchAsset(r.Context(), p.OwnerID, r.PathValue("project"), r.PathValue("asset"), body)
-		if err != nil {
-			return err
-		}
-		raw, err := json.Marshal(out)
-		if err != nil {
-			return err
-		}
-		raw, err = contracts.Project("GalgameProjectAssetOut", raw)
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, json.RawMessage(raw))
-		return nil
+		out, err := a.Store.PatchAsset(r.Context(), p.OwnerID, r.PathValue("project"), r.PathValue("asset"), body, p.Refresh)
+		raw, err := projectResponse("GalgameProjectAssetOut", out, err)
+		return projecthttp.WriteEdit(w, r, p, raw, err)
 	}))
 	mux.HandleFunc("DELETE "+base, handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, true)
@@ -65,10 +51,7 @@ func (a Projects) installAssetEdits(mux *http.ServeMux) {
 		if err := p.Refresh(r.Context()); err != nil {
 			return err
 		}
-		if err := a.Store.DeleteAsset(r.Context(), p.OwnerID, r.PathValue("project"), r.PathValue("asset"), expected); err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, map[string]bool{"deleted": true})
-		return nil
+		err = a.Store.DeleteAsset(r.Context(), p.OwnerID, r.PathValue("project"), r.PathValue("asset"), expected, p.Refresh)
+		return projecthttp.WriteDeletion(w, r, p, err)
 	}))
 }

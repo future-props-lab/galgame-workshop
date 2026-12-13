@@ -2,14 +2,13 @@ package httpapi
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
+	"net/http"
+
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/projecthttp"
 	"github.com/future-props-lab/fpl-core/packages/go/protocol"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
-	"github.com/future-props-lab/fpl-core/packages/go/toolkit/jsonio"
-	"github.com/future-props-lab/galgame-workshop/internal/contracts"
 	"github.com/future-props-lab/galgame-workshop/internal/storage"
-	"net/http"
 )
 
 type ModelCatalog interface {
@@ -87,19 +86,8 @@ func (a Projects) installASRSettings(mux *http.ServeMux) {
 			return err
 		}
 		out, err := a.Store.EnqueueASR(r.Context(), p.OwnerID, r.PathValue("project"), body, *plan, proof, p.Token, p.Refresh)
-		if err != nil {
-			return err
-		}
-		raw, err := json.Marshal(map[string]any{"items": out})
-		if err != nil {
-			return err
-		}
-		raw, err = contracts.Project("GalgameTranscriptionTaskListOut", raw)
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, json.RawMessage(raw))
-		return nil
+		raw, err := projectResponse("GalgameTranscriptionTaskListOut", map[string]any{"items": out}, err)
+		return projecthttp.WriteEdit(w, r, p, raw, err)
 	}))
 	mux.HandleFunc("GET "+base+"/settings", handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, false)
@@ -107,11 +95,7 @@ func (a Projects) installASRSettings(mux *http.ServeMux) {
 			return err
 		}
 		out, err := a.Store.ASRSettings(r.Context(), p.OwnerID, r.PathValue("project"), a.modelReady(p.Token))
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, out)
-		return nil
+		return projecthttp.WriteRead(w, r, p, out, err)
 	}))
 	mux.HandleFunc("PATCH "+base+"/settings", handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, true)
@@ -123,11 +107,7 @@ func (a Projects) installASRSettings(mux *http.ServeMux) {
 			return err
 		}
 		out, err := a.Store.PatchASRSettings(r.Context(), p.OwnerID, r.PathValue("project"), body, a.modelReady(p.Token), p.Refresh)
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, out)
-		return nil
+		return projecthttp.WriteEdit(w, r, p, out, err)
 	}))
 	mux.HandleFunc("GET "+base+"/transcriptions", handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, false)
@@ -135,18 +115,7 @@ func (a Projects) installASRSettings(mux *http.ServeMux) {
 			return err
 		}
 		out, err := a.Store.ASRHistory(r.Context(), p.OwnerID, r.PathValue("project"))
-		if err != nil {
-			return err
-		}
-		raw, err := json.Marshal(map[string]any{"items": out})
-		if err != nil {
-			return err
-		}
-		raw, err = contracts.Project("GalgameTranscriptionTaskListOut", raw)
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, json.RawMessage(raw))
-		return nil
+		raw, err := projectResponse("GalgameTranscriptionTaskListOut", map[string]any{"items": out}, err)
+		return projecthttp.WriteRead(w, r, p, raw, err)
 	}))
 }

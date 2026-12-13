@@ -3,6 +3,7 @@ package storage
 import (
 	"context"
 	"database/sql"
+
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/assets"
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/mediatools"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
@@ -49,26 +50,15 @@ func (s *Store) ScanMetadata(ctx context.Context, owner, id string, tools mediat
 		if _, err := project(ctx, tx, owner, id); err != nil {
 			return err
 		}
+		stamp := now()
 		for _, row := range rows {
-			var existing string
-			err := tx.QueryRowContext(ctx, "SELECT project_id FROM galgame_asset_metadata WHERE asset_id=?", row.ID).Scan(&existing)
-			if err != nil && err != sql.ErrNoRows {
+			if _, err := projectMetadataExists(ctx, tx, id, row.ID); err != nil {
 				return err
 			}
-			if err == nil && existing != id {
-				return fault.New(409, "asset_metadata_scope", "素材元数据不属于当前项目")
-			}
-			if row.Inspection == nil {
-				continue
-			}
-			view := catalogAsset(assets.Asset{OriginalFilename: row.OriginalFilename, DisplayName: row.DisplayName, Kind: row.Kind})
-			status := "ready"
-			if row.Kind == "audio" {
-				status = "pending"
-			}
-			_, err = tx.ExecContext(ctx, "INSERT INTO galgame_asset_metadata(asset_id,project_id,category,virtual_path,packaging_policy,checksum_sha256,width,height,duration_ms,transcript_status,transcript_revision,transcript_segments,updated_at) VALUES(?,?,?,?,'auto',?,?,?,?,?,0,'[]',?) ON CONFLICT(asset_id) DO UPDATE SET checksum_sha256=excluded.checksum_sha256,width=excluded.width,height=excluded.height,duration_ms=excluded.duration_ms,updated_at=excluded.updated_at", row.ID, id, view.Category, view.Path, row.Inspection.SHA, row.Inspection.Width, row.Inspection.Height, row.Inspection.Duration, status, now())
-			if err != nil {
-				return err
+			if row.Inspection != nil {
+				if err := saveInspection(ctx, tx, id, row, stamp, nil); err != nil {
+					return err
+				}
 			}
 		}
 		metadata, err := readCatalogMetadata(ctx, tx, id)
@@ -80,7 +70,7 @@ func (s *Store) ScanMetadata(ctx context.Context, owner, id string, tools mediat
 			m, ok := metadata[row.ID]
 			out = append(out, overlayCatalog(original, m, ok))
 		}
-		return nil
+		return authorize(ctx)
 	})
 	if err != nil {
 		return nil, err

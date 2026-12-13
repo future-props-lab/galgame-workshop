@@ -104,15 +104,8 @@ func (j *Jobs) Admit(ctx context.Context, owner, id, project, binding string, pa
 
 func (j *Jobs) Claim(ctx context.Context, job LocalJob) (LocalJob, error) {
 	result, err := j.db.ExecContext(ctx, "UPDATE galgame_export_jobs SET status='running',phase='rendering' WHERE owner_user_id=? AND id=? AND request_path=? AND fingerprint=? AND status='queued' AND released=0", job.Owner, job.ID, nativeRenderPath+job.ID, job.Binding)
-	if err != nil {
+	if err := sqlite.RequireOne(result, err, fault.New(409, "render_job_already_claimed", "本地渲染任务已被领取，未重复启动")); err != nil {
 		return job, err
-	}
-	count, err := result.RowsAffected()
-	if err != nil {
-		return job, err
-	}
-	if count != 1 {
-		return job, fault.New(409, "render_job_already_claimed", "本地渲染任务已被领取，未重复启动")
 	}
 	return j.Get(ctx, job.Owner, job.ID)
 }

@@ -46,16 +46,6 @@ type AssetOverview struct {
 
 var roleCategory = map[string]string{"characterPortrait": "character", "sceneLayer": "scene", "dialogueAvatar": "character", "characterOverlay": "character", "storyCg": "cg", "backgroundMusic": "bgm", "ambientSound": "ambient", "soundEffect": "sfx", "voiceSample": "voice", "voiceLine": "voice", "timelineMaster": "voice", "video": "video"}
 
-func overlayCatalog(a assets.Asset, m CatalogAsset, exists bool) CatalogAsset {
-	view := catalogAsset(a)
-	if !exists {
-		return view
-	}
-	view.Category, view.Path, view.Policy, view.SHA = m.Category, m.Path, m.Policy, m.SHA
-	view.Width, view.Height, view.Duration = m.Width, m.Height, m.Duration
-	view.Transcript, view.Language, view.TranscriptStatus, view.TranscriptSource, view.TranscriptRevision, view.Segments = m.Transcript, m.Language, m.TranscriptStatus, m.TranscriptSource, m.TranscriptRevision, m.Segments
-	return view
-}
 func meaningful(refs []document.Object) []document.Object {
 	out := []document.Object{}
 	for _, r := range refs {

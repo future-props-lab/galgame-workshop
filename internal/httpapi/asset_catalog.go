@@ -1,15 +1,12 @@
 package httpapi
 
 import (
-	"encoding/json"
 	"net/http"
 	"unicode/utf8"
 
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/projecthttp"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
-	"github.com/future-props-lab/fpl-core/packages/go/toolkit/jsonio"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/textutil"
-	"github.com/future-props-lab/galgame-workshop/internal/contracts"
 )
 
 func (a Projects) installAssetCatalog(mux *http.ServeMux) {
@@ -39,19 +36,8 @@ func (a Projects) installAssetCatalog(mux *http.ServeMux) {
 			return err
 		}
 		out, err := a.Store.ScanMetadata(r.Context(), p.OwnerID, r.PathValue("project"), a.Tools, p.Refresh)
-		if err != nil {
-			return err
-		}
-		raw, err := json.Marshal(map[string]any{"items": out})
-		if err != nil {
-			return err
-		}
-		raw, err = contracts.Project("GalgameProjectAssetListOut", raw)
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, json.RawMessage(raw))
-		return nil
+		raw, err := projectResponse("GalgameProjectAssetListOut", map[string]any{"items": out}, err)
+		return projecthttp.WriteEdit(w, r, p, raw, err)
 	}))
 	mux.HandleFunc("GET "+base+"/overview", handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, false)
@@ -59,19 +45,8 @@ func (a Projects) installAssetCatalog(mux *http.ServeMux) {
 			return err
 		}
 		out, err := a.Store.Overview(r.Context(), p.OwnerID, r.PathValue("project"))
-		if err != nil {
-			return err
-		}
-		raw, err := json.Marshal(out)
-		if err != nil {
-			return err
-		}
-		raw, err = contracts.Project("GalgameAssetOverviewOut", raw)
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, json.RawMessage(raw))
-		return nil
+		raw, err := projectResponse("GalgameAssetOverviewOut", out, err)
+		return projecthttp.WriteRead(w, r, p, raw, err)
 	}))
 	mux.HandleFunc("GET "+base, handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, false)
@@ -82,19 +57,8 @@ func (a Projects) installAssetCatalog(mux *http.ServeMux) {
 			return fault.New(422, "validation_error", "素材查询不能超过 255 个字符")
 		}
 		out, err := a.Store.Catalog(r.Context(), p.OwnerID, r.PathValue("project"), textutil.Trim(r.URL.Query().Get("query")))
-		if err != nil {
-			return err
-		}
-		raw, err := json.Marshal(map[string]any{"items": out})
-		if err != nil {
-			return err
-		}
-		raw, err = contracts.Project("GalgameProjectAssetListOut", raw)
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, json.RawMessage(raw))
-		return nil
+		raw, err := projectResponse("GalgameProjectAssetListOut", map[string]any{"items": out}, err)
+		return projecthttp.WriteRead(w, r, p, raw, err)
 	}))
 	mux.HandleFunc("POST "+base+"/import-preview", handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, false)
@@ -109,10 +73,6 @@ func (a Projects) installAssetCatalog(mux *http.ServeMux) {
 			return err
 		}
 		out, err := a.Store.ImportPreview(r.Context(), p.OwnerID, r.PathValue("project"), body.Category, body.Names)
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, map[string]any{"items": out})
-		return nil
+		return projecthttp.WriteRead(w, r, p, map[string]any{"items": out}, err)
 	}))
 }
