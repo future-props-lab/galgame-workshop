@@ -216,95 +216,53 @@ export function AudioInspectorFields({
             />
             <i aria-hidden />
           </label>
-          <label className="galgame-audio-control-row">
-            <span>淡入时长</span>
-            <div>
-              <input
-                aria-label="淡入时间"
-                className="galgame-audio-number"
-                type="number"
-                min="0"
-                max="10000"
-                step="100"
-                value={block.fadeMs}
-                onChange={(event) =>
-                  patch((current) =>
-                    current.type === "audio"
-                      ? {
-                          ...current,
-                          fadeMs: Math.min(
-                            10000,
-                            Math.max(0, Number(event.target.value)),
-                          ),
-                        }
-                      : current,
-                  )
-                }
-              />
-              <em>ms</em>
-              <input
-                aria-label="淡入时间滑杆"
-                type="range"
-                min="0"
-                max="10000"
-                step="100"
-                value={block.fadeMs}
-                onChange={(event) =>
-                  patch((current) =>
-                    current.type === "audio"
-                      ? { ...current, fadeMs: Number(event.target.value) }
-                      : current,
-                  )
-                }
-              />
-            </div>
-          </label>
         </>
-      ) : (
-        <label className="galgame-audio-control-row">
-          <span>淡出时长</span>
-          <div>
-            <input
-              aria-label="淡出时间"
-              className="galgame-audio-number"
-              type="number"
-              min="0"
-              max="10000"
-              step="100"
-              value={block.fadeMs}
-              onChange={(event) =>
-                patch((current) =>
-                  current.type === "audio"
-                    ? {
-                        ...current,
-                        fadeMs: Math.min(
-                          10000,
-                          Math.max(0, Number(event.target.value)),
-                        ),
-                      }
-                    : current,
-                )
-              }
-            />
-            <em>ms</em>
-            <input
-              aria-label="淡出时间滑杆"
-              type="range"
-              min="0"
-              max="10000"
-              step="100"
-              value={block.fadeMs}
-              onChange={(event) =>
-                patch((current) =>
-                  current.type === "audio"
-                    ? { ...current, fadeMs: Number(event.target.value) }
-                    : current,
-                )
-              }
-            />
-          </div>
-        </label>
-      )}
+      ) : null}
+      <label className="galgame-audio-control-row">
+        <span>{block.action === "play" ? "淡入时长" : "淡出时长"}</span>
+        <div>
+          <input
+            aria-label={block.action === "play" ? "淡入时间" : "淡出时间"}
+            className="galgame-audio-number"
+            type="number"
+            min="0"
+            max="10000"
+            step="100"
+            value={block.fadeMs}
+            onChange={(event) =>
+              patch((current) =>
+                current.type === "audio"
+                  ? {
+                      ...current,
+                      fadeMs: Math.min(
+                        10000,
+                        Math.max(0, Number(event.target.value)),
+                      ),
+                    }
+                  : current,
+              )
+            }
+          />
+          <em>ms</em>
+          <input
+            aria-label={
+              block.action === "play" ? "淡入时间滑杆" : "淡出时间滑杆"
+            }
+            type="range"
+            min="0"
+            max="10000"
+            step="100"
+            value={block.fadeMs}
+            onChange={(event) =>
+              patch((current) =>
+                current.type === "audio"
+                  ? { ...current, fadeMs: Number(event.target.value) }
+                  : current,
+              )
+            }
+          />
+        </div>
+      </label>
     </div>
   );
 }
