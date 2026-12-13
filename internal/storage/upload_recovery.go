@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
+	"github.com/future-props-lab/fpl-core/packages/go/toolkit/sqlite"
 )
 
 // The input stream is gone. Reconcile independently of a canceled request.
@@ -70,21 +71,7 @@ func (s *Store) resumeProjectUploads(ctx context.Context, owner, projectID strin
 // request acquires the business gate. Such files must not be renamed or scanned
 // until their reserved category/path is projected exactly once.
 func (s *Store) unsettledOriginals(ctx context.Context, owner, projectID string) (map[string]bool, error) {
-	rows, err := s.db.QueryContext(ctx, "SELECT id FROM galgame_upload_intakes WHERE owner_user_id=? AND project_id=? AND state='pending'", owner, projectID)
-	if err != nil {
-		return nil, err
-	}
-	keys := []string{}
-	for rows.Next() {
-		var id string
-		if err := rows.Scan(&id); err != nil {
-			rows.Close()
-			return nil, err
-		}
-		keys = append(keys, id)
-	}
-	err = rows.Err()
-	rows.Close()
+	keys, err := sqlite.Strings(ctx, s.db, "SELECT id FROM galgame_upload_intakes WHERE owner_user_id=? AND project_id=? AND state='pending'", owner, projectID)
 	if err != nil {
 		return nil, err
 	}
@@ -112,21 +99,7 @@ func (s *Store) unsettledOriginals(ctx context.Context, owner, projectID string)
 }
 
 func (s *Store) resumeUploads(ctx context.Context, exclusive bool, scope string, args ...any) error {
-	rows, err := s.db.QueryContext(ctx, "SELECT owner_user_id,id FROM galgame_upload_intakes WHERE state='pending'"+scope, args...)
-	if err != nil {
-		return err
-	}
-	keys := [][2]string{}
-	for rows.Next() {
-		var key [2]string
-		if err := rows.Scan(&key[0], &key[1]); err != nil {
-			rows.Close()
-			return err
-		}
-		keys = append(keys, key)
-	}
-	err = rows.Err()
-	rows.Close()
+	keys, err := sqlite.StringPairs(ctx, s.db, "SELECT owner_user_id,id FROM galgame_upload_intakes WHERE state='pending'"+scope, args...)
 	if err != nil {
 		return err
 	}

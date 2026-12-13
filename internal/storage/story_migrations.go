@@ -74,21 +74,7 @@ func (s *Store) MigrationStatus(ctx context.Context, owner string) (MigrationSta
 	return status, err
 }
 func verifyMigrationProjection(ctx context.Context, q query, project string, doc document.Document) error {
-	rows, err := q.QueryContext(ctx, "SELECT asset_id FROM galgame_project_asset_references WHERE project_id=? ORDER BY asset_id", project)
-	if err != nil {
-		return err
-	}
-	ids := []string{}
-	for rows.Next() {
-		var id string
-		if err := rows.Scan(&id); err != nil {
-			rows.Close()
-			return err
-		}
-		ids = append(ids, id)
-	}
-	err = rows.Err()
-	rows.Close()
+	ids, err := sqlite.Strings(ctx, q, "SELECT asset_id FROM galgame_project_asset_references WHERE project_id=? ORDER BY asset_id", project)
 	if err != nil {
 		return err
 	}

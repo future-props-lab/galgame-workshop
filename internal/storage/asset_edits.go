@@ -35,21 +35,7 @@ func (s *Store) settleFileChanges(ctx context.Context, owner, projectID, assetID
 		where = " AND json_extract(\"change\",'$.resource_id')=?"
 		args = append(args, assetID)
 	}
-	rows, err := s.db.QueryContext(ctx, "SELECT request_id FROM galgame_story_reference_mutations WHERE owner_user_id=? AND state='commit' AND json_extract(\"change\",'$.resource_kind') IN ('file-name','file-removal') AND json_extract(\"change\",'$.galgame_file_mutation.project_id')=?"+where+" ORDER BY created_at", args...)
-	if err != nil {
-		return err
-	}
-	keys := []string{}
-	for rows.Next() {
-		var id string
-		if err := rows.Scan(&id); err != nil {
-			rows.Close()
-			return err
-		}
-		keys = append(keys, id)
-	}
-	err = rows.Err()
-	rows.Close()
+	keys, err := sqlite.Strings(ctx, s.db, "SELECT request_id FROM galgame_story_reference_mutations WHERE owner_user_id=? AND state='commit' AND json_extract(\"change\",'$.resource_kind') IN ('file-name','file-removal') AND json_extract(\"change\",'$.galgame_file_mutation.project_id')=?"+where+" ORDER BY created_at", args...)
 	if err != nil {
 		return err
 	}

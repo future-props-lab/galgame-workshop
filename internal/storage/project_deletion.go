@@ -57,21 +57,7 @@ func requireProjectIdle(ctx context.Context, q query, id string) error {
 }
 
 func (s *Store) settleProjectStory(ctx context.Context, owner, id string) error {
-	rows, err := s.db.QueryContext(ctx, "SELECT request_id FROM galgame_story_reference_mutations WHERE owner_user_id=? AND state='commit' AND json_extract(\"change\",'$.resource_kind')='story' AND json_extract(\"change\",'$.resource_id')=? ORDER BY created_at", owner, id)
-	if err != nil {
-		return err
-	}
-	keys := []string{}
-	for rows.Next() {
-		var key string
-		if err := rows.Scan(&key); err != nil {
-			rows.Close()
-			return err
-		}
-		keys = append(keys, key)
-	}
-	err = rows.Err()
-	rows.Close()
+	keys, err := sqlite.Strings(ctx, s.db, "SELECT request_id FROM galgame_story_reference_mutations WHERE owner_user_id=? AND state='commit' AND json_extract(\"change\",'$.resource_kind')='story' AND json_extract(\"change\",'$.resource_id')=? ORDER BY created_at", owner, id)
 	if err != nil {
 		return err
 	}
