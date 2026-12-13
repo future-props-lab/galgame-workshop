@@ -10,6 +10,10 @@ import {
   ChapterCast,
   FragmentOverviewInspector,
 } from "@features/galgame-workshop/editor/EditorShared";
+import { CharacterListPanel } from "@features/galgame-workshop/editor/CharacterListPanel";
+import { CharacterReferencePanel } from "@features/galgame-workshop/editor/CharacterReferencePanel";
+import type { CharacterWorkspaceViewModel } from "@features/galgame-workshop/editor/characterWorkspaceViewModel";
+import { referencesForCharacter } from "@features/galgame-workshop/editor/characters/model";
 import { Field } from "@features/galgame-workshop/editor/InspectorFieldControls";
 
 vi.mock("@features/galgame-workshop/editor/StoryAssetImage", () => ({
@@ -90,6 +94,88 @@ const story: GalgameStoryProject = {
     status: "ready",
   })),
 };
+
+it("counts each matching block once and keeps the selected character's references in story order", () => {
+  const document: GalgameStoryProject = {
+    ...story,
+    chapters: [
+      {
+        ...chapter,
+        fragments: [
+          chapter.fragments![0],
+          {
+            id: "stage",
+            title: "舞台",
+            blocks: [
+              {
+                type: "showCharacter",
+                id: "enter",
+                characterId: "hero",
+                distance: "near",
+                expressionId: "normal",
+              },
+              {
+                type: "dialogue",
+                id: "both",
+                characterId: "guest",
+                speakerIds: ["guest", "hero", "hero"],
+                text: "一起",
+              },
+              {
+                type: "setStageCast",
+                id: "cast",
+                members: [
+                  { characterId: "guest", distance: "far" },
+                  {
+                    characterId: "hero",
+                    distance: "near",
+                    expressionId: "normal",
+                  },
+                  { characterId: "hero", distance: "medium" },
+                ],
+              },
+              {
+                type: "removeCharacter",
+                id: "exit",
+                characterId: "hero",
+                all: false,
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  };
+  const references = referencesForCharacter(document, hero.id);
+  expect(
+    references.map((r) => [r.blockId, r.blockIndex, r.expressionId]),
+  ).toEqual([
+    ["line", 1, undefined],
+    ["again", 2, undefined],
+    ["enter", 0, "normal"],
+    ["both", 1, undefined],
+    ["cast", 2, "normal"],
+    ["exit", 3, undefined],
+  ]);
+  const model = {
+    document,
+    characters: document.characters,
+    filtered: document.characters,
+    selectedCharacter: hero,
+    references,
+    referenceTab: "references",
+    fragmentCount: 2,
+  } as CharacterWorkspaceViewModel;
+  const list = render(<CharacterListPanel model={model} />);
+  const cards = list.querySelectorAll(
+    '[aria-roledescription="可排序角色卡片"]',
+  );
+  expect(cards[0].textContent).toContain("6 处引用");
+  expect(cards[1].textContent).toContain("3 处引用");
+  const panel = render(<CharacterReferencePanel model={model} />);
+  expect(panel.textContent).toContain("序幕 · Block 2 · Dialogue");
+  expect(panel.textContent).toContain("舞台 · Block 3 · 舞台构图");
+});
 
 it("shows the default skin and only the first three distinct chapter characters", () => {
   const root = render(<ChapterCast document={story} chapter={chapter} />);

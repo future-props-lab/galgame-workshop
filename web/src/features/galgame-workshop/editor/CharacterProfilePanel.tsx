@@ -2,7 +2,7 @@ import { Check, Plus, RotateCcw, Trash2, UserRound } from "lucide-react";
 import { stableId } from "@features/galgame-workshop/editor/model";
 import { CustomColorPicker, CustomSelect } from "@fpl/controls";
 import type { CharacterWorkspaceViewModel } from "@features/galgame-workshop/editor/characterWorkspaceViewModel";
-import { CHARACTER_PALETTE } from "@features/galgame-workshop/editor/characterWorkspacePresentation";
+import { CHARACTER_PALETTE } from "@features/galgame-workshop/editor/characters/model";
 export function CharacterProfilePanel({
   model,
 }: {

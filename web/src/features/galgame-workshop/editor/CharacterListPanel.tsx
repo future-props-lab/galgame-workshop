@@ -15,7 +15,7 @@ import type { CharacterWorkspaceViewModel } from "@features/galgame-workshop/edi
 import {
   CHARACTER_PALETTE,
   referencesForCharacter,
-} from "@features/galgame-workshop/editor/characterWorkspacePresentation";
+} from "@features/galgame-workshop/editor/characters/model";
 export function CharacterListPanel({
   model,
 }: {
