@@ -1,5 +1,5 @@
 import { LibraryBrowser } from "@shared/ui/LibraryAttachmentPicker";
-import { uploadGalgameProjectAsset } from "@features/galgame-workshop/api";
+import { useStoryFileSelection } from "./useStoryFileSelection";
 import { Upload, X } from "lucide-react";
 export type StoryAudioPickerSource = "project" | "library";
 
@@ -11,6 +11,8 @@ export function StoryAudioPicker({
   onSource,
   onChoose,
   onUpload,
+  uploadError,
+  uploading,
   onClose,
 }: {
   projectId: string;
@@ -20,8 +22,13 @@ export function StoryAudioPicker({
   onSource: (source: StoryAudioPickerSource) => void;
   onChoose: (fileId: string, name: string) => void;
   onUpload: () => void;
+  uploadError?: string;
+  uploading?: boolean;
   onClose: () => void;
 }) {
+  const select = useStoryFileSelection(projectId, (choices) => {
+    onChoose(choices[0].fileId, choices[0].name);
+  });
   return (
     <div className="galgame-asset-picker-backdrop" role="presentation">
       <section
@@ -38,7 +45,7 @@ export function StoryAudioPicker({
         <header>
           <strong>{title}</strong>
           <div>
-            <button type="button" onClick={onUpload}>
+            <button type="button" disabled={uploading} onClick={onUpload}>
               <Upload size={15} />
               上传声音
             </button>
@@ -47,26 +54,13 @@ export function StoryAudioPicker({
             </button>
           </div>
         </header>
+        {uploadError && <p role="alert">{uploadError}</p>}
         <LibraryBrowser
           picker
           projectId={projectId}
           accept="audio/*"
           initialSource={source === "project" ? "project" : "library"}
-          onSelect={async (items, signal, readFile) => {
-            const item = items[0];
-            if (!item) return;
-            signal.throwIfAborted();
-            if (
-              item.source === "core" ||
-              (item.source === "project" && item.projectId !== projectId)
-            ) {
-              const file = await readFile(item);
-              signal.throwIfAborted();
-              const asset = await uploadGalgameProjectAsset(projectId, file);
-              signal.throwIfAborted();
-              onChoose(asset.id, asset.display_name);
-            } else onChoose(item.id, item.name);
-          }}
+          onSelect={select}
         />
       </section>
     </div>

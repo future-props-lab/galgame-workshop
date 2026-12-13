@@ -570,6 +570,9 @@ export function SoundWorkspaceView({
 
       {pickerOpen ? (
         <StoryAudioPicker
+          key={pendingRole}
+          uploading={upload.isPending}
+          uploadError={upload.error}
           projectId={projectId}
           title={`添加${AUDIO_ROLE_LABELS[pendingRole]}`}
           source={pickerSource}

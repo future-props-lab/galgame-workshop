@@ -7,6 +7,8 @@ import {
   UserRound,
   Volume2,
 } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { assetOverviewQuery } from "./assets/assetOverviewQuery";
 import { type GalgameStoryProject } from "@features/galgame-workshop/api";
 import { AssetOverviewWorkspace } from "@features/galgame-workshop/editor/AssetOverviewWorkspace";
 import { CharacterWorkspace } from "@features/galgame-workshop/editor/CharacterWorkspace";
@@ -74,13 +76,19 @@ export function AssetCenter({
   ) => void;
   storyRevision: number;
 }) {
+  // Observe the existing catalog without requesting it on every asset tab.
+  const catalog = useQuery({
+    ...assetOverviewQuery(projectId),
+    enabled: false,
+    select: (overview) => overview.items.length,
+  });
   const locate = (fragmentId: string, blockId: string) =>
     onLocate(undefined, fragmentId, blockId);
   const sectionCount = (sectionId: AssetSection) => {
     if (sectionId === "characters") return document.characters?.length ?? 0;
     if (sectionId === "scenes")
       return (document.scenes?.length ?? 0) + (document.cgs?.length ?? 0);
-    if (sectionId === "overview") return document.assets?.length ?? 0;
+    if (sectionId === "overview") return catalog.data;
     if (sectionId === "video")
       return (document.assets ?? []).filter((asset) => asset.type === "video")
         .length;
@@ -106,6 +114,7 @@ export function AssetCenter({
             <small>{group}</small>
             {SECTIONS.filter((item) => item.group === group).map((item) => {
               const Icon = item.icon;
+              const count = sectionCount(item.id);
               return (
                 <button
                   key={item.id}
@@ -115,7 +124,7 @@ export function AssetCenter({
                   onClick={() => onSection(item.id)}
                 >
                   <Icon aria-hidden /> <span>{item.label}</span>
-                  <em>{sectionCount(item.id)}</em>
+                  {count !== undefined && <em>{count}</em>}
                 </button>
               );
             })}
@@ -125,6 +134,7 @@ export function AssetCenter({
       <main>
         {section === "overview" ? (
           <AssetOverviewWorkspace
+            key={projectId}
             projectId={projectId}
             document={document}
             onNotice={onNotice}

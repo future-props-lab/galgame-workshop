@@ -54,6 +54,7 @@ export function VisualWorkspaceView({
     picker,
     setPicker,
     pickerTarget,
+    pickerKey,
     setPickerTarget,
     stageMode,
     setStageMode,
@@ -669,6 +670,9 @@ export function VisualWorkspaceView({
 
       {picker && pickerTarget ? (
         <StoryImagePicker
+          key={pickerKey}
+          uploading={upload.isPending}
+          uploadError={upload.error}
           projectId={projectId}
           state={picker}
           usedFileIds={usedFileIds}

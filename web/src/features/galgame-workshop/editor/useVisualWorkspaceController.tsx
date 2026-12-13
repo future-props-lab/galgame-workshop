@@ -1,6 +1,6 @@
+import { useStoryUpload } from "@features/galgame-workshop/editor/useStoryUpload";
 import { useTransferProgress } from "@fpl/transfer/react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   uploadGalgameProjectAsset,
   type GalgameStoryCg,
@@ -20,7 +20,6 @@ import {
   type VisualSelection,
 } from "@features/galgame-workshop/editor/visuals/model";
 import { useVisualStageInteractions } from "@features/galgame-workshop/editor/visuals/useVisualStageInteractions";
-import { invalidateGalgameAssetQueries } from "@features/galgame-workshop/queryKeys";
 
 export function useVisualWorkspaceController({
   projectId,
@@ -46,7 +45,6 @@ export function useVisualWorkspaceController({
   const { run: runTransfer, progress: activeTransferProgress } =
     useTransferProgress();
 
-  const client = useQueryClient();
   const fileInput = useRef<HTMLInputElement>(null);
   const draggedItem = useRef<VisualSelection | undefined>(undefined);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -314,24 +312,27 @@ export function useVisualWorkspaceController({
     };
   };
 
-  const captureBinding = () => ({
-    target: pickerTarget,
-    sceneId: selectedScene?.id,
-    layerId: selectedLayer?.id,
-    cgId: selectedCg?.id,
-    variantId: selectedVariant?.id,
-  });
-  const bindFile = (fileId: string, filename: string, binding = captureBinding()) => {
-    const pickerTarget = binding.target;
+  // Copies from the library and direct uploads must retire together if a
+  // layer or variant keeps its ID but another edit has changed its image.
+  const pickerKey = JSON.stringify([
+    pickerTarget?.kind,
+    pickerTarget?.mode,
+    selectedScene?.id,
+    selectedLayer?.id,
+    selectedLayer?.assetId,
+    selectedCg?.id,
+    selectedVariant?.id,
+    selectedVariant?.assetId,
+  ]);
+  const bindFile = (fileId: string, filename: string) => {
     if (!pickerTarget) return;
-    const selectedScene = scenes.find(scene => scene.id === binding.sceneId);
-    const selectedCg = cgs.find(cg => cg.id === binding.cgId);
-    const layers = selectedScene?.layers ?? [];
-    const variants = selectedCg?.variants ?? [];
-    const selectedLayer = layers.find(layer => layer.id === binding.layerId);
-    const selectedVariant = variants.find(variant => variant.id === binding.variantId);
-    if ((pickerTarget.kind === "scene-layer" && (!selectedScene || (pickerTarget.mode === "replace" && !selectedLayer))) ||
-        (pickerTarget.kind === "cg-variant" && (!selectedCg || (pickerTarget.mode === "replace" && !selectedVariant)))) {
+    if (
+      (pickerTarget.kind === "scene-layer" &&
+        (!selectedScene ||
+          (pickerTarget.mode === "replace" && !selectedLayer))) ||
+      (pickerTarget.kind === "cg-variant" &&
+        (!selectedCg || (pickerTarget.mode === "replace" && !selectedVariant)))
+    ) {
       onNotice("上传目标已删除，图片已保留在项目素材中。");
       return;
     }
@@ -423,8 +424,7 @@ export function useVisualWorkspaceController({
     setPickerTarget(undefined);
   };
 
-  const upload = useMutation({
-    onMutate: () => captureBinding(),
+  const upload = useStoryUpload(projectId, [pickerTarget, pickerKey], {
     mutationFn: ({ file, target }: { file: File; target: PickerTarget }) =>
       runTransfer((onProgress) =>
         uploadGalgameProjectAsset(
@@ -434,11 +434,10 @@ export function useVisualWorkspaceController({
           { onProgress },
         ),
       ),
-    onSuccess: (asset, _input, binding) => {
-      bindFile(asset.id, asset.display_name, binding);
-      void invalidateGalgameAssetQueries(client, projectId);
+    onSuccess: (asset) => {
+      bindFile(asset.id, asset.display_name);
     },
-    onError: () => onNotice("图片上传失败，请检查格式和文件大小。"),
+    onError: onNotice,
   });
 
   const openPicker = (
@@ -729,6 +728,7 @@ export function useVisualWorkspaceController({
     picker,
     setPicker,
     pickerTarget,
+    pickerKey,
     setPickerTarget,
     stageMode,
     setStageMode,

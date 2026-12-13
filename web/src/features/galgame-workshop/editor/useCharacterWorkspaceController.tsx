@@ -535,6 +535,7 @@ export function useCharacterWorkspaceController({
     setSelectedCharacterId,
     setSelectedExpressionId,
     setSelectedExpressionIds,
+    voicePickerOpen,
     setVoicePickerOpen,
     setUploadError,
     appendSequenceFiles,

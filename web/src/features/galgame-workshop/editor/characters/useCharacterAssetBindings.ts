@@ -1,5 +1,5 @@
+import { useStoryUpload } from "@features/galgame-workshop/editor/useStoryUpload";
 import { useTransferProgress } from "@fpl/transfer/react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   batchUploadGalgameProjectAssets,
   uploadGalgameProjectAsset,
@@ -14,7 +14,6 @@ import {
 } from "@features/galgame-workshop/editor/characters/model";
 import { stableId } from "@features/galgame-workshop/editor/model";
 import type { StoryImagePickerState } from "@features/galgame-workshop/editor/StoryImagePicker";
-import { invalidateGalgameAssetQueries } from "@features/galgame-workshop/queryKeys";
 
 export function useCharacterAssetBindings({
   projectId,
@@ -28,6 +27,7 @@ export function useCharacterAssetBindings({
   setSelectedCharacterId,
   setSelectedExpressionId,
   setSelectedExpressionIds,
+  voicePickerOpen,
   setVoicePickerOpen,
   setUploadError,
   appendSequenceFiles,
@@ -45,6 +45,7 @@ export function useCharacterAssetBindings({
   setSelectedCharacterId: (id: string | undefined) => void;
   setSelectedExpressionId: (id: string | undefined) => void;
   setSelectedExpressionIds: (ids: Set<string>) => void;
+  voicePickerOpen: boolean;
   setVoicePickerOpen: (open: boolean) => void;
   setUploadError: (message: string) => void;
   appendSequenceFiles: (files: Array<{ fileId: string; name: string }>) => void;
@@ -53,8 +54,6 @@ export function useCharacterAssetBindings({
 }) {
   const { run: runTransfer, progress: activeTransferProgress } =
     useTransferProgress();
-
-  const client = useQueryClient();
 
   const bindFile = (fileId: string, name: string) => {
     if (!selectedCharacter || !picker) return;
@@ -104,141 +103,159 @@ export function useCharacterAssetBindings({
     setPicker(undefined);
   };
 
-  const upload = useMutation({
-    mutationFn: (file: File) =>
-      runTransfer((onProgress) =>
-        uploadGalgameProjectAsset(projectId, file, "character", { onProgress }),
-      ),
-    onSuccess: (asset) => {
-      setUploadError("");
-      void invalidateGalgameAssetQueries(client, projectId);
-      bindFile(asset.id, asset.display_name);
+  const upload = useStoryUpload(
+    projectId,
+    [
+      selectedCharacter?.id,
+      selectedExpression?.id,
+      selectedExpression?.assetId,
+      picker,
+    ],
+    {
+      mutationFn: (file: File) =>
+        runTransfer((onProgress) =>
+          uploadGalgameProjectAsset(projectId, file, "character", {
+            onProgress,
+          }),
+        ),
+      onSuccess: (asset) => {
+        setUploadError("");
+        bindFile(asset.id, asset.display_name);
+      },
+      onError: setUploadError,
     },
-    onError: (caught) =>
-      setUploadError(caught instanceof Error ? caught.message : "立绘上传失败"),
-  });
+  );
 
-  const batchUpload = useMutation({
-    mutationFn: (files: File[]) =>
-      runTransfer((onProgress) =>
-        batchUploadGalgameProjectAssets(projectId, files, "character", {
-          onProgress,
-        }),
-      ),
-    onSuccess: (result) => {
-      const nextCharacters = characters.map((character) => ({
-        ...character,
-        expressions: [...(character.expressions ?? [])],
-      }));
-      const nextAssets = [...(document.assets ?? [])];
-      let lastCharacterId = selectedCharacter?.id;
-      let lastExpressionId: string | undefined;
-      result.items.forEach((file, index) => {
-        const finalName =
-          result.importItems[index]?.finalName ?? file.display_name;
-        const stem = displayLabel(finalName, `表情 ${index + 1}`);
-        const separator = stem.lastIndexOf("_");
-        const inferredCharacter =
-          separator > 0
-            ? stem.slice(0, separator).trim()
-            : selectedCharacter?.name || stem;
-        const inferredExpression =
-          separator > 0 ? stem.slice(separator + 1).trim() || "默认" : stem;
-        let character = nextCharacters.find(
-          (item) => item.name === inferredCharacter,
-        );
-        if (!character) {
-          character = {
-            id: stableId(),
-            name: inferredCharacter,
-            description: "",
-            themeColor:
-              CHARACTER_PALETTE[
-                nextCharacters.length % CHARACTER_PALETTE.length
-              ],
-            expressions: [],
-            defaultExpressionId: null,
-            attributes: Object.fromEntries(
-              (document.characterAttributeTemplates ?? []).map((attribute) => [
-                attribute.id,
-                attribute.defaultValue,
-              ]),
-            ),
-          };
-          nextCharacters.push(character);
-        }
-        const storyAssetId = stableId();
-        const expressionId = stableId();
-        nextAssets.push({
-          id: storyAssetId,
-          type: "image",
-          role: "characterPortrait",
-          fileId: file.id,
-          status: "ready",
+  const batchUpload = useStoryUpload(
+    projectId,
+    [selectedCharacter?.id, picker],
+    {
+      mutationFn: (files: File[]) =>
+        runTransfer((onProgress) =>
+          batchUploadGalgameProjectAssets(projectId, files, "character", {
+            onProgress,
+          }),
+        ),
+      onSuccess: (result) => {
+        const nextCharacters = characters.map((character) => ({
+          ...character,
+          expressions: [...(character.expressions ?? [])],
+        }));
+        const nextAssets = [...(document.assets ?? [])];
+        let lastCharacterId = selectedCharacter?.id;
+        let lastExpressionId: string | undefined;
+        result.items.forEach((file, index) => {
+          const finalName =
+            result.importItems[index]?.finalName ?? file.display_name;
+          const stem = displayLabel(finalName, `表情 ${index + 1}`);
+          const separator = stem.lastIndexOf("_");
+          const inferredCharacter =
+            separator > 0
+              ? stem.slice(0, separator).trim()
+              : selectedCharacter?.name || stem;
+          const inferredExpression =
+            separator > 0 ? stem.slice(separator + 1).trim() || "默认" : stem;
+          let character = nextCharacters.find(
+            (item) => item.name === inferredCharacter,
+          );
+          if (!character) {
+            character = {
+              id: stableId(),
+              name: inferredCharacter,
+              description: "",
+              themeColor:
+                CHARACTER_PALETTE[
+                  nextCharacters.length % CHARACTER_PALETTE.length
+                ],
+              expressions: [],
+              defaultExpressionId: null,
+              attributes: Object.fromEntries(
+                (document.characterAttributeTemplates ?? []).map(
+                  (attribute) => [attribute.id, attribute.defaultValue],
+                ),
+              ),
+            };
+            nextCharacters.push(character);
+          }
+          const storyAssetId = stableId();
+          const expressionId = stableId();
+          nextAssets.push({
+            id: storyAssetId,
+            type: "image",
+            role: "characterPortrait",
+            fileId: file.id,
+            status: "ready",
+          });
+          character.expressions = [
+            ...(character.expressions ?? []),
+            {
+              id: expressionId,
+              label: inferredExpression,
+              assetId: storyAssetId,
+            },
+          ];
+          character.defaultExpressionId ??= expressionId;
+          lastCharacterId = character.id;
+          lastExpressionId = expressionId;
         });
-        character.expressions = [
-          ...(character.expressions ?? []),
-          {
-            id: expressionId,
-            label: inferredExpression,
-            assetId: storyAssetId,
-          },
-        ];
-        character.defaultExpressionId ??= expressionId;
-        lastCharacterId = character.id;
-        lastExpressionId = expressionId;
-      });
-      onDocument({
-        ...document,
-        characters: nextCharacters,
-        assets: nextAssets,
-      });
-      setSelectedCharacterId(lastCharacterId);
-      setSelectedExpressionId(lastExpressionId);
-      setSelectedExpressionIds(
-        lastExpressionId ? new Set([lastExpressionId]) : new Set(),
-      );
-      setPicker(undefined);
-      setUploadError("");
-      void invalidateGalgameAssetQueries(client, projectId);
-      onNotice(
-        `已导入 ${result.items.length} 张立绘，并按“角色名_表情名”归组。`,
-      );
+        onDocument({
+          ...document,
+          characters: nextCharacters,
+          assets: nextAssets,
+        });
+        setSelectedCharacterId(lastCharacterId);
+        setSelectedExpressionId(lastExpressionId);
+        setSelectedExpressionIds(
+          lastExpressionId ? new Set([lastExpressionId]) : new Set(),
+        );
+        setPicker(undefined);
+        setUploadError("");
+        onNotice(
+          `已导入 ${result.items.length} 张立绘，并按“角色名_表情名”归组。`,
+        );
+      },
+      onError: setUploadError,
     },
-    onError: (caught) =>
-      setUploadError(caught instanceof Error ? caught.message : "批量导入失败"),
-  });
+  );
 
-  const sequenceBatchUpload = useMutation({
-    mutationFn: (files: File[]) => {
-      const sequence = selectedExpression?.sequence;
-      if (
-        sequence?.playbackMode === "lipSync" &&
-        sequence.frames.length + files.length > 3
-      )
-        throw new Error("语音口型固定为闭口、半口和张口三帧。");
-      return runTransfer((onProgress) =>
-        batchUploadGalgameProjectAssets(projectId, files, "character", {
-          onProgress,
-        }),
-      );
+  const sequenceBatchUpload = useStoryUpload(
+    projectId,
+    [
+      selectedCharacter?.id,
+      selectedExpression?.id,
+      selectedExpression?.sequence?.playbackMode,
+      selectedExpression?.sequence?.frames.length,
+      picker,
+    ],
+    {
+      validate: (files: File[]) => {
+        const sequence = selectedExpression?.sequence;
+        if (
+          sequence?.playbackMode === "lipSync" &&
+          sequence.frames.length + files.length > 3
+        )
+          return "语音口型固定为闭口、半口和张口三帧。";
+      },
+      mutationFn: (files: File[]) => {
+        return runTransfer((onProgress) =>
+          batchUploadGalgameProjectAssets(projectId, files, "character", {
+            onProgress,
+          }),
+        );
+      },
+      onSuccess: (result) => {
+        appendSequenceFiles(
+          result.items.map((file, index) => ({
+            fileId: file.id,
+            name: result.importItems[index]?.finalName ?? file.display_name,
+          })),
+        );
+        setUploadError("");
+        onNotice(`已向当前表情追加 ${result.items.length} 个序列帧。`);
+      },
+      onError: setUploadError,
     },
-    onSuccess: (result) => {
-      appendSequenceFiles(
-        result.items.map((file, index) => ({
-          fileId: file.id,
-          name: result.importItems[index]?.finalName ?? file.display_name,
-        })),
-      );
-      setUploadError("");
-      void invalidateGalgameAssetQueries(client, projectId);
-      onNotice(`已向当前表情追加 ${result.items.length} 个序列帧。`);
-    },
-    onError: (caught) =>
-      setUploadError(
-        caught instanceof Error ? caught.message : "序列帧导入失败",
-      ),
-  });
+  );
 
   const bindVoiceSample = (fileId: string, name: string) => {
     if (!selectedCharacter) return;
@@ -282,18 +299,24 @@ export function useCharacterAssetBindings({
     setVoicePickerOpen(false);
   };
 
-  const voiceUpload = useMutation({
-    mutationFn: (file: File) =>
-      runTransfer((onProgress) =>
-        uploadGalgameProjectAsset(projectId, file, undefined, { onProgress }),
-      ),
-    onSuccess: (asset) => {
-      void invalidateGalgameAssetQueries(client, projectId);
-      bindVoiceSample(asset.id, asset.display_name);
+  const voiceUpload = useStoryUpload(
+    projectId,
+    [
+      selectedCharacter?.id,
+      selectedCharacter?.voiceProfile?.sampleAssetId,
+      voicePickerOpen,
+    ],
+    {
+      mutationFn: (file: File) =>
+        runTransfer((onProgress) =>
+          uploadGalgameProjectAsset(projectId, file, undefined, { onProgress }),
+        ),
+      onSuccess: (asset) => {
+        bindVoiceSample(asset.id, asset.display_name);
+      },
+      onError: onNotice,
     },
-    onError: (caught) =>
-      onNotice(caught instanceof Error ? caught.message : "声线样本上传失败"),
-  });
+  );
 
   return {
     transferProgress: activeTransferProgress,

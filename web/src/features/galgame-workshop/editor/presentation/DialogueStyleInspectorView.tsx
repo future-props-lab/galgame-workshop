@@ -721,6 +721,13 @@ export function DialogueStyleInspectorView({
       />
       {picker ? (
         <StoryImagePicker
+          key={
+            picker.target.kind === "dialogueBox"
+              ? "dialogueBox"
+              : picker.target.componentId
+          }
+          uploading={upload.isPending}
+          uploadError={uploadError}
           projectId={projectId}
           state={picker.state}
           usedFileIds={usedFileIds}

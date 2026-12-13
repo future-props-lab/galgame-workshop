@@ -1,3 +1,5 @@
+import { assetOverviewQuery } from "./assets/assetOverviewQuery";
+import { useStoryUpload } from "@features/galgame-workshop/editor/useStoryUpload";
 import { useTransferProgress } from "@fpl/transfer/react";
 import { TransferFeedback } from "@shared/ui/TransferFeedback";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -5,7 +7,6 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Film, LocateFixed, Upload } from "lucide-react";
 import {
   batchUploadGalgameProjectAssets,
-  getGalgameAssetOverview,
   getGalgameProjectAssets,
   patchGalgameProjectAsset,
   uploadGalgameProjectAsset,
@@ -45,10 +46,7 @@ export function VideoWorkspace({
     queryKey: galgameQueryKeys.projectAssets(projectId, "video"),
     queryFn: () => getGalgameProjectAssets(projectId),
   });
-  const overview = useQuery({
-    queryKey: galgameQueryKeys.assetOverview(projectId),
-    queryFn: () => getGalgameAssetOverview(projectId),
-  });
+  const overview = useQuery(assetOverviewQuery(projectId));
   const videos = useMemo(
     () =>
       (query.data?.items ?? []).filter((asset) => asset.media_kind === "video"),
@@ -65,7 +63,7 @@ export function VideoWorkspace({
 
   useEffect(() => setDecodeFailed(false), [selected]);
 
-  const upload = useMutation({
+  const upload = useStoryUpload(projectId, [], {
     mutationFn: async (files: File[]) =>
       files.length === 1
         ? {
@@ -104,10 +102,9 @@ export function VideoWorkspace({
         ],
       });
       setSelectedId(result.items[0]?.id);
-      void invalidateGalgameAssetQueries(client, projectId);
       onNotice(`已导入 ${result.items.length} 个视频到 video/。`);
     },
-    onError: () => onNotice("视频导入失败，请使用 MP4、WebM 或 MOV。"),
+    onError: onNotice,
   });
   const patchPolicy = useMutation({
     mutationFn: ({

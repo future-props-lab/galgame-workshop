@@ -460,6 +460,17 @@ export function CharacterWorkspaceView({
 
       {picker ? (
         <StoryImagePicker
+          key={JSON.stringify([
+            selectedCharacter?.id,
+            selectedExpression?.id,
+            picker.mode,
+          ])}
+          uploading={
+            upload.isPending ||
+            batchUpload.isPending ||
+            sequenceBatchUpload.isPending
+          }
+          uploadError={uploadError}
           projectId={projectId}
           state={picker}
           usedFileIds={usedFileIds}
@@ -485,6 +496,9 @@ export function CharacterWorkspaceView({
       />
       {voicePickerOpen ? (
         <StoryAudioPicker
+          key={selectedCharacter?.id}
+          uploading={model.voiceUpload.isPending}
+          uploadError={model.voiceUpload.error}
           projectId={projectId}
           title="选择角色试听样本"
           source={voicePickerSource}

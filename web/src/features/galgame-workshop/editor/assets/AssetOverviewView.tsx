@@ -94,13 +94,17 @@ export function AssetOverviewView({
     remove,
     importPreview,
     importUpload,
+    importReview,
+    unconfirmed,
+    importError,
     replacementFiles,
   } = controller;
-  if (overview.isLoading)
+  const pending = importUpload.isPending || importReview.isPending;
+  if (overview.isLoading && !unconfirmed)
     return (
       <div className="galgame-assets-empty">正在扫描素材、引用与打包状态…</div>
     );
-  if (overview.isError)
+  if (overview.isError && !unconfirmed)
     return (
       <div className="galgame-assets-empty">
         <AlertTriangle aria-hidden />
@@ -657,11 +661,18 @@ export function AssetOverviewView({
               <button
                 type="button"
                 aria-label="关闭批量导入"
+                disabled={pending}
                 onClick={() => setImportOpen(false)}
               >
                 <X aria-hidden />
               </button>
             </header>
+            {unconfirmed && (
+              <strong role="alert">
+                导入结果未确认。请先核对文件名和路径，勿直接重复导入。
+              </strong>
+            )}
+            {importError && <p role="alert">{importError}</p>}
             <label className="galgame-assets-import-drop">
               <Upload aria-hidden />
               <strong>
@@ -672,11 +683,11 @@ export function AssetOverviewView({
               <span>支持一次选择多个图片、音频、视频、字体或文档文件。</span>
               <input
                 ref={fileInput}
+                disabled={pending || unconfirmed}
                 type="file"
                 multiple
                 onChange={(event) => {
                   setImportFiles(Array.from(event.target.files ?? []));
-                  importPreview.reset();
                 }}
               />
             </label>
@@ -684,11 +695,11 @@ export function AssetOverviewView({
               <span>业务分类</span>
               <CustomSelect
                 value={importCategory}
+                disabled={pending || unconfirmed}
                 ariaLabel="业务分类"
                 options={CATEGORY_OPTIONS}
                 onChange={(value) => {
                   setImportCategory(value as GalgameAssetCategory);
-                  importPreview.reset();
                 }}
               />
             </label>
@@ -710,24 +721,43 @@ export function AssetOverviewView({
               </div>
             ) : null}
             <footer>
-              <button type="button" onClick={() => setImportOpen(false)}>
-                取消
-              </button>
               <button
                 type="button"
-                disabled={!importFiles.length || importPreview.isPending}
-                onClick={() => importPreview.mutate()}
+                disabled={pending}
+                onClick={() => setImportOpen(false)}
               >
-                {importPreview.isPending ? "预览中…" : "预览目标路径"}
+                {unconfirmed ? "关闭" : "取消"}
               </button>
-              <button
-                type="button"
-                className="primary"
-                disabled={!importPreview.data || importUpload.isPending}
-                onClick={() => importUpload.mutate()}
-              >
-                {importUpload.isPending ? "导入中…" : "确认导入"}
-              </button>
+              {unconfirmed ? (
+                <button
+                  type="button"
+                  className="primary"
+                  disabled={pending}
+                  onClick={() => importReview.mutate()}
+                >
+                  {importReview.isPending ? "核对中…" : "核对素材"}
+                </button>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    disabled={
+                      !importFiles.length || importPreview.isPending || pending
+                    }
+                    onClick={() => importPreview.mutate()}
+                  >
+                    {importPreview.isPending ? "预览中…" : "预览目标路径"}
+                  </button>
+                  <button
+                    type="button"
+                    className="primary"
+                    disabled={!importPreview.data || importUpload.isPending}
+                    onClick={() => importUpload.mutate()}
+                  >
+                    {importUpload.isPending ? "导入中…" : "确认导入"}
+                  </button>
+                </>
+              )}
             </footer>
           </section>
         </div>

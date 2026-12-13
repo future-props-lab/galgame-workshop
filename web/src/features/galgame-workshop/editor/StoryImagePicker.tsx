@@ -1,5 +1,5 @@
 import { LibraryBrowser } from "@shared/ui/LibraryAttachmentPicker";
-import { uploadGalgameProjectAsset } from "@features/galgame-workshop/api";
+import { useStoryFileSelection } from "./useStoryFileSelection";
 import { Upload, X } from "lucide-react";
 export type StoryImagePickerState = {
   mode: "add" | "replace" | "sequence";
@@ -19,6 +19,8 @@ export function StoryImagePicker({
   onChoose,
   onChooseMany,
   onUpload,
+  uploadError,
+  uploading,
   onClose,
 }: {
   projectId: string;
@@ -33,6 +35,8 @@ export function StoryImagePicker({
   onChoose: (fileId: string, name: string) => void;
   onChooseMany?: (files: Array<{ fileId: string; name: string }>) => void;
   onUpload: () => void;
+  uploadError?: string;
+  uploading?: boolean;
   onClose: () => void;
 }) {
   const title =
@@ -41,6 +45,10 @@ export function StoryImagePicker({
       : state.mode === "sequence"
         ? sequenceTitle || "添加序列帧"
         : replaceTitle;
+  const select = useStoryFileSelection(projectId, (choices) => {
+    if (state.mode === "sequence" && onChooseMany) onChooseMany(choices);
+    else onChoose(choices[0].fileId, choices[0].name);
+  });
   return (
     <div className="galgame-asset-picker-backdrop" role="presentation">
       <section
@@ -57,7 +65,7 @@ export function StoryImagePicker({
         <header>
           <strong>{title}</strong>
           <div>
-            <button type="button" onClick={onUpload}>
+            <button type="button" disabled={uploading} onClick={onUpload}>
               <Upload size={15} />
               上传新图片
             </button>
@@ -66,31 +74,14 @@ export function StoryImagePicker({
             </button>
           </div>
         </header>
+        {uploadError && <p role="alert">{uploadError}</p>}
         <LibraryBrowser
           picker
           projectId={projectId}
           accept="image/png,image/jpeg,image/webp,image/avif"
           multiple={state.mode === "sequence"}
           initialSource={state.source === "project" ? "project" : "library"}
-          onSelect={async (items, signal, readFile) => {
-            const choices: Array<{ fileId: string; name: string }> = [];
-            for (const item of items) {
-              signal.throwIfAborted();
-              if (
-                item.source === "core" ||
-                (item.source === "project" && item.projectId !== projectId)
-              ) {
-                const file = await readFile(item);
-                signal.throwIfAborted();
-                const asset = await uploadGalgameProjectAsset(projectId, file);
-                signal.throwIfAborted();
-                choices.push({ fileId: asset.id, name: asset.display_name });
-              } else choices.push({ fileId: item.id, name: item.name });
-            }
-            if (state.mode === "sequence" && onChooseMany)
-              onChooseMany(choices);
-            else if (choices[0]) onChoose(choices[0].fileId, choices[0].name);
-          }}
+          onSelect={select}
         />
       </section>
     </div>

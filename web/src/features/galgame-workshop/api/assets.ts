@@ -1,3 +1,4 @@
+import { checkUploadedAsset, checkUploadedBatch } from "./assetUpload";
 import type { TransferOptions } from "@fpl/transfer";
 import { api, createUploadTransfer, unwrap } from "@platform/api/client";
 import type {
@@ -34,7 +35,7 @@ export async function uploadGalgameProjectAsset(
 ): Promise<GalgameProjectAsset> {
   const uploadTransfer = createUploadTransfer(transfer.onProgress);
 
-  return (await unwrap(
+  const result = await unwrap(
     await api.POST("/v1/galgame-workshop/projects/{project_id}/assets", {
       fetch: uploadTransfer.fetch,
       params: { path: { project_id: projectId } },
@@ -46,7 +47,9 @@ export async function uploadGalgameProjectAsset(
         return uploadTransfer.capture(form);
       },
     }),
-  )) as GalgameProjectAsset;
+  );
+  checkUploadedAsset(result);
+  return result;
 }
 
 export async function previewGalgameAssetImport(
@@ -73,7 +76,7 @@ export async function batchUploadGalgameProjectAssets(
 ) {
   const uploadTransfer = createUploadTransfer(transfer.onProgress);
 
-  return unwrap(
+  const result = await unwrap(
     await api.POST("/v1/galgame-workshop/projects/{project_id}/assets/batch", {
       fetch: uploadTransfer.fetch,
       params: { path: { project_id: projectId } },
@@ -87,6 +90,8 @@ export async function batchUploadGalgameProjectAssets(
       },
     }),
   );
+  checkUploadedBatch(result, files.length);
+  return result;
 }
 
 export async function patchGalgameProjectAsset(

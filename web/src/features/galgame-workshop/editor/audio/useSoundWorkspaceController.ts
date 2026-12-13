@@ -1,3 +1,4 @@
+import { useStoryUpload } from "@features/galgame-workshop/editor/useStoryUpload";
 import { useTransferProgress } from "@fpl/transfer/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -205,9 +206,7 @@ export function useSoundWorkspaceController({
   const references = selected ? audioReferences(document, selected.id) : [];
   const selectedFile = selected ? filesById.get(selected.fileId) : undefined;
   const asrModels = (catalog.data?.providers ?? []).flatMap((provider) =>
-    ["openai"].includes(
-      provider.kind,
-    ) && provider.enabled
+    ["openai"].includes(provider.kind) && provider.enabled
       ? provider.models.filter(
           (model) =>
             model.enabled &&
@@ -284,29 +283,31 @@ export function useSoundWorkspaceController({
     setPickerOpen(false);
   };
 
-  const upload = useMutation({
-    mutationFn: (file: File) =>
-      runTransfer((onProgress) =>
-        uploadGalgameProjectAsset(
-          projectId,
-          file,
-          pendingRole === "backgroundMusic"
-            ? "bgm"
-            : pendingRole === "ambientSound"
-              ? "ambient"
-              : pendingRole === "soundEffect"
-                ? "sfx"
-                : "voice",
-          { onProgress },
+  const upload = useStoryUpload(
+    projectId,
+    [initialRole, pendingRole, pickerOpen],
+    {
+      mutationFn: (file: File) =>
+        runTransfer((onProgress) =>
+          uploadGalgameProjectAsset(
+            projectId,
+            file,
+            pendingRole === "backgroundMusic"
+              ? "bgm"
+              : pendingRole === "ambientSound"
+                ? "ambient"
+                : pendingRole === "soundEffect"
+                  ? "sfx"
+                  : "voice",
+            { onProgress },
+          ),
         ),
-      ),
-    onSuccess: (asset) => {
-      void invalidateGalgameAssetQueries(client, projectId);
-      bindFile(asset.id, asset.display_name);
+      onSuccess: (asset) => {
+        bindFile(asset.id, asset.display_name);
+      },
+      onError: onNotice,
     },
-    onError: (caught) =>
-      onNotice(caught instanceof Error ? caught.message : "声音上传失败"),
-  });
+  );
   const updateAsrSettings = useMutation({
     mutationFn: (changes: {
       modelId?: string | null;

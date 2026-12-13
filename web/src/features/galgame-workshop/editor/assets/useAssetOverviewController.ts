@@ -1,4 +1,5 @@
-import { useTransferProgress } from "@fpl/transfer/react";
+import { assetOverviewQuery } from "./assetOverviewQuery";
+import { useAssetImport } from "./useAssetImport";
 import {
   useCallback,
   useEffect,
@@ -10,13 +11,10 @@ import {
 } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  batchUploadGalgameProjectAssets,
   deleteGalgameProjectAsset,
-  getGalgameAssetOverview,
   getGalgamePackageManifest,
   getGalgameProjectAssets,
   patchGalgameProjectAsset,
-  previewGalgameAssetImport,
   scanGalgameAssetMetadata,
   type GalgameAssetCategory,
   type GalgameProjectAsset,
@@ -65,9 +63,6 @@ export function useAssetOverviewController({
     replacementFileId: string,
   ) => Promise<boolean>;
 }) {
-  const { run: runTransfer, progress: activeTransferProgress } =
-    useTransferProgress();
-
   const client = useQueryClient();
   const fileInput = useRef<HTMLInputElement>(null);
   const workbenchRef = useRef<HTMLElement>(null);
@@ -90,10 +85,6 @@ export function useAssetOverviewController({
     () => new Set([""]),
   );
   const [deleteCandidate, setDeleteCandidate] = useState<AssetItem>();
-  const [importOpen, setImportOpen] = useState(false);
-  const [importFiles, setImportFiles] = useState<File[]>([]);
-  const [importCategory, setImportCategory] =
-    useState<GalgameAssetCategory>("other");
   const [repairReplacement, setRepairReplacement] = useState("");
   const [repairPending, setRepairPending] = useState(false);
   const [editDraft, setEditDraft] = useState({
@@ -226,8 +217,7 @@ export function useAssetOverviewController({
   };
 
   const overview = useQuery({
-    queryKey: galgameQueryKeys.assetOverview(projectId),
-    queryFn: () => getGalgameAssetOverview(projectId),
+    ...assetOverviewQuery(projectId),
     staleTime: 30_000,
   });
   const files = useQuery({
@@ -320,6 +310,7 @@ export function useAssetOverviewController({
       : undefined;
 
   useEffect(() => {
+    if (overview.isFetching) return;
     if (
       selection?.kind === "asset" &&
       !filtered.some((item) => item.id === selection.id)
@@ -332,7 +323,7 @@ export function useAssetOverviewController({
       )
     )
       setSelection(undefined);
-  }, [filtered, overview.data?.missing_items, selection]);
+  }, [filtered, overview.data?.missing_items, overview.isFetching, selection]);
 
   useEffect(() => {
     if (!selected) return;
@@ -422,37 +413,6 @@ export function useAssetOverviewController({
       onNotice(assetError(error));
     },
   });
-  const importPreview = useMutation({
-    mutationFn: () =>
-      previewGalgameAssetImport(
-        projectId,
-        importFiles.map((file) => file.name),
-        importCategory,
-      ),
-    onError: (error) => onNotice(assetError(error)),
-  });
-  const importUpload = useMutation({
-    mutationFn: () =>
-      runTransfer((onProgress) =>
-        batchUploadGalgameProjectAssets(
-          projectId,
-          importFiles,
-          importCategory,
-          { onProgress },
-        ),
-      ),
-    onSuccess: async (result) => {
-      await invalidateAssets();
-      const first = result.items[0];
-      if (first) setSelection({ kind: "asset", id: first.id });
-      setImportOpen(false);
-      setImportFiles([]);
-      importPreview.reset();
-      onNotice(`已导入 ${result.items.length} 个资源。`);
-    },
-    onError: (error) => onNotice(assetError(error)),
-  });
-
   const storyAsset = selectedMissing
     ? document.assets?.find(
         (item) => item.id === selectedMissing.story_asset_id,
@@ -479,8 +439,24 @@ export function useAssetOverviewController({
     }
   };
 
+  const clearFilters = () => {
+    setSearch("");
+    setStatus("all");
+    setKind("all");
+    setDirectory("");
+  };
+  const importer = useAssetImport(
+    projectId,
+    onNotice,
+    (id) => setSelection({ kind: "asset", id }),
+    () => {
+      clearFilters();
+      setSelection(undefined);
+      setView("list");
+    },
+  );
   return {
-    transferProgress: activeTransferProgress,
+    ...importer,
     summary: {
       summaryOpen,
       summaryRef,
@@ -528,20 +504,9 @@ export function useAssetOverviewController({
         else next.add(path);
         return next;
       }),
-    clearFilters: () => {
-      setSearch("");
-      setStatus("all");
-      setKind("all");
-      setDirectory("");
-    },
+    clearFilters,
     deleteCandidate,
     setDeleteCandidate,
-    importOpen,
-    setImportOpen,
-    importFiles,
-    setImportFiles,
-    importCategory,
-    setImportCategory,
     repairReplacement,
     setRepairReplacement,
     repairPending,
@@ -559,8 +524,6 @@ export function useAssetOverviewController({
     refresh,
     patch,
     remove,
-    importPreview,
-    importUpload,
     replacementFiles,
   };
 }

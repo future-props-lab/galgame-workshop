@@ -1,6 +1,6 @@
+import { useStoryUpload } from "@features/galgame-workshop/editor/useStoryUpload";
 import { useTransferProgress } from "@fpl/transfer/react";
 import { useRef, useState } from "react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   dialogueBoxPresetStyle,
   resolveDialogueBoxStyle,
@@ -17,7 +17,6 @@ import {
   stableId,
 } from "@features/galgame-workshop/editor/model";
 import { type StoryImagePickerState } from "@features/galgame-workshop/editor/StoryImagePicker";
-import { invalidateGalgameAssetQueries } from "@features/galgame-workshop/queryKeys";
 
 type AssetTarget =
   { kind: "dialogueBox" } | { kind: "uiComponent"; componentId: string };
@@ -40,7 +39,6 @@ export function useDialogueStyleController({
   const { run: runTransfer, progress: activeTransferProgress } =
     useTransferProgress();
 
-  const client = useQueryClient();
   const fileInput = useRef<HTMLInputElement>(null);
   const [picker, setPicker] = useState<PickerContext>();
   const [uploadTarget, setUploadTarget] = useState<AssetTarget>();
@@ -205,19 +203,32 @@ export function useDialogueStyleController({
     setUploadTarget(undefined);
   };
 
-  const upload = useMutation({
-    mutationFn: ({ file }: { file: File; target: AssetTarget }) =>
-      runTransfer((onProgress) =>
-        uploadGalgameProjectAsset(projectId, file, undefined, { onProgress }),
-      ),
-    onSuccess: (asset, variables) => {
-      setUploadError("");
-      void invalidateGalgameAssetQueries(client, projectId);
-      bindFile(variables.target, asset.id);
+  const upload = useStoryUpload(
+    projectId,
+    [
+      uploadTarget,
+      picker?.target,
+      uploadTarget && selectedAssetForTarget(uploadTarget)?.fileId,
+    ],
+    {
+      mutationFn: ({ file }: { file: File; target: AssetTarget }) =>
+        runTransfer((onProgress) =>
+          uploadGalgameProjectAsset(projectId, file, undefined, { onProgress }),
+        ),
+      onSuccess: (asset, variables) => {
+        setUploadError("");
+        if (
+          variables.target.kind === "uiComponent" &&
+          !componentById(variables.target.componentId)
+        ) {
+          setUploadError("组件已删除，请到资源总览核对已上传的图片。");
+          return;
+        }
+        bindFile(variables.target, asset.id);
+      },
+      onError: setUploadError,
     },
-    onError: (caught) =>
-      setUploadError(caught instanceof Error ? caught.message : "图片上传失败"),
-  });
+  );
 
   const targetLabel = (target: AssetTarget) =>
     target.kind === "dialogueBox"

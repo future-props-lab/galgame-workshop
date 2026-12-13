@@ -1,7 +1,7 @@
+import { useStoryUpload } from "@features/galgame-workshop/editor/useStoryUpload";
 import { useTransferProgress } from "@fpl/transfer/react";
 import { TransferFeedback } from "@shared/ui/TransferFeedback";
 import { useRef, useState } from "react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, Mic, Sparkles, Trash2, Upload } from "lucide-react";
 import {
   uploadGalgameProjectAsset,
@@ -15,7 +15,6 @@ import {
   type StoryAudioPickerSource,
 } from "@features/galgame-workshop/editor/StoryAudioPicker";
 import { StoryAudioPreview } from "@features/galgame-workshop/editor/StoryAudioPreview";
-import { invalidateGalgameAssetQueries } from "@features/galgame-workshop/queryKeys";
 
 function displayLabel(filename: string) {
   return filename.replace(/\.[^.]+$/, "").trim() || "对白配音";
@@ -45,7 +44,6 @@ export function DialogueVoiceBinding({
   const { run: runTransfer, progress: activeTransferProgress } =
     useTransferProgress();
 
-  const client = useQueryClient();
   const fileInput = useRef<HTMLInputElement>(null);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [matching, setMatching] = useState(false);
@@ -99,18 +97,20 @@ export function DialogueVoiceBinding({
     setPickerOpen(false);
   };
 
-  const upload = useMutation({
-    mutationFn: (file: File) =>
-      runTransfer((onProgress) =>
-        uploadGalgameProjectAsset(projectId, file, undefined, { onProgress }),
-      ),
-    onSuccess: (asset) => {
-      void invalidateGalgameAssetQueries(client, projectId);
-      bindFile(asset.id, asset.display_name);
+  const upload = useStoryUpload(
+    projectId,
+    [fragmentId, block.id, block.voiceAssetId, pickerOpen],
+    {
+      mutationFn: (file: File) =>
+        runTransfer((onProgress) =>
+          uploadGalgameProjectAsset(projectId, file, undefined, { onProgress }),
+        ),
+      onSuccess: (asset) => {
+        bindFile(asset.id, asset.display_name);
+      },
+      onError: onNotice,
     },
-    onError: (caught) =>
-      onNotice(caught instanceof Error ? caught.message : "对白配音上传失败"),
-  });
+  );
 
   return (
     <section className="galgame-dialogue-voice-binding">
@@ -210,6 +210,9 @@ export function DialogueVoiceBinding({
       />
       {pickerOpen ? (
         <StoryAudioPicker
+          key={block.id}
+          uploading={upload.isPending}
+          uploadError={upload.error}
           projectId={projectId}
           title="选择对白配音"
           source={source}
