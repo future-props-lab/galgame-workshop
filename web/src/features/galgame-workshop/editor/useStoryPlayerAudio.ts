@@ -146,13 +146,16 @@ export function useStoryPlayerAudio(
     const existing = urlsRef.current.get(fileId);
     if (existing) return existing;
     const generation = generationRef.current;
-    const pending = fetchApiBlob(`/v1/files/${fileId}/content`).then((blob) => {
+    const pending: Promise<string> = fetchApiBlob(`/v1/files/${fileId}/content`).then((blob) => {
       const url = URL.createObjectURL(blob);
       if (generation !== generationRef.current) {
         URL.revokeObjectURL(url);
         throw new Error("player_reset");
       }
       return url;
+    }).catch((error) => {
+      if (urlsRef.current.get(fileId) === pending) urlsRef.current.delete(fileId);
+      throw error;
     });
     urlsRef.current.set(fileId, pending);
     return pending;
