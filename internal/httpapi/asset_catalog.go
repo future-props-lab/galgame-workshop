@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"unicode/utf8"
 
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/projecthttp"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/jsonio"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/textutil"
@@ -29,12 +30,8 @@ func (a Projects) installAssetCatalog(mux *http.ServeMux) {
 		if err := p.Refresh(r.Context()); err != nil {
 			return err
 		}
-		out, err := a.Store.RepairFile(r.Context(), p.OwnerID, r.PathValue("project"), body.StoryID, body.FileID, body.Expected)
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, out)
-		return nil
+		out, err := a.Store.RepairFile(r.Context(), p.OwnerID, r.PathValue("project"), body.StoryID, body.FileID, body.Expected, p.Refresh)
+		return projecthttp.WriteEdit(w, r, p, out, err)
 	}))
 	mux.HandleFunc("POST "+base+"/metadata-scan", handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, true)

@@ -98,7 +98,7 @@ func TestOverviewKeepsDeclaredLibraryScopeAndRejectsUnreadableStory(t *testing.T
 	ctx := context.Background()
 	addFile(t, adb, "declared", "owner")
 	addFile(t, adb, "unrelated", "owner")
-	if _, err := s.Put(ctx, "owner", p.ID, 0, assetDoc(t, "declared")); err != nil {
+	if _, err := s.Put(ctx, "owner", p.ID, 0, assetDoc(t, "declared"), context.Context.Err); err != nil {
 		t.Fatal(err)
 	}
 	out, err := s.Overview(ctx, "owner", p.ID)

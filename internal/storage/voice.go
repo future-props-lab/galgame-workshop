@@ -2,24 +2,21 @@ package storage
 
 import (
 	"context"
-	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
-	"github.com/future-props-lab/galgame-workshop/internal/document"
 	"sort"
+
+	"github.com/future-props-lab/galgame-workshop/internal/document"
 )
 
-func (s *Store) MatchVoices(ctx context.Context, owner, id string, options document.VoiceOptions) (document.VoiceMatches, error) {
+func (s *Store) MatchVoices(ctx context.Context, owner, id string, options document.VoiceOptions, authorize func(context.Context) error) (document.VoiceMatches, error) {
 	var out document.VoiceMatches
 	if err := s.resumeProjectUploads(ctx, owner, id); err != nil {
 		return out, err
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	current, doc, err := load(ctx, s.db, owner, id)
+	edit, err := s.storyForEdit(ctx, owner, id, options.Expected, authorize)
 	if err != nil {
 		return out, err
-	}
-	if current.Revision != options.Expected {
-		return out, fault.Revision(options.Expected, current.Revision, current)
 	}
 	originals, err := s.files.StoryCatalog(ctx, owner, id, "")
 	if err != nil {
@@ -48,11 +45,11 @@ func (s *Store) MatchVoices(ctx context.Context, owner, id string, options docum
 		voices = append(voices, document.Voice{ID: a.ID, Name: a.DisplayName, Transcript: text})
 	}
 	sort.SliceStable(voices, func(i, j int) bool { return voices[i].Name < voices[j].Name })
-	candidate, out, err := doc.MatchVoices(ctx, voices, options)
+	candidate, out, err := edit.doc.MatchVoices(ctx, voices, options)
 	if err != nil {
 		return out, err
 	}
-	saved, err := s.save(ctx, owner, id, options.Expected, candidate, nil, "")
+	saved, err := s.save(ctx, edit, candidate)
 	if err != nil {
 		return document.VoiceMatches{}, err
 	}

@@ -4,7 +4,6 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
-	"errors"
 	"math"
 	"slices"
 
@@ -13,7 +12,6 @@ import (
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/sqlite"
 	"github.com/future-props-lab/galgame-workshop/internal/document"
-	"github.com/google/uuid"
 )
 
 type MigrationStatus struct {
@@ -100,6 +98,22 @@ func verifyMigrationProjection(ctx context.Context, q query, project string, doc
 	return nil
 }
 
+func (s *Store) prepareMigration(ctx context.Context, owner string, candidate *storyMigration) error {
+	if err := s.settleProjectStory(ctx, owner, candidate.Project); err != nil {
+		return err
+	}
+	current := fileIDs(candidate.Document)
+	retained, err := s.retained(ctx, candidate.Project, current)
+	if err != nil {
+		return err
+	}
+	candidate.Prepared, err = s.prepareStory(ctx, owner, assets.ReferenceChange{Kind: "story", ResourceID: candidate.Project, Expected: candidate.Revision, Assets: retained, MetadataAssets: &current})
+	if err != nil {
+		return prepareError(err, candidate.Revision)
+	}
+	return nil
+}
+
 // MigrateStories upgrades stored shape only. It leaves project status/version,
 // official flags, maintenance snapshots, task history and asset identities intact.
 func (s *Store) MigrateStories(ctx context.Context, owner string, limit int, authorize func(context.Context) error) (MigrationResult, error) {
@@ -121,37 +135,16 @@ func (s *Store) MigrateStories(ctx context.Context, owner string, limit int, aut
 			return result, err
 		}
 	}
-	prepared := 0
+	prepared := make([]retention.Prepared, 0, len(pending))
 	for i := range pending {
-		candidate := &pending[i]
-		if err := s.settleProjectStory(ctx, owner, candidate.Project); err != nil {
-			for _, prior := range pending[:prepared] {
-				s.References.AbortOnError(err, prior.Prepared)
-			}
+		if err := s.prepareMigration(ctx, owner, &pending[i]); err != nil {
+			s.References.AbortOnError(err, prepared...)
 			return result, err
 		}
-		retained, err := s.retained(ctx, candidate.Project, candidate.Document)
-		if err != nil {
-			for _, prior := range pending[:prepared] {
-				s.References.AbortOnError(err, prior.Prepared)
-			}
-			return result, err
-		}
-		current := fileIDs(candidate.Document)
-		candidate.Prepared, err = s.References.PrepareAttempt(ctx, owner, assets.ReferenceChange{RequestID: uuid.NewString(), Kind: "story", ResourceID: candidate.Project, Expected: candidate.Revision, Assets: retained, MetadataAssets: &current})
-		if err != nil {
-			s.References.AbortOnError(err, candidate.Prepared)
-			for _, prior := range pending[:prepared] {
-				s.References.AbortOnError(err, prior.Prepared)
-			}
-			return result, prepareError(err, candidate.Revision)
-		}
-		prepared++
+		prepared = append(prepared, pending[i].Prepared)
 	}
 	if err := authorize(ctx); err != nil {
-		for _, candidate := range pending {
-			s.References.AbortOnError(err, candidate.Prepared)
-		}
+		s.References.AbortOnError(err, prepared...)
 		return result, err
 	}
 	err = sqlite.Transaction(ctx, s.db, func(tx *sql.Tx) error {
@@ -185,18 +178,20 @@ func (s *Store) MigrateStories(ctx context.Context, owner string, limit int, aut
 		return nil
 	})
 	if err != nil {
-		for _, candidate := range pending {
-			s.References.AbortOnError(err, candidate.Prepared)
-		}
+		s.References.AbortOnError(err, prepared...)
 		return MigrationResult{}, err
+	}
+	// Release every version conflict before delivery can stop the loop.
+	for _, candidate := range pending {
+		if !candidate.Written {
+			s.References.AbortUnused(candidate.Prepared)
+		}
 	}
 	for _, candidate := range pending {
 		if candidate.Written {
 			if err := s.deliver(ctx, candidate.Prepared); err != nil {
 				return result, err
 			}
-		} else {
-			s.References.AbortOnError(errors.New("story format CAS skipped"), candidate.Prepared)
 		}
 	}
 	status, _, err := s.migrationInventory(ctx, owner, 0)

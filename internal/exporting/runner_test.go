@@ -114,7 +114,7 @@ func fixture(t *testing.T) *rig {
 	doc := document.Default()
 	doc.Value["chapters"].([]any)[0].(map[string]any)["fragments"].([]any)[0].(map[string]any)["blocks"] = []any{map[string]any{"id": "generated-wait", "type": "wait", "mode": "duration", "durationMs": 400}}
 	raw, _ := doc.JSON()
-	if _, err := source.Put(ctx, "owner", p.ID, 0, raw); err != nil {
+	if _, err := source.Put(ctx, "owner", p.ID, 0, raw, context.Context.Err); err != nil {
 		t.Fatal(err)
 	}
 	runner := &Runner{Business: source, Jobs: jobs, Renderer: renderer, Authority: auth, Tools: mediatools.Tools{FFmpeg: "/opt/homebrew/bin/ffmpeg", FFprobe: "/opt/homebrew/bin/ffprobe"}}

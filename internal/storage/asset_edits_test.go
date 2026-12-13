@@ -129,7 +129,7 @@ func TestProjectAssetPathReservationsAndHistoryProtection(t *testing.T) {
 	if _, err := adb.Exec("UPDATE visual_assets SET galgame_project_id=? WHERE id='retained'", p.ID); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := s.Put(ctx, "owner", p.ID, 0, assetDoc(t, "retained")); err != nil {
+	if _, err := s.Put(ctx, "owner", p.ID, 0, assetDoc(t, "retained"), context.Context.Err); err != nil {
 		t.Fatal(err)
 	}
 	err := s.DeleteAsset(ctx, "owner", p.ID, "retained", 0)

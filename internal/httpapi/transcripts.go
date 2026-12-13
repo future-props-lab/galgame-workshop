@@ -1,6 +1,7 @@
 package httpapi
 
 import (
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/projecthttp"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/jsonio"
 	"github.com/future-props-lab/galgame-workshop/internal/document"
 	"github.com/future-props-lab/galgame-workshop/internal/storage"
@@ -20,12 +21,8 @@ func (a Projects) installTranscripts(mux *http.ServeMux) {
 		if err := p.Refresh(r.Context()); err != nil {
 			return err
 		}
-		out, err := a.Store.MatchVoices(r.Context(), p.OwnerID, r.PathValue("project"), body)
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, out)
-		return nil
+		out, err := a.Store.MatchVoices(r.Context(), p.OwnerID, r.PathValue("project"), body, p.Refresh)
+		return projecthttp.WriteEdit(w, r, p, out, err)
 	}))
 	mux.HandleFunc("PATCH /v1/galgame-workshop/projects/{project}/assets/{asset}/transcript", handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, true)

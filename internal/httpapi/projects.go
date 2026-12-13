@@ -11,6 +11,7 @@ import (
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/mediatools"
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/operations"
 	pc "github.com/future-props-lab/fpl-core/packages/go/apphost/projectcertification"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/projecthttp"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/jsonio"
 	"github.com/future-props-lab/galgame-workshop/internal/annotation"
@@ -92,11 +93,7 @@ func (a Projects) Install(mux *http.ServeMux) {
 			return err
 		}
 		out, err := a.Store.PortraitPreview(r.Context(), p.OwnerID, r.PathValue("project"))
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, out)
-		return nil
+		return projecthttp.WriteRead(w, r, p, out, err)
 	}))
 	mux.HandleFunc("POST "+base+"/{project}/story/portrait-upgrade", handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, true)
@@ -112,12 +109,8 @@ func (a Projects) Install(mux *http.ServeMux) {
 		if err := p.Refresh(r.Context()); err != nil {
 			return err
 		}
-		out, err := a.Store.UpgradePortraits(r.Context(), p.OwnerID, r.PathValue("project"), int64(body.Expected))
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, out)
-		return nil
+		out, err := a.Store.UpgradePortraits(r.Context(), p.OwnerID, r.PathValue("project"), int64(body.Expected), p.Refresh)
+		return projecthttp.WriteEdit(w, r, p, out, err)
 	}))
 	mux.HandleFunc("GET "+base, handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, false)
@@ -125,11 +118,7 @@ func (a Projects) Install(mux *http.ServeMux) {
 			return err
 		}
 		items, err := a.Store.List(r.Context(), p.OwnerID)
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, map[string]any{"items": items})
-		return nil
+		return projecthttp.WriteRead(w, r, p, map[string]any{"items": items}, err)
 	}))
 	mux.HandleFunc("POST "+base, handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, true)
@@ -147,17 +136,10 @@ func (a Projects) Install(mux *http.ServeMux) {
 			return err
 		}
 		out, err := a.Store.Create(r.Context(), p.OwnerID, request, body.Title, p.Refresh)
-		if err != nil {
-			return err
-		}
-		if err = p.Refresh(r.Context()); err != nil {
-			return err
-		}
-		if request != "" {
+		if err == nil && request != "" {
 			w.Header().Set("X-FPL-Operation-ID", request)
 		}
-		jsonio.Write(w, 200, out)
-		return nil
+		return projecthttp.WriteEdit(w, r, p, out, err)
 	}))
 	mux.HandleFunc("GET "+base+"/{project}", handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, false)
@@ -165,11 +147,7 @@ func (a Projects) Install(mux *http.ServeMux) {
 			return err
 		}
 		out, err := a.Store.Project(r.Context(), p.OwnerID, r.PathValue("project"))
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, out)
-		return nil
+		return projecthttp.WriteRead(w, r, p, out, err)
 	}))
 	mux.HandleFunc("PATCH "+base+"/{project}", handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, true)
@@ -185,11 +163,7 @@ func (a Projects) Install(mux *http.ServeMux) {
 			return err
 		}
 		out, err := a.Store.Patch(r.Context(), p.OwnerID, r.PathValue("project"), int64(body.Expected), body.Title, body.Status, p.Refresh)
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, out)
-		return nil
+		return projecthttp.WriteEdit(w, r, p, out, err)
 	}))
 	mux.HandleFunc("GET "+base+"/{project}/story", handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, false)
@@ -197,11 +171,7 @@ func (a Projects) Install(mux *http.ServeMux) {
 			return err
 		}
 		out, err := a.Store.Story(r.Context(), p.OwnerID, r.PathValue("project"))
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, out)
-		return nil
+		return projecthttp.WriteRead(w, r, p, out, err)
 	}))
 	mux.HandleFunc("PUT "+base+"/{project}/story", handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, true)
@@ -218,12 +188,8 @@ func (a Projects) Install(mux *http.ServeMux) {
 		if err := p.Refresh(r.Context()); err != nil {
 			return err
 		}
-		out, err := a.Store.Put(r.Context(), p.OwnerID, r.PathValue("project"), int64(body.Expected), body.Document)
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, out)
-		return nil
+		out, err := a.Store.Put(r.Context(), p.OwnerID, r.PathValue("project"), int64(body.Expected), body.Document, p.Refresh)
+		return projecthttp.WriteEdit(w, r, p, out, err)
 	}))
 	mux.HandleFunc("POST "+base+"/{project}/story/operations", handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, true)
@@ -241,12 +207,8 @@ func (a Projects) Install(mux *http.ServeMux) {
 		if err := p.Refresh(r.Context()); err != nil {
 			return err
 		}
-		out, err := a.Store.Operations(r.Context(), p.OwnerID, r.PathValue("project"), batch)
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, out)
-		return nil
+		out, err := a.Store.Operations(r.Context(), p.OwnerID, r.PathValue("project"), batch, p.Refresh)
+		return projecthttp.WriteEdit(w, r, p, out, err)
 	}))
 	for _, route := range []struct {
 		path, model string
@@ -268,23 +230,19 @@ func (a Projects) Install(mux *http.ServeMux) {
 			if err := p.Refresh(r.Context()); err != nil {
 				return err
 			}
-			out, err := a.Store.Edit(r.Context(), p.OwnerID, r.PathValue("project"), edits)
+			out, err := a.Store.Edit(r.Context(), p.OwnerID, r.PathValue("project"), edits, p.Refresh)
+			if err != nil || !route.single {
+				return projecthttp.WriteEdit(w, r, p, out, err)
+			}
+			doc, err := document.Normalize(out.Document)
 			if err != nil {
 				return err
 			}
-			if route.single {
-				doc, err := document.Normalize(out.Document)
-				if err != nil {
-					return err
-				}
-				block, err := doc.Block(edits.Value["fragmentId"].(string), edits.Value["blockId"].(string))
-				if err != nil {
-					return err
-				}
-				jsonio.Write(w, 200, map[string]any{"project_id": out.ProjectID, "revision": out.Revision, "updated_at": out.UpdatedAt, "block": block})
-			} else {
-				jsonio.Write(w, 200, out)
+			block, err := doc.Block(edits.Value["fragmentId"].(string), edits.Value["blockId"].(string))
+			if err != nil {
+				return err
 			}
+			jsonio.Write(w, 200, map[string]any{"project_id": out.ProjectID, "revision": out.Revision, "updated_at": out.UpdatedAt, "block": block})
 			return nil
 		}))
 	}
@@ -294,11 +252,7 @@ func (a Projects) Install(mux *http.ServeMux) {
 			return err
 		}
 		out, err := a.Store.Snapshots(r.Context(), p.OwnerID, r.PathValue("project"))
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, out)
-		return nil
+		return projecthttp.WriteRead(w, r, p, out, err)
 	}))
 	mux.HandleFunc("POST "+base+"/{project}/story/snapshots/{snapshot}/restore", handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, true)
@@ -314,12 +268,8 @@ func (a Projects) Install(mux *http.ServeMux) {
 		if err := p.Refresh(r.Context()); err != nil {
 			return err
 		}
-		out, err := a.Store.RestoreSnapshot(r.Context(), p.OwnerID, r.PathValue("project"), r.PathValue("snapshot"), int64(body.Expected))
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, out)
-		return nil
+		out, err := a.Store.RestoreSnapshot(r.Context(), p.OwnerID, r.PathValue("project"), r.PathValue("snapshot"), int64(body.Expected), p.Refresh)
+		return projecthttp.WriteEdit(w, r, p, out, err)
 	}))
 	mux.HandleFunc("GET "+base+"/{project}/story/report", handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, false)
@@ -327,11 +277,7 @@ func (a Projects) Install(mux *http.ServeMux) {
 			return err
 		}
 		out, err := a.Store.Report(r.Context(), p.OwnerID, r.PathValue("project"))
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, out)
-		return nil
+		return projecthttp.WriteRead(w, r, p, out, err)
 	}))
 	mux.HandleFunc("GET "+base+"/{project}/assets/package-manifest", handle(func(w http.ResponseWriter, r *http.Request) error {
 		p, err := principal(r, false)
@@ -339,10 +285,6 @@ func (a Projects) Install(mux *http.ServeMux) {
 			return err
 		}
 		out, err := a.Store.Manifest(r.Context(), p.OwnerID, r.PathValue("project"))
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, out)
-		return nil
+		return projecthttp.WriteRead(w, r, p, out, err)
 	}))
 }

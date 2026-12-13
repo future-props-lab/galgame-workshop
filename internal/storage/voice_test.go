@@ -33,10 +33,10 @@ func TestVoiceMatchCommitsOneStoryRevisionAndPinsOnlyOwnedAudio(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := s.Put(ctx, "owner", p.ID, 0, raw); err != nil {
+	if _, err := s.Put(ctx, "owner", p.ID, 0, raw, context.Context.Err); err != nil {
 		t.Fatal(err)
 	}
-	out, err := s.MatchVoices(ctx, "owner", p.ID, document.VoiceOptions{Expected: 1, Minimum: 0.72})
+	out, err := s.MatchVoices(ctx, "owner", p.ID, document.VoiceOptions{Expected: 1, Minimum: 0.72}, context.Context.Err)
 	if err != nil || out.Revision != 2 || len(out.Matches) != 1 || out.Matches[0].AssetID != "generated-a" || out.Matches[0].Similarity != 1 || len(out.Unmatched) != 0 {
 		t.Fatal("voice matching result mismatch", out, err)
 	}
@@ -54,18 +54,18 @@ func TestVoiceMatchCommitsOneStoryRevisionAndPinsOnlyOwnedAudio(t *testing.T) {
 	if count(t, adb, "SELECT count(*) FROM asset_reference_pins WHERE asset_id='generated-a'") != 1 || count(t, db, "SELECT count(*) FROM galgame_story_snapshots") != 0 {
 		t.Fatal("voice references or snapshot policy incorrect")
 	}
-	_, err = s.MatchVoices(ctx, "owner", p.ID, document.VoiceOptions{Expected: 1, Minimum: 0.72})
+	_, err = s.MatchVoices(ctx, "owner", p.ID, document.VoiceOptions{Expected: 1, Minimum: 0.72}, context.Context.Err)
 	var problem *fault.Error
 	if !errors.As(err, &problem) || problem.Status != 409 {
 		t.Fatal("stale voice matching overwrote story", err)
 	}
-	if _, err := s.MatchVoices(ctx, "other", p.ID, document.VoiceOptions{Expected: 2}); err == nil {
+	if _, err := s.MatchVoices(ctx, "other", p.ID, document.VoiceOptions{Expected: 2}, context.Context.Err); err == nil {
 		t.Fatal("foreign owner matched story")
 	}
 	if _, err := db.Exec("CREATE TRIGGER synthetic_match_failure BEFORE UPDATE ON galgame_story_documents BEGIN SELECT RAISE(ABORT,'synthetic'); END"); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := s.MatchVoices(ctx, "owner", p.ID, document.VoiceOptions{Expected: 2, Minimum: 0.72}); err == nil {
+	if _, err := s.MatchVoices(ctx, "owner", p.ID, document.VoiceOptions{Expected: 2, Minimum: 0.72}, context.Context.Err); err == nil {
 		t.Fatal("failed match returned success")
 	}
 	after, _ := s.Story(ctx, "owner", p.ID)

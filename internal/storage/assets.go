@@ -4,11 +4,12 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"slices"
+
 	"github.com/future-props-lab/fpl-core/packages/go/apphost/assets"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
 	"github.com/future-props-lab/galgame-workshop/internal/document"
 	"github.com/google/uuid"
-	"slices"
 )
 
 func documentAssets(doc document.Document) []document.Object {
@@ -26,8 +27,11 @@ func fileIDs(doc document.Document) []string {
 	slices.Sort(out)
 	return slices.Compact(out)
 }
-func (s *Store) retained(ctx context.Context, id string, doc document.Document) ([]string, error) {
-	ids := fileIDs(doc)
+
+// Historical protection is a superset of current metadata. Keep the two
+// slices independent even when appending and sorting fits in the input capacity.
+func (s *Store) retained(ctx context.Context, id string, current []string) ([]string, error) {
+	ids := slices.Clone(current)
 	rows, err := s.db.QueryContext(ctx, "SELECT document FROM galgame_story_snapshots WHERE project_id=? ORDER BY id", id)
 	if err != nil {
 		return nil, err
@@ -59,10 +63,12 @@ func validateMedia(doc document.Document, metadata []assets.Description) error {
 	for _, a := range documentAssets(doc) {
 		m, ok := index[a["fileId"].(string)]
 		kind := a["type"].(string)
-		if !ok {return fault.New(422,"invalid_story_document","故事素材引用的文件不存在")}
+		if !ok {
+			return fault.New(422, "invalid_story_document", "故事素材引用的文件不存在")
+		}
 		if m.Kind != kind || !slices.Contains(mime[kind], m.MIMEType) {
-			message:=map[string]string{"image":"故事图片素材必须引用静态图片","audio":"故事声音素材必须引用支持的音频文件","video":"故事视频素材必须引用 MP4、WebM 或 MOV"}[kind]
-			return fault.New(422, "invalid_story_document",message)
+			message := map[string]string{"image": "故事图片素材必须引用静态图片", "audio": "故事声音素材必须引用支持的音频文件", "video": "故事视频素材必须引用 MP4、WebM 或 MOV"}[kind]
+			return fault.New(422, "invalid_story_document", message)
 		}
 	}
 	return nil

@@ -72,7 +72,7 @@ func TestConcurrentExportAdmissionCreatesOneFrozenTaskAndReceipt(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := s.Put(ctx, "owner", p.ID, 0, story.Document); err != nil {
+	if _, err := s.Put(ctx, "owner", p.ID, 0, story.Document, context.Context.Err); err != nil {
 		t.Fatal(err)
 	}
 	if replay, exists, err := s.PriorVideo(ctx, "owner", p.ID, body); err != nil || !exists || replay.ID != task.ID {

@@ -12,12 +12,16 @@ import (
 
 type creationAuthority struct {
 	authority
-	calls    atomic.Int32
-	rejectAt atomic.Int32
+	calls         atomic.Int32
+	rejectAt      atomic.Int32
+	unavailableAt atomic.Int32
 }
 
 func (a *creationAuthority) Introspect(ctx context.Context, token string) (client.Session, error) {
 	n := a.calls.Add(1)
+	if at := a.unavailableAt.Load(); at > 0 && n >= at {
+		return client.Session{}, &client.Error{Status: 503, Code: "unavailable"}
+	}
 	if reject := a.rejectAt.Load(); reject > 0 && n >= reject {
 		return client.Session{}, &client.Error{Status: 401, Code: "unauthorized"}
 	}
@@ -83,5 +87,35 @@ func TestProjectCreationRechecksAuthority(t *testing.T) {
 				}
 			})
 		}
+	}
+}
+
+func TestCreationAcknowledgesCommitButRechecksSavedResult(t *testing.T) {
+	for _, key := range []string{"", "retry"} {
+		t.Run("request="+key, func(t *testing.T) {
+			a := &creationAuthority{}
+			f := startProjectHTTP(t, a, nil)
+			f.operationID = key
+			const path = "/v1/galgame-workshop/projects"
+			const body = `{"title":"Scoped"}`
+			// Host, write admission and final transaction check are available.
+			// A later Core outage must not turn a committed create into a failed POST.
+			a.calls.Store(0)
+			a.unavailableAt.Store(4)
+			w := f.call("POST", path, body)
+			list, err := f.store.List(t.Context(), "owner")
+			if err != nil || len(list) != 1 || w.Code != 200 || !strings.Contains(w.Body.String(), list[0].ID) || w.Header().Get("X-FPL-Operation-ID") != key {
+				t.Fatalf("create status=%d saved=%d err=%v", w.Code, len(list), err)
+			}
+			if key != "" {
+				// The third check on a replay follows the stored result lookup.
+				a.calls.Store(0)
+				a.unavailableAt.Store(3)
+				replay := f.call("POST", path, body)
+				if replay.Code != 503 || strings.Contains(replay.Body.String(), "Scoped") || strings.Contains(replay.Body.String(), list[0].ID) {
+					t.Fatalf("unconfirmed receipt read status=%d", replay.Code)
+				}
+			}
+		})
 	}
 }

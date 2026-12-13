@@ -91,12 +91,19 @@ func project(ctx context.Context, q query, owner, id string) (Project, error) {
 	return scanProject(q.QueryRowContext(ctx, "SELECT "+projectColumns+" FROM galgame_workshop_projects WHERE owner_user_id=? AND id=?", owner, id))
 }
 func load(ctx context.Context, q query, owner, id string) (Story, document.Document, error) {
-	var story Story
-	if _, err := project(ctx, q, owner, id); err != nil {
-		return story, document.Document{}, err
+	p, err := project(ctx, q, owner, id)
+	if err != nil {
+		return Story{}, document.Document{}, err
 	}
+	return loadProjectStory(ctx, q, p)
+}
+
+// Callers resolve the owner-scoped project on this connection before reading
+// its story. The save transaction also needs the project's current status.
+func loadProjectStory(ctx context.Context, q query, p Project) (Story, document.Document, error) {
+	var story Story
 	var raw string
-	err := q.QueryRowContext(ctx, "SELECT project_id,document,revision,CAST(updated_at AS TEXT) FROM galgame_story_documents WHERE project_id=?", id).Scan(&story.ProjectID, &raw, &story.Revision, &story.UpdatedAt)
+	err := q.QueryRowContext(ctx, "SELECT project_id,document,revision,CAST(updated_at AS TEXT) FROM galgame_story_documents WHERE project_id=?", p.ID).Scan(&story.ProjectID, &raw, &story.Revision, &story.UpdatedAt)
 	if err == sql.ErrNoRows {
 		return story, document.Document{}, fault.New(404, "not_found", "故事文档不存在")
 	}

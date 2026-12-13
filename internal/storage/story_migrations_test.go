@@ -71,7 +71,7 @@ func TestStoryFormatUpgradePreservesProjectStateAndAdvancesOwnedReferenceRevisio
 			t.Fatal("invalid or foreign document rewritten")
 		}
 	}
-	if _, err := s.Put(ctx, "owner", p.ID, 1, story.Document); err != nil {
+	if _, err := s.Put(ctx, "owner", p.ID, 1, story.Document, context.Context.Err); err != nil {
 		t.Fatal("first ordinary edit failed after format upgrade", err)
 	}
 }
@@ -147,5 +147,39 @@ func TestStoryFormatCASConflictRemainsPendingWithoutChangingProtection(t *testin
 	}
 	if count(t, db, "SELECT count(*) FROM galgame_story_documents WHERE project_id=? AND revision=0", p.ID) != 1 || count(t, adb, "SELECT count(*) FROM asset_reference_intents WHERE state='prepared'") != 0 {
 		t.Fatal("conflict advanced state or kept preparations")
+	}
+}
+
+func TestStoryFormatConflictReleasedWhenAnotherDeliveryIsPending(t *testing.T) {
+	s, db, files := fixture(t)
+	ctx := t.Context()
+	legacyStoredStory(t, s, "owner", "1.0")
+	legacyStoredStory(t, s, "owner", "1.3")
+	// Inventory is read by project ID. The earlier update succeeds but its
+	// delivery is delayed, and the later update loses the revision check.
+	if _, err := db.Exec(`CREATE TRIGGER hold_later BEFORE UPDATE ON galgame_story_documents
+        WHEN OLD.project_id=(SELECT max(project_id) FROM galgame_story_documents)
+        BEGIN SELECT RAISE(IGNORE); END`); err != nil {
+		t.Fatal(err)
+	}
+	holdStoryDelivery(t, db)
+	out, err := s.MigrateStories(ctx, "owner", 2, snapshotAuthorized)
+	if err == nil || out.Migrated != 1 || out.Conflicts != 1 {
+		t.Fatal("expected one pending delivery and one conflict", out, err)
+	}
+	if count(t, db, "SELECT count(*) FROM galgame_story_reference_mutations WHERE state='commit'") != 1 ||
+		count(t, files, "SELECT count(*) FROM asset_reference_intents WHERE state='prepared'") != 0 {
+		t.Fatal("blocked delivery retained the other project's unused reference")
+	}
+	resumeStoryDelivery(t, db)
+	if err := s.References.ResumePending(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.Exec("DROP TRIGGER hold_later"); err != nil {
+		t.Fatal(err)
+	}
+	retry, err := s.MigrateStories(ctx, "owner", 2, snapshotAuthorized)
+	if err != nil || retry.Migrated != 1 || retry.Current != 2 {
+		t.Fatal("retry", retry, err)
 	}
 }

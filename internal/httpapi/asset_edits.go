@@ -2,12 +2,14 @@ package httpapi
 
 import (
 	"encoding/json"
+	"net/http"
+	"strconv"
+
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/projecthttp"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/jsonio"
 	"github.com/future-props-lab/galgame-workshop/internal/assetmeta"
 	"github.com/future-props-lab/galgame-workshop/internal/contracts"
-	"net/http"
-	"strconv"
 )
 
 func (a Projects) installAssetEdits(mux *http.ServeMux) {
@@ -20,11 +22,8 @@ func (a Projects) installAssetEdits(mux *http.ServeMux) {
 		if err != nil || expected < 0 {
 			return fault.New(422, "validation_error", "需要有效的项目修订版本")
 		}
-		if err := a.Store.DeleteProject(r.Context(), p.OwnerID, r.PathValue("project"), expected, p.Refresh); err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, map[string]bool{"deleted": true})
-		return nil
+		err = a.Store.DeleteProject(r.Context(), p.OwnerID, r.PathValue("project"), expected, p.Refresh)
+		return projecthttp.WriteDeletion(w, r, p, err)
 	}))
 	const base = "/v1/galgame-workshop/projects/{project}/assets/{asset}"
 	mux.HandleFunc("PATCH "+base, handle(func(w http.ResponseWriter, r *http.Request) error {

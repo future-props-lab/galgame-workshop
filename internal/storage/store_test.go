@@ -82,7 +82,7 @@ func assetDoc(t *testing.T, id string) json.RawMessage {
 }
 func mustPut(t *testing.T, s *Store, id string, expected int64, raw json.RawMessage) Story {
 	t.Helper()
-	v, err := s.Put(context.Background(), "owner", id, expected, raw)
+	v, err := s.Put(context.Background(), "owner", id, expected, raw, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -102,13 +102,13 @@ func TestCreateAndConcurrentStoryCASHaveSeparateProjectRevision(t *testing.T) {
 	if _, err := s.Story(ctx, "other", p.ID); err == nil {
 		t.Fatal("foreign owner read")
 	}
-	if _, err := s.Put(ctx, "other", p.ID, 0, current.Document); err == nil {
+	if _, err := s.Put(ctx, "other", p.ID, 0, current.Document, context.Context.Err); err == nil {
 		t.Fatal("foreign owner write")
 	}
 	var wg sync.WaitGroup
 	results := make(chan error, 8)
 	for range 8 {
-		wg.Go(func() { _, err := s.Put(ctx, "owner", p.ID, 0, current.Document); results <- err })
+		wg.Go(func() { _, err := s.Put(ctx, "owner", p.ID, 0, current.Document, context.Context.Err); results <- err })
 	}
 	wg.Wait()
 	close(results)
@@ -161,7 +161,7 @@ func TestCurrentAndHistoricalFilesStayProtectedAcrossRestore(t *testing.T) {
 			t.Fatal("pinned original deleted", id)
 		}
 	}
-	restored, err := s.RestoreSnapshot(ctx, "owner", p.ID, "snapshot", 2)
+	restored, err := s.RestoreSnapshot(ctx, "owner", p.ID, "snapshot", 2, context.Context.Err)
 	if err != nil || restored.Revision != 3 || string(restored.Document) != string(old.Document) {
 		t.Fatal("restore", err)
 	}
@@ -178,7 +178,7 @@ func TestCurrentAndHistoricalFilesStayProtectedAcrossRestore(t *testing.T) {
 	if fields["storyRevision"] != float64(1) || fields["createdAt"] == nil || fields["project_id"] != nil {
 		t.Fatal("source snapshot DTO changed", string(raw))
 	}
-	if _, err := s.RestoreSnapshot(ctx, "other", p.ID, "snapshot", 3); err == nil {
+	if _, err := s.RestoreSnapshot(ctx, "other", p.ID, "snapshot", 3, context.Context.Err); err == nil {
 		t.Fatal("foreign restore")
 	}
 }
@@ -196,22 +196,22 @@ func TestOperationReplayAndKnownRollbackRetry(t *testing.T) {
 	ctx := context.Background()
 	p := mustCreate(t, s)
 	b := batch(t, "request", 0, "Generated content")
-	first, err := s.Operations(ctx, "owner", p.ID, b)
+	first, err := s.Operations(ctx, "owner", p.ID, b, context.Context.Err)
 	if err != nil {
 		t.Fatal(err)
 	}
-	second, err := s.Operations(ctx, "owner", p.ID, b)
+	second, err := s.Operations(ctx, "owner", p.ID, b, context.Context.Err)
 	if err != nil || string(first.Document) != string(second.Document) || first.UpdatedAt != second.UpdatedAt {
 		t.Fatal("lost acknowledgement replay", err)
 	}
-	if _, err := s.Operations(ctx, "owner", p.ID, batch(t, "request", 0, "changed")); err == nil {
+	if _, err := s.Operations(ctx, "owner", p.ID, batch(t, "request", 0, "changed"), context.Context.Err); err == nil {
 		t.Fatal("request reused for different input")
 	}
 	if _, err := db.Exec("CREATE TRIGGER synthetic_write_failure BEFORE UPDATE ON galgame_story_documents BEGIN SELECT RAISE(ABORT,'synthetic'); END"); err != nil {
 		t.Fatal(err)
 	}
 	retry := batch(t, "retry", 1, "Retry content")
-	if _, err := s.Operations(ctx, "owner", p.ID, retry); err == nil {
+	if _, err := s.Operations(ctx, "owner", p.ID, retry, context.Context.Err); err == nil {
 		t.Fatal("synthetic rollback not exercised")
 	}
 	if count(t, adb, "SELECT count(*) FROM asset_reference_intents WHERE state='prepared'") != 0 {
@@ -220,7 +220,7 @@ func TestOperationReplayAndKnownRollbackRetry(t *testing.T) {
 	if _, err := db.Exec("DROP TRIGGER synthetic_write_failure"); err != nil {
 		t.Fatal(err)
 	}
-	out, err := s.Operations(ctx, "owner", p.ID, retry)
+	out, err := s.Operations(ctx, "owner", p.ID, retry, context.Context.Err)
 	if err != nil || out.Revision != 2 {
 		t.Fatal("explicit retry after known abort", err)
 	}
@@ -239,7 +239,7 @@ func TestInvalidMediaPrivateFilesAndCorruptHistoryDoNotChangeStory(t *testing.T)
 		t.Fatal(err)
 	}
 	for _, id := range []string{"foreign", "missing", "wrong-kind"} {
-		if _, err := s.Put(ctx, "owner", p.ID, 0, assetDoc(t, id)); err == nil {
+		if _, err := s.Put(ctx, "owner", p.ID, 0, assetDoc(t, id), context.Context.Err); err == nil {
 			t.Fatal("invalid asset accepted", id)
 		}
 	}
@@ -250,7 +250,7 @@ func TestInvalidMediaPrivateFilesAndCorruptHistoryDoNotChangeStory(t *testing.T)
 	if _, err := db.Exec("UPDATE galgame_story_snapshots SET document='[]' WHERE id='bad'"); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := s.Put(ctx, "owner", p.ID, 0, before.Document); err == nil {
+	if _, err := s.Put(ctx, "owner", p.ID, 0, before.Document, context.Context.Err); err == nil {
 		t.Fatal("corrupt history silently discarded")
 	}
 	after, _ := s.Story(ctx, "owner", p.ID)
@@ -269,7 +269,7 @@ func TestCommittedSourceOutcomeResumesWithoutRepeatingBusinessWrite(t *testing.T
 	if _, err := adb.Exec("CREATE TRIGGER synthetic_delivery_failure BEFORE UPDATE ON asset_reference_sets BEGIN SELECT CASE WHEN NEW.resource_revision>OLD.resource_revision THEN RAISE(ABORT,'synthetic') END; END"); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := s.Put(ctx, "owner", p.ID, 0, assetDoc(t, "file-one")); err == nil {
+	if _, err := s.Put(ctx, "owner", p.ID, 0, assetDoc(t, "file-one"), context.Context.Err); err == nil {
 		t.Fatal("delivery failure not reported")
 	}
 	saved, err := s.Story(ctx, "owner", p.ID)
@@ -295,5 +295,46 @@ func TestCommittedSourceOutcomeResumesWithoutRepeatingBusinessWrite(t *testing.T
 	after, _ := reopened.Story(ctx, "owner", p.ID)
 	if after.Revision != 1 || count(t, adb, "SELECT count(*) FROM asset_reference_pins") != 1 || count(t, adb, "SELECT count(*) FROM asset_prepared_pins") != 0 {
 		t.Fatal("recovery repeated source write or lost pins")
+	}
+}
+
+func TestStoryAuthorizationRollbackAndRetry(t *testing.T) {
+	s, db, adb := fixture(t)
+	ctx := t.Context()
+	p := mustCreate(t, s)
+	original, err := s.Story(ctx, "owner", p.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.Put(ctx, "owner", p.ID, 0, original.Document, nil); err == nil {
+		t.Fatal("accepted a missing authorization check")
+	}
+	change := batch(t, "scope", 0, "Private")
+	checks := 0
+	denied := errors.New("authorization changed")
+	_, err = s.Operations(ctx, "owner", p.ID, change, func(context.Context) error {
+		checks++
+		if checks == 2 {
+			return denied
+		}
+		return nil
+	})
+	if !errors.Is(err, denied) {
+		t.Fatalf("final check did not abort: %v", err)
+	}
+	current, err := s.Story(ctx, "owner", p.ID)
+	if err != nil || current.Revision != 0 || string(current.Document) != string(original.Document) {
+		t.Fatal("denied write changed the story", err)
+	}
+	if count(t, adb, "SELECT count(*) FROM asset_reference_intents WHERE state='prepared'") != 0 || count(t, db, "SELECT count(*) FROM galgame_story_reference_mutations WHERE state IN ('preparing','prepared','commit','abort')") != 0 {
+		t.Fatal("denied write left pending references")
+	}
+	saved, err := s.Operations(ctx, "owner", p.ID, change, context.Context.Err)
+	if err != nil || saved.Revision != 1 {
+		t.Fatal("authorized retry failed", err)
+	}
+	current, err = s.Story(ctx, "owner", p.ID)
+	if err != nil || current.Revision != 1 || string(current.Document) != string(saved.Document) {
+		t.Fatal("retry returned an unapplied receipt", err)
 	}
 }

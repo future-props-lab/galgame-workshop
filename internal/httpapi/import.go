@@ -2,6 +2,7 @@ package httpapi
 
 import (
 	"encoding/json"
+	"github.com/future-props-lab/fpl-core/packages/go/apphost/projecthttp"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/jsonio"
 	"github.com/future-props-lab/fpl-core/packages/go/toolkit/textutil"
@@ -66,11 +67,7 @@ func (a Projects) installImport(mux *http.ServeMux) {
 		if err := p.Refresh(r.Context()); err != nil {
 			return err
 		}
-		out, err := a.Store.ImportLegacy(r.Context(), p.OwnerID, r.PathValue("project"), int64(*expected), file)
-		if err != nil {
-			return err
-		}
-		jsonio.Write(w, 200, out)
-		return nil
+		out, err := a.Store.ImportLegacy(r.Context(), p.OwnerID, r.PathValue("project"), int64(*expected), file, p.Refresh)
+		return projecthttp.WriteEdit(w, r, p, out, err)
 	}))
 }

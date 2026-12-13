@@ -3,7 +3,7 @@ package storage
 import (
 	"context"
 	"database/sql"
-	"github.com/future-props-lab/fpl-core/packages/go/toolkit/fault"
+
 	"github.com/future-props-lab/galgame-workshop/internal/document"
 )
 
@@ -38,23 +38,21 @@ func (s *Store) PortraitPreview(ctx context.Context, owner, id string) (document
 	}
 	return s.portraitPreview(ctx, id, story, doc)
 }
-func (s *Store) UpgradePortraits(ctx context.Context, owner, id string, expected int64) (Story, error) {
+func (s *Store) UpgradePortraits(ctx context.Context, owner, id string, expected int64, authorize func(context.Context) error) (Story, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	story, doc, err := load(ctx, s.db, owner, id)
+	edit, err := s.storyForEdit(ctx, owner, id, expected, authorize)
 	if err != nil {
 		return Story{}, err
 	}
-	if story.Revision != expected {
-		return Story{}, fault.Revision(expected, story.Revision, story)
-	}
-	preview, err := s.portraitPreview(ctx, id, story, doc)
+	preview, err := s.portraitPreview(ctx, id, edit.current, edit.doc)
 	if err != nil {
 		return Story{}, err
 	}
-	candidate, err := doc.UpgradePortraits(preview)
+	candidate, err := edit.doc.UpgradePortraits(preview)
 	if err != nil {
 		return Story{}, err
 	}
-	return s.save(ctx, owner, id, expected, candidate, nil, "portrait-size-upgrade")
+	edit.snapshotReason = "portrait-size-upgrade"
+	return s.save(ctx, edit, candidate)
 }

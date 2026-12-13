@@ -18,14 +18,14 @@ func TestProjectDeletionPreservesLibraryAndErasesOperationBodies(t *testing.T) {
 	ctx := context.Background()
 	a := uploadDocument(t, s, p, "Generated.json")
 	addFile(t, adb, "library", "owner")
-	if _, err := s.Put(ctx, "owner", p.ID, 0, assetDoc(t, "library")); err != nil {
+	if _, err := s.Put(ctx, "owner", p.ID, 0, assetDoc(t, "library"), context.Context.Err); err != nil {
 		t.Fatal(err)
 	}
 	batch, err := document.ParseBatch(json.RawMessage(`{"expected_revision":1,"request_id":"saved-operation","operations":[{"entity":"variable","action":"insert","id":"flag","value":{"name":"Generated","type":"boolean","defaultValue":false}}]}`))
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := s.Operations(ctx, "owner", p.ID, batch); err != nil {
+	if _, err := s.Operations(ctx, "owner", p.ID, batch, context.Context.Err); err != nil {
 		t.Fatal(err)
 	}
 	if err := s.DeleteProject(ctx, "other", p.ID, 0, context.Context.Err); err == nil {
@@ -56,7 +56,7 @@ func TestProjectDeletionPreservesLibraryAndErasesOperationBodies(t *testing.T) {
 	if json.Unmarshal([]byte(receipt), &value) != nil || value["__fpl_go_receipt__"] == nil || len(receipt) > 128 {
 		t.Fatal("deleted story remains in operation receipt")
 	}
-	if _, err := s.Operations(ctx, "owner", p.ID, batch); err == nil {
+	if _, err := s.Operations(ctx, "owner", p.ID, batch, context.Context.Err); err == nil {
 		t.Fatal("old operation recreated deleted project")
 	}
 }
