@@ -505,7 +505,6 @@ export function useStoryPlayerTimelineController(base: StoryPlayerBase) {
         )
           executeAudioBlock(event.block);
     playing.clock.seek(target);
-    void syncTimelineMaster(activeFragment, target, playing.clock.isPlaying);
     if (target >= activeFragment.timeline.durationMs) {
       finishTimeline(activeFragment);
     }

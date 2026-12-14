@@ -65,7 +65,13 @@ export function useStoryPlayerAudio(
   const pendingRef = useRef(new Set<HTMLAudioElement>());
   const timersRef = useRef(new Set<number>());
   const generationRef = useRef(0);
+  const masterRequestRef = useRef<AbortController | null>(null);
   const channelGenerationRef = useRef({ bgm: 0, ambient: 0, sfx: 0, voice: 0 });
+
+  const cancelMasterRequest = useCallback(() => {
+    masterRequestRef.current?.abort();
+    masterRequestRef.current = null;
+  }, []);
 
   useEffect(() => {
     mixRef.current = mix;
@@ -398,6 +404,14 @@ export function useStoryPlayerAudio(
       milliseconds: number,
       shouldPlay: boolean,
     ) => {
+      cancelMasterRequest();
+      const request = new AbortController();
+      masterRequestRef.current = request;
+      const playerGeneration = generationRef.current;
+      const isCurrent = () =>
+        !request.signal.aborted &&
+        masterRequestRef.current === request &&
+        playerGeneration === generationRef.current;
       const config = fragment.timeline?.masterAudio;
       if (!config) return true;
       const asset = (document.assets ?? []).find(
@@ -407,23 +421,34 @@ export function useStoryPlayerAudio(
           candidate.role === "timelineMaster",
       );
       if (!asset || asset.type !== "audio") return false;
-      const playerGeneration = generationRef.current;
       let playing = timelineMasterRef.current;
       if (playing?.storyAssetId !== asset.id) {
+        timelineMasterRef.current = null;
         stopPlaying(playing);
+        if (playing) setVoicePlaying(false);
         const url = await objectUrl(asset.fileId).catch(() => undefined);
-        if (!url || playerGeneration !== generationRef.current) return false;
+        if (!url || !isCurrent()) return false;
         const audio = new Audio(url);
+        const ownsMedia = () =>
+          playerGeneration === generationRef.current &&
+          timelineMasterRef.current?.audio === audio;
         playing = {
           audio,
           storyAssetId: asset.id,
           baseVolume: config.volume / 100,
-          levelMonitor: createAudioLevelMonitor(audio, setAudioLevelDb),
+          levelMonitor: createAudioLevelMonitor(audio, (level) => {
+            if (ownsMedia()) setAudioLevelDb(level);
+          }),
         };
         audio.volume = playing.baseVolume * (mixRef.current.voice / 100);
-        audio.addEventListener("play", () => setVoicePlaying(true));
-        audio.addEventListener("pause", () => setVoicePlaying(false));
-        audio.addEventListener("ended", () => setVoicePlaying(false));
+        audio.addEventListener("play", () => {
+          if (ownsMedia()) setVoicePlaying(true);
+        });
+        const stopped = () => {
+          if (ownsMedia()) setVoicePlaying(false);
+        };
+        audio.addEventListener("pause", stopped);
+        audio.addEventListener("ended", stopped);
         timelineMasterRef.current = playing;
       } else {
         playing.baseVolume = config.volume / 100;
@@ -448,14 +473,16 @@ export function useStoryPlayerAudio(
           const cleanup = () => {
             playing?.audio.removeEventListener("loadedmetadata", onLoaded);
             playing?.audio.removeEventListener("error", onError);
+            request.signal.removeEventListener("abort", onError);
           };
           playing?.audio.addEventListener("loadedmetadata", onLoaded, {
             once: true,
           });
           playing?.audio.addEventListener("error", onError, { once: true });
+          request.signal.addEventListener("abort", onError, { once: true });
           playing?.audio.load();
         });
-        if (!loaded || playerGeneration !== generationRef.current) return false;
+        if (!loaded || !isCurrent()) return false;
       }
       try {
         playing.audio.currentTime = Math.max(0, milliseconds) / 1000;
@@ -467,10 +494,12 @@ export function useStoryPlayerAudio(
         return true;
       }
       await playing.levelMonitor?.resume().catch(() => undefined);
-      return tryPlay(playing.audio);
+      if (!isCurrent()) return false;
+      return tryPlay(playing.audio, isCurrent);
     },
     [
       document.assets,
+      cancelMasterRequest,
       generationRef,
       mixRef,
       objectUrl,
@@ -499,8 +528,9 @@ export function useStoryPlayerAudio(
   );
 
   const pauseTimelineMaster = useCallback(() => {
+    cancelMasterRequest();
     timelineMasterRef.current?.audio.pause();
-  }, []);
+  }, [cancelMasterRequest]);
 
   const timelineMasterPositionMs = useCallback(() => {
     const seconds = timelineMasterRef.current?.audio.currentTime;
@@ -511,6 +541,7 @@ export function useStoryPlayerAudio(
 
   const cleanupPlayback = useCallback(() => {
     generationRef.current += 1;
+    cancelMasterRequest();
     for (const channel of ["voice", "bgm", "ambient", "sfx"] as const)
       channelGenerationRef.current[channel] += 1;
     clearTimers();
@@ -540,7 +571,7 @@ export function useStoryPlayerAudio(
     setAudioLevelDb(null);
     setMouthFrame(0);
     lipSyncTrackerRef.current.reset();
-  }, [clearTimers, stopPlaying]);
+  }, [cancelMasterRequest, clearTimers, stopPlaying]);
 
   return {
     autoplayBlocked,
