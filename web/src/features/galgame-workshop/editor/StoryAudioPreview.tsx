@@ -27,6 +27,7 @@ export function StoryAudioPreview({
     useTransferProgress();
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const playRequest = useRef(0);
   const onDurationMsRef = useRef(onDurationMs);
   const [playing, setPlaying] = useState(false);
   const [duration, setDuration] = useState(0);
@@ -40,6 +41,7 @@ export function StoryAudioPreview({
   useEffect(() => {
     let active = true;
     let objectUrl = "";
+    const controller = new AbortController();
     const audio = new Audio();
     audio.preload = "metadata";
     audioRef.current = audio;
@@ -60,7 +62,10 @@ export function StoryAudioPreview({
     setError("");
     if (fileId)
       void runTransfer((onProgress) =>
-        fetchApiBlob(`/v1/files/${fileId}/content`, { onProgress }),
+        fetchApiBlob(`/v1/files/${fileId}/content`, {
+          onProgress,
+          signal: controller.signal,
+        }),
       )
         .then((blob) => {
           if (!active) return;
@@ -71,6 +76,8 @@ export function StoryAudioPreview({
         .catch(() => active && setError("音频无法读取"));
     return () => {
       active = false;
+      controller.abort();
+      playRequest.current++;
       audio.pause();
       audio.removeEventListener("loadedmetadata", loaded);
       audio.removeEventListener("ended", ended);
@@ -85,6 +92,7 @@ export function StoryAudioPreview({
   const toggle = async () => {
     const audio = audioRef.current;
     if (!audio || !ready) return;
+    const request = ++playRequest.current;
     if (!audio.paused) {
       audio.pause();
       setPlaying(false);
@@ -92,9 +100,11 @@ export function StoryAudioPreview({
     }
     try {
       await audio.play();
+      if (audioRef.current !== audio || playRequest.current !== request) return;
       setPlaying(true);
       setError("");
     } catch {
+      if (audioRef.current !== audio || playRequest.current !== request) return;
       setPlaying(false);
       setError("浏览器阻止了试听，请再次点击");
     }
