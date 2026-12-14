@@ -66,6 +66,7 @@ export function useStoryPlayerAudio(
   const timersRef = useRef(new Set<number>());
   const generationRef = useRef(0);
   const masterRequestRef = useRef<AbortController | null>(null);
+  const positionRequestsRef = useRef(new WeakMap<HTMLAudioElement, AbortController>());
   const channelGenerationRef = useRef({ bgm: 0, ambient: 0, sfx: 0, voice: 0 });
 
   const cancelMasterRequest = useCallback(() => {
@@ -95,14 +96,20 @@ export function useStoryPlayerAudio(
     timersRef.current.clear();
   }, []);
 
+  const cancelPosition = useCallback((audio: HTMLAudioElement) => {
+    positionRequestsRef.current.get(audio)?.abort();
+    positionRequestsRef.current.delete(audio);
+    pendingRef.current.delete(audio);
+  }, []);
+
   const stopPlaying = useCallback((playing: PlayingAudio | null) => {
     if (!playing) return;
+    cancelPosition(playing.audio);
     playing.levelMonitor?.dispose();
-    pendingRef.current.delete(playing.audio);
     playing.audio.pause();
     playing.audio.removeAttribute("src");
     playing.audio.load();
-  }, []);
+  }, [cancelPosition]);
 
   const fadeTo = useCallback(
     (
@@ -139,13 +146,14 @@ export function useStoryPlayerAudio(
 
   const fadeAndStop = useCallback(
     (playing: PlayingAudio, duration: number) => {
+      cancelPosition(playing.audio);
       fadingRef.current.add(playing);
       fadeTo(playing, 0, duration, () => {
         fadingRef.current.delete(playing);
         stopPlaying(playing);
       });
     },
-    [fadeTo, stopPlaying],
+    [cancelPosition, fadeTo, stopPlaying],
   );
 
   const objectUrl = useCallback((fileId: string) => {
@@ -190,7 +198,20 @@ export function useStoryPlayerAudio(
 
   const positionAudio = useCallback(
     (playing: PlayingAudio, offsetMs: number, shouldPlay: boolean) => {
+      cancelPosition(playing.audio);
+      const request = new AbortController();
+      positionRequestsRef.current.set(playing.audio, request);
+      const isCurrent = () =>
+        !request.signal.aborted &&
+        positionRequestsRef.current.get(playing.audio) === request;
+      const clearWait = () => {
+        playing.audio.removeEventListener("loadedmetadata", apply);
+        playing.audio.removeEventListener("error", clearWait);
+        request.signal.removeEventListener("abort", clearWait);
+      };
       const apply = () => {
+        clearWait();
+        if (!isCurrent()) return;
         const durationMs = Number.isFinite(playing.audio.duration)
           ? Math.max(0, playing.audio.duration * 1000)
           : 0;
@@ -212,19 +233,21 @@ export function useStoryPlayerAudio(
         } catch {
           return;
         }
-        if (shouldPlay) void tryPlay(playing.audio);
+        if (shouldPlay) void tryPlay(playing.audio, isCurrent);
         else playing.audio.pause();
       };
       if (offsetMs > 0 && playing.audio.readyState < 1) {
         playing.audio.addEventListener("loadedmetadata", apply, {
           once: true,
         });
+        playing.audio.addEventListener("error", clearWait, { once: true });
+        request.signal.addEventListener("abort", clearWait, { once: true });
         if (!shouldPlay) playing.audio.pause();
         return;
       }
       apply();
     },
-    [tryPlay],
+    [cancelPosition, tryPlay],
   );
 
   const stopChannel = useCallback(
@@ -343,19 +366,20 @@ export function useStoryPlayerAudio(
     ],
   );
 
-  const syncTimelineBgm = useCallback(
+  const syncTimelineChannel = useCallback(
     (
+      channel: "bgm" | "ambient",
       fragment: GalgameStoryFragment,
       milliseconds: number,
       shouldPlay: boolean,
     ) => {
-      const state = timelineAudioPlaybackStateAt(fragment, milliseconds).bgm;
+      const state = timelineAudioPlaybackStateAt(fragment, milliseconds)[channel];
       if (!state) {
-        stopChannel("bgm", 0);
+        stopChannel(channel, 0);
         return;
       }
       const offsetMs = Math.max(0, milliseconds - state.startedAtMs);
-      const current = channelRefs.current.bgm;
+      const current = channelRefs.current[channel];
       if (current?.sourceBlockId === state.block.id) {
         positionAudio(current, offsetMs, shouldPlay);
         return;
@@ -369,33 +393,22 @@ export function useStoryPlayerAudio(
     [executeAudioBlock, positionAudio, stopChannel],
   );
 
+  const syncTimelineBgm = useCallback(
+    (
+      fragment: GalgameStoryFragment,
+      milliseconds: number,
+      shouldPlay: boolean,
+    ) => syncTimelineChannel("bgm", fragment, milliseconds, shouldPlay),
+    [syncTimelineChannel],
+  );
+
   const syncTimelineAmbient = useCallback(
     (
       fragment: GalgameStoryFragment,
       milliseconds: number,
       shouldPlay: boolean,
-    ) => {
-      const state = timelineAudioPlaybackStateAt(
-        fragment,
-        milliseconds,
-      ).ambient;
-      if (!state) {
-        stopChannel("ambient", 0);
-        return;
-      }
-      const offsetMs = Math.max(0, milliseconds - state.startedAtMs);
-      const current = channelRefs.current.ambient;
-      if (current?.sourceBlockId === state.block.id) {
-        positionAudio(current, offsetMs, shouldPlay);
-        return;
-      }
-      executeAudioBlock(state.block, {
-        offsetMs,
-        shouldPlay,
-        skipFade: true,
-      });
-    },
-    [executeAudioBlock, positionAudio, stopChannel],
+    ) => syncTimelineChannel("ambient", fragment, milliseconds, shouldPlay),
+    [syncTimelineChannel],
   );
 
   const syncTimelineMaster = useCallback(
