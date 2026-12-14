@@ -161,12 +161,21 @@ export function useStoryPlayerAudio(
     return pending;
   }, []);
 
-  const tryPlay = useCallback(async (audio: HTMLAudioElement) => {
+  const tryPlay = useCallback(async (
+    audio: HTMLAudioElement,
+    isActive?: () => boolean,
+  ) => {
+    const generation = generationRef.current;
+    const isCurrent = () =>
+      generation === generationRef.current && (!isActive || isActive());
+    if (!isCurrent()) return false;
     try {
       await audio.play();
+      if (!isCurrent()) return false;
       pendingRef.current.delete(audio);
       return true;
     } catch {
+      if (!isCurrent()) return false;
       pendingRef.current.add(audio);
       setAutoplayBlocked(true);
       return false;
