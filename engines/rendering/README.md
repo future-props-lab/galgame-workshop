@@ -4,7 +4,7 @@
 
 `engine.py` 通过标准输入接收一条 schema v1 JSON 请求，通过标准输出返回带请求编号的进度和终态。支持 `capacity`、`frame`、`render`；输入上限为 16 MiB，原件逐个校验长度和 SHA-256，输出为工作目录内的私有文件及描述摘要。Go 再次核对实际输出。输出确认、发布、取消和旧任务恢复由 Go 决定。
 
-依赖固定在 `pyproject.toml` 与 `uv.lock`。运行时使用独立环境和 `-I -B`，不加载旧后端。入口通过 `FPL_GALGAME_ENGINE_PYTHON` 与 `FPL_GALGAME_ENGINE_SCRIPT` 显式配置绝对路径；未配置会报告不可用。原有默认桌面与全量旧数据入口尚未切换。
+依赖固定在 `pyproject.toml` 与 `uv.lock`。运行时使用独立环境和 `-I -B`，不加载旧后端。入口通过 `FPL_GALGAME_ENGINE_PYTHON` 与 `FPL_GALGAME_ENGINE_SCRIPT` 显式配置绝对路径；未配置会报告不可用。默认桌面与源码运行入口由 Go 应用持有；既有外部 Core 数据只经公开迁入流程处理，不能用本引擎环境或新初始化替代。
 
 维护时运行 `scripts/extract-render-engine.py`，从本提供方渲染代码及纯布局契约提取闭包，并检查禁止的后端/网络依赖。`source-manifest.json` 记录源文件与引擎文件摘要。字体许可证位于 `fpl_render_engine/rendering/local/assets/OFL.txt`。
 
