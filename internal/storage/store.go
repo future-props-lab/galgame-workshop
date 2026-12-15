@@ -40,7 +40,7 @@ func now() string {
 	return time.Now().UTC().Truncate(time.Microsecond).Format("2006-01-02 15:04:05.000000")
 }
 func timestamp(value string) string {
-	for _, layout := range []string{time.RFC3339Nano, "2006-01-02 15:04:05.999999999", "2006-01-02T15:04:05.999999999"} {
+	for _, layout := range []string{time.RFC3339Nano, "2006-01-02 15:04:05.999999999", "2006-01-02T15:04:05.999999999", "2006-01-02 15:04:05.999999999 -0700 MST"} {
 		if t, err := time.Parse(layout, value); err == nil {
 			return t.UTC().Format("2006-01-02T15:04:05.000000Z")
 		}
